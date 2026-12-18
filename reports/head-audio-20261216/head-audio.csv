@@ -1,0 +1,484 @@
+﻿位置,中文名称,英文名称,distanceModifier,ambientVolume,dryVolume,compressorAttack,compressorRelease,compressorThreshold,compressorGain,distortion,deafening,blocksHeadset,blocksHeadphones,物品ID
+盔挂耳机,TW EXFIL Peltor ComTac VI 耳机（黑色）,TW EXFIL Peltor ComTac VI headset (Black),1.135,-50,-60,35,160,-24,3,0.08,,,True,69c264c00f660b3f0d058fcf
+盔挂耳机,TW EXFIL Peltor ComTac VI 耳机（狼棕色）,TW EXFIL Peltor ComTac VI headset (Coyote Brown),1.135,-50,-60,35,160,-24,3,0.08,,,True,66b5f6a28ca68c6461709ed8
+盔挂耳机,TW EXFIL Peltor ComTac VI 耳机（丛林绿）,TW EXFIL Peltor ComTac VI headset (Ranger Green),1.135,-50,-60,35,160,-24,3,0.08,,,True,69c26593ea474c30ad069f8f
+耳机,Peltor ComTac VI 耳机（黑色）,Peltor ComTac VI headset (Black),1.135,-50,-60,35,160,-24,3,0.08,,,False,69c1632ca078dbb51e0e31b5
+耳机,Peltor ComTac VI 耳机（狼棕色）,Peltor ComTac VI headset (Coyote Brown),1.135,-50,-60,35,160,-24,3,0.08,,,False,66b5f6985891c84aab75ca76
+耳机,Peltor ComTac VI 耳机（丛林绿）,Peltor ComTac VI headset (Ranger Green),1.135,-50,-60,35,160,-24,3,0.08,,,False,69c163b17c7040819b086502
+盔挂耳机,TW EXFIL Peltor ComTac V 耳机（橄榄绿）,TW EXFIL Peltor ComTac V headset (OD Green),1.115,-50,-60,20,140,-23,3,0.1,,,True,66b5f69ea7f72d197e70bcdb
+耳机,Peltor ComTac V 耳机（橄榄绿）,Peltor ComTac V headset (OD Green),1.115,-50,-60,20,140,-23,3,0.1,,,False,66b5f693acff495a294927e3
+盔挂耳机,Ops-Core FAST RAC 耳机,Ops-Core FAST RAC Headset,1.1,-50,-60,20,130,-20,3,0.05,,,True,5a16b9fffcdbcb0176308b34
+耳机,Safariland Liberator HP 2.0听力保护耳机（黑色）,Safariland Liberator HP 2.0 Hearing Protection Headset (Black),1.09,-50,-60,20,150,-21,3,0.08,,,False,69c14efe66c213ea750e1960
+耳机,Safariland Liberator HP 2.0听力保护耳机（沙漠虎纹迷彩）,Safariland Liberator HP 2.0 Hearing Protection Headset (Desert Tiger Stripe),1.09,-50,-60,20,150,-21,3,0.08,,,False,6a5615d8a166c11ce900e1a6
+耳机,Safariland Liberator HP 2.0听力保护耳机 (FDE),Safariland Liberator HP 2.0 Hearing Protection Headset (FDE),1.09,-50,-60,20,150,-21,3,0.08,,,False,66b5f68de98be930d701c00e
+耳机,Safariland Liberator HP 2.0听力保护耳机（黑系复合迷彩）,Safariland Liberator HP 2.0 Hearing Protection Headset (MultiCam Black),1.09,-50,-60,20,150,-21,3,0.08,,,False,69c14fa8b33aad3beb036878
+耳机,Safariland Liberator HP 2.0听力保护耳机（复合迷彩）,Safariland Liberator HP 2.0 Hearing Protection Headset (MultiCam),1.09,-50,-60,20,150,-21,3,0.08,,,False,69c139c022093da1c50a8808
+耳机,Peltor ComTac IV Hybrid 耳机（狼棕色）,Peltor ComTac IV Hybrid headset (Coyote Brown),1.08,-50,-50,40,120,-22,3,0.1,,,False,628e4e576d783146b124c64d
+耳机,Peltor 战术运动型耳机,Peltor Tactical Sport headset,1.075,-50,-60,15,265,-20,3,0.13,,,False,5c165d832e2216398b5a7e36
+耳机,CENS ProFlex DX5 战术耳塞,CENS ProFlex DX5 tactical earplug,1.055,-50,-60,15,265,-18,3,0.18,,,False,69413241b1ce1e5fbb09ed0a
+耳机,Walker's XCEL 500BT 数字耳机,Walker's XCEL 500BT Digital headset,1.05,-50,-60,40,200,-24,3,0.14,,,False,5f60cd6cf2bcbb675b00dac6
+耳机,MSA Sordin Supreme PRO-X/L有源耳机,MSA Sordin Supreme PRO-X/L headset,1.0375,-50,-60,24,164,-25,3,0.12,,,False,5aa2ba71e5b5b000137b758f
+耳机,Peltor ComTac 2 耳机（橄榄绿）,Peltor ComTac II headset (OD Green),1.03,-50,-60,35,215,-23,3,0.15,,,False,5645bcc04bdc2d363b8b4572
+耳机,Walker's Razor 数字耳机,Walker's Razor Digital headset,1.02,-50,-60,20,320,-23,3,0.14,,,False,5e4d34ca86f774264f758330
+耳机,Walker's Razor 数字耳机（ΜΟΛΩΝ ΛΑΒΕ）,Walker's Razor Digital headset (Molon Labe),1.02,-50,-60,20,320,-23,3,0.14,,,False,69d3c156cdeff2f448010e2e
+耳机,Walker's Razor Slim 耳机（碳纤维）,Walker's Razor Slim headset (Carbon Fiber),1.02,-50,-60,20,320,-23,3,0.14,,,False,6a566628d1d0c640e6034ebb
+耳机,Walker's Razor Slim 耳机（林地迷彩）,Walker's Razor Slim headset (Woodland),1.02,-50,-60,20,320,-23,3,0.14,,,False,6a56665a3b664c6b2c0d784a
+耳机,Opsmen Earmor M32 耳机,OPSMEN Earmor M32 headset,1.01,-50,-60,15,265,-22,3,0.15,,,False,6033fa48ffd42c541047f728
+耳机,Opsmen Earmor M32 耳机（白色）,OPSMEN Earmor M32 headset (White),1.01,-50,-60,15,265,-22,3,0.15,,,False,693bb59250fafa102607aeb7
+耳机,GSSh-01有源耳机,GSSh-01 active headset,1,-50,-60,35,255,-20,3,0.15,,,False,5b432b965acfc47a8774094e
+耳机,Peltor TEP-300 战术耳塞（狼棕色）,Peltor TEP-300 tactical earplug (Coyote Brown),1,-50,-60,35,215,-10,0,0.18,,,False,68bf405779c8186398099017
+头部,6B47 Ratnik-BSh 头盔（极地数码迷彩盔罩）,6B47 Ratnik-BSh helmet (EMR Arctic cover),,,,,,,,,Low,False,False,6745895717824b1ec20570a6
+头部,6B47 Ratnik-BSh 头盔（数码迷彩盔罩）,6B47 Ratnik-BSh helmet (EMR cover),,,,,,,,,Low,False,False,5aa7cfc0e5b5b00015693143
+头部,6B47 Ratnik-BSh 头盔（橄榄绿）,6B47 Ratnik-BSh helmet (Olive Drab),,,,,,,,,Low,False,False,5a7c4850e899ef00150be885
+头部,Altyn 突击头盔（防弹验证）,Altyn assault helmet (Impact Tested),,,,,,,,,High,False,False,6a82d9800e3db08b8b0af0eb
+头部,Altyn 突击头盔（橄榄绿）,Altyn assault helmet (Olive Drab),,,,,,,,,High,False,False,5aa7e276e5b5b000171d0647
+头部,Atlant Armour Titan（泰坦）芳纶头盔（数码丛林迷彩）,Atlant Armour Titan Aramid helmet (EMR),,,,,,,,,None,False,False,6a568340263768e2ae0c9696
+头部,Atlant Armour Titan（泰坦）芳纶头盔（复合迷彩）,Atlant Armour Titan Aramid helmet (MultiCam),,,,,,,,,None,False,False,69ce70df606696c00301a760
+头部,Atlant Armour Titan（泰坦）芳纶头盔（橄榄绿）,Atlant Armour Titan Aramid helmet (OD Green),,,,,,,,,None,False,False,69ce70a321c1fc42cd01affa
+头部,Atlant Armour Titan（泰坦）芳纶头盔 (Rudiarius),Atlant Armour Titan Aramid helmet (Rudiarius),,,,,,,,,None,False,False,69ce70ff49b447e32200cc1c
+头部,BNTI LShZ-2DTM 头盔（黑色）,BNTI LShZ-2DTM helmet (Black),,,,,,,,,High,False,False,5d6d3716a4b9361bc8618872
+头部,Ballistic Armor Co. Bastion头盔（黑色）,Ballistic Armor Co. Bastion helmet (Armor Black),,,,,,,,,None,False,False,66b5f65ca7f72d197e70bcd6
+头部,Ballistic Armor Co. Bastion头盔（复合迷彩）,Ballistic Armor Co. Bastion helmet (MultiCam),,,,,,,,,None,False,False,66b5f666cad6f002ab7214c2
+头部,Ballistic Armor Co. Bastion头盔（橄榄绿）,Ballistic Armor Co. Bastion helmet (OD Green),,,,,,,,,None,False,False,66b5f661af44ca0014063c05
+头部,Bomber 无檐小便帽,Bomber beanie,,,,,,,,,None,False,False,60bf74184a63fc79b60c57f6
+头部,冠军头盔,Champion's helmet,,,,,,,,,Low,False,False,68bee28f79c8186398098e6f
+头部,Crye Precision AirFrame M-LOK 头盔（黑色）,Crye Precision AirFrame M-LOK helmet (Black),,,,,,,,,None,False,False,69cd423343c6b278a2076cca
+头部,Crye Precision AirFrame M-LOK 头盔（公牛）,Crye Precision AirFrame M-LOK helmet (Bull),,,,,,,,,None,False,False,69ce47ca49b447e32200cbe9
+头部,Crye Precision AirFrame 头盔（慢工出烂活）,Crye Precision AirFrame helmet (Botched),,,,,,,,,None,False,False,6a567ae55cbe811cbe0136a8
+头部,Crye Precision AirFrame 头盔（网格绿色）,Crye Precision AirFrame helmet (Mesh Green),,,,,,,,,None,False,False,69cbfe1f6dbaa9badb0c6b13
+头部,Crye Precision AirFrame 头盔（瘟疫侵袭）,Crye Precision AirFrame helmet (Morbus Incorsio),,,,,,,,,None,False,False,69cbfe44897389c1870b2337
+头部,Crye Precision AirFrame 头盔（橄榄绿）,Crye Precision AirFrame helmet (OD Green),,,,,,,,,None,False,False,69cbfe34c293038df7002963
+头部,Crye Precision AirFrame 头盔（老派风格）,Crye Precision AirFrame helmet (Old School),,,,,,,,,None,False,False,69ce47f01bb66daf5b0d62fd
+头部,Crye Precision AirFrame 头盔（鲨鱼嘴）,Crye Precision AirFrame helmet (Shark),,,,,,,,,None,False,False,69cbfe3a2f657c59da06e262
+头部,Crye Precision AirFrame 头盔（黄褐色）,Crye Precision AirFrame helmet (Tan),,,,,,,,,None,False,False,5c17a7ed2e2216152142459c
+头部,DevTac 浪人面罩,DevTac Ronin Respirator,,,,,,,,,High,False,False,5b4329f05acfc47a86086aa1
+头部,DevTac 浪人面罩（野兽）,DevTac Ronin Respirator (Beast),,,,,,,,,High,False,False,68a9a85c3e1ee5a70504c12e
+头部,DevTac 浪人面罩（永恒之绿）,DevTac Ronin Respirator (Eternal Green),,,,,,,,,High,False,False,68a9a92b838d65bcb3050176
+头部,DevTac 浪人面罩（实验室安保）,DevTac Ronin Respirator (LABS Security),,,,,,,,,High,False,False,6a670ae11ab6ac490a0b9a99
+头部,Devtac 浪人防弹头盔（橄榄绿）,DevTac Ronin ballistic helmet (Olive Drab),,,,,,,,,Low,False,False,6a84624507f6c3032e00c65d
+头部,Devtac 浪人防弹头盔（橄榄色）,DevTac Ronin ballistic helmet (Olive),,,,,,,,,Low,False,False,6a8462325494d3719f000824
+头部,Devtac 浪人防弹头盔（试作机）,DevTac Ronin ballistic helmet (Prototype),,,,,,,,,Low,False,False,6a846223460e01329005b720
+头部,Devtac 浪人防弹头盔（猛禽）,DevTac Ronin ballistic helmet (Raptor),,,,,,,,,Low,False,False,6a84620eb9a884488e00094c
+头部,Devtac 浪人头盔,DevTac Ronin helmet,,,,,,,,,Low,False,False,66bdc28a0b603c26902b2011
+头部,Diamond Age Bastion 头盔（黑色）,Diamond Age Bastion helmet (Black),,,,,,,,,None,False,False,5ea17ca01412a1425304d1c0
+头部,Diamond Age NeoSteel 高切头盔 (王牌),Diamond Age NeoSteel High Cut helmet (Aces),,,,,,,,,None,False,False,68a9beecbba00932ed0bc256
+头部,Diamond Age NeoSteel 高切头盔 (黑色),Diamond Age NeoSteel High Cut helmet (Black),,,,,,,,,None,False,False,65709d2d21b9f815e208ff95
+头部,Diamond Age NeoSteel 高切头盔 (橙斑),Diamond Age NeoSteel High Cut helmet (Orange Stains),,,,,,,,,None,False,False,68a9be93f260f4e1c2038686
+头部,Diamond Age NovaSteel 防弹头盔（死亡守护者）,Diamond Age NovaSteel helmet (Custos Mortis),,,,,,,,,None,False,False,6a8339b9512ae66ef40af89b
+头部,Diamond Age NovaSteel 防弹头盔（橄榄绿）,Diamond Age NovaSteel helmet (Olive Drab),,,,,,,,,None,False,False,6a83392e992762b7bf08ffb8
+头部,Diamond Age NovaSteel 防弹头盔（毒素）,Diamond Age NovaSteel helmet (Toxin),,,,,,,,,None,False,False,6a8339d551cfbe231b091a24
+头部,FORT Kiver-M 防弹头盔,FORT Kiver-M bulletproof helmet,,,,,,,,,High,False,False,5645bc214bdc2d363b8b4571
+头部,Galvion 凯门鳄 复合防弹头盔（灰色）,Galvion Caiman Hybrid helmet (Grey),,,,,,,,,None,False,False,5f60b34a41e30a4ab12a6947
+头部,Galvion 凯门鳄 复合防弹头盔（高原复合迷彩）,Galvion Caiman Hybrid helmet (MultiCam Alpine),,,,,,,,,None,False,False,693be003582cc8870b090b41
+头部,Galvion 凯门鳄 复合防弹头盔（复合迷彩）,Galvion Caiman Hybrid helmet (MultiCam),,,,,,,,,None,False,False,68a9b3ca0a9c4f9398032c46
+头部,Galvion 凯门鳄 复合防弹头盔（共生者）,Galvion Caiman Hybrid helmet (Mutualist),,,,,,,,,None,False,False,68a9b5a5863d2a71fa0494a6
+头部,HighCom Striker ACHHC IIIA 头盔（黑色）,HighCom Striker ACHHC IIIA helmet (Black),,,,,,,,,None,False,False,5b40e3f35acfc40016388218
+头部,Highcom Striker ACHHC IIIA 头盔（狼棕色）,HighCom Striker ACHHC IIIA helmet (Coyote Brown),,,,,,,,,None,False,False,69c26fa8add25b3623091e89
+头部,HighCom Striker ACHHC IIIA 头盔（橄榄绿）,HighCom Striker ACHHC IIIA helmet (Olive Drab),,,,,,,,,None,False,False,5b40e4035acfc47a87740943
+头部,HighCom Striker ULACH IIIA 头盔（黑色）,HighCom Striker ULACH IIIA helmet (Black),,,,,,,,,Low,False,False,5b40e1525acfc4771e1c6611
+头部,HighCom Striker ULACH IIIA 头盔（狼棕条纹）,HighCom Striker ULACH IIIA helmet (Coyote Stripes),,,,,,,,,Low,False,False,68bee2e876e02b9e340ef113
+头部,HighCom Striker ULACH IIIA 头盔（沙漠黄）,HighCom Striker ULACH IIIA helmet (Desert Tan),,,,,,,,,Low,False,False,5b40e2bc5acfc40016388216
+头部,HighCom Striker ULACH IIIA 头盔（绿色条纹）,HighCom Striker ULACH IIIA helmet (Green Stripes),,,,,,,,,Low,False,False,68bee2d9af253218c00ebbb4
+头部,HighCom Striker ULACH IIIA 头盔（网格喷漆）,HighCom Striker ULACH IIIA helmet (Mesh Spray),,,,,,,,,Low,False,False,68bee2e0ede5c8489f08e1b5
+头部,HighCom Striker ULACH IIIA 头盔（沙色）,HighCom Striker ULACH IIIA helmet (Sand),,,,,,,,,Low,False,False,68bee2ccd6da72c13f03db95
+头部,HighCom Striker ULACH IIIA 头盔（冬季网格喷漆）,HighCom Striker ULACH IIIA helmet (Winter Mesh Spray),,,,,,,,,Low,False,False,693be8f650fafa102607aed4
+头部,杰克南瓜灯战术南瓜头盔,Jack-o'-lantern tactical pumpkin helmet,,,,,,,,,Low,False,False,59ef13ca86f77445fd0e2483
+头部,Kolpak -1S防暴头盔,Kolpak-1S riot helmet,,,,,,,,,High,False,False,59e7711e86f7746cae05fbe1
+头部,LZSh 轻型头盔（橄榄绿）,LShZ lightweight helmet (Olive Drab),,,,,,,,,None,False,False,5b432d215acfc4771e1c6624
+头部,MSA ACH TC-2001 MICH系列头盔,MSA ACH TC-2001 MICH Series helmet (Olive Drab),,,,,,,,,None,False,False,5d5e7d28a4b936645d161203
+头部,MSA ACH TC-2002 MICH系列头盔,MSA ACH TC-2002 MICH Series helmet (Olive Drab),,,,,,,,,None,False,False,5d5e9c74a4b9364855191c40
+头部,MSA Gallet TC 800 High Cut 作战头盔,MSA Gallet TC 800 High Cut combat helmet (Black),,,,,,,,,None,False,False,5e4bfc1586f774264f7582d3
+头部,MTEK FLUX 防弹头盔（高原复合迷彩）,MTEK FLUX Ballistic helmet (MultiCam Alpine),,,,,,,,,None,False,False,675956062f6ddfe8ff0e2806
+头部,MTEK FLUX 防弹头盔（橄榄绿）,MTEK FLUX Ballistic helmet (Olive Drab),,,,,,,,,None,False,False,6759655674aa5e0825040d62
+头部,MTEK STRIKE 防弹头盔（碳纤维）,MTEK STRIKE Ballistic helmet (Carbon Fiber),,,,,,,,,None,False,False,6a568dda1d89fcfb35010389
+头部,MTEK STRIKE 防弹头盔（灰褐色）,MTEK STRIKE Ballistic helmet (Coyote),,,,,,,,,None,False,False,67597ceea35600b4c10cea86
+头部,MTEK STRIKE 防弹头盔（灰褐/荒漠复合迷彩）,MTEK STRIKE Ballistic helmet (Coyote/MultiCam Arid),,,,,,,,,None,False,False,67597d241d5a44f2f605df06
+头部,Maska-1SCh 防弹头盔（圣诞特装版）,Maska-1SCh bulletproof helmet (Christmas Edition),,,,,,,,,High,False,False,6759af0f9c8a538dd70bfae6
+头部,Maska-1SCh 防弹头盔（Killa 版）,Maska-1SCh bulletproof helmet (Killa Edition),,,,,,,,,High,False,False,5c0e874186f7745dc7616606
+头部,Maska-1SCh 防弹头盔（橄榄绿）,Maska-1SCh bulletproof helmet (Olive Drab),,,,,,,,,High,False,False,5c091a4e0db834001d5addc8
+头部,Maska-1SCh 防弹头盔（Vida 版）,Maska-1SCh bulletproof helmet (Vida Edition),,,,,,,,,High,False,False,697c79b1daf4828686033fcb
+头部,"NFM ""HJELM"" 头盔",NFM HJELM helmet (Hellhound Grey),,,,,,,,,None,False,False,61bca7cda0eae612383adf57
+头部,NPP KlASS Tor-2 头盔（橄榄绿）,NPP KlASS Tor-2 helmet (Olive Drab),,,,,,,,,None,False,False,65719f0775149d62ce0a670b
+头部,Ops-Core FAST MT 超级高切头盔（黑色）,Ops-Core FAST MT Super High Cut helmet (Black),,,,,,,,,None,False,False,5a154d5cfcdbcb001a3b00da
+头部,Ops-Core FAST MT 超级高切 头盔（城市褐）,Ops-Core FAST MT Super High Cut helmet (Urban Tan),,,,,,,,,None,False,False,5ac8d6885acfc400180ae7b0
+头部,"PSH-97 ""Jeta""头盔",PSh-97 DJETA riot helmet,,,,,,,,,High,False,False,5c0d2727d174af02a012cf58
+头部,Rys-T 防弹头盔（黑色）,Rys-T assault helmet (Black),,,,,,,,,High,False,False,5f60c74e3b85f6263c145586
+头部,SHIELD 神中神 硬质安全帽 (橘色),SHIELD Absolute Cinema hard hat (Orange),,,,,,,,,High,True,True,68a6d95addf0111c2f04c9c3
+头部,SHIELD 神中神 硬质安全帽 (白色),SHIELD Absolute Cinema hard hat (White),,,,,,,,,High,True,True,68a6d96fddf0111c2f04c9c9
+头部,SSSh-94 SFERA-S 头盔,SSSh-94 SFERA-S helmet,,,,,,,,,High,False,False,5aa7d193e5b5b000171d063f
+头部,SSh-68钢盔（橄榄绿）,SSh-68 steel helmet (Olive Drab),,,,,,,,,None,False,False,5c06c6a80db834001b735491
+头部,SHPM消防盔,ShPM Firefighter helmet,,,,,,,,,High,False,False,5c08f87c0db8340019124324
+头部,TSH-4M-L软质坦克乘员头盔,TSh-4M-L soft tank crew helmet,,,,,,,,,Low,False,False,5df8a58286f77412631087ed
+头部,Tac-Kek Fast MT 头盔（不防弹的仿制品）,Tac-Kek FAST MT helmet (Replica),,,,,,,,,None,False,False,5ea05cf85ad9772e6624305d
+头部,Team Wendy EXFIL 防弹头盔（黑色）,Team Wendy EXFIL Ballistic Helmet (Black),,,,,,,,,None,False,False,5e00c1ad86f774747333222c
+头部,Team Wendy EXFIL 防弹头盔（狼棕色）,Team Wendy EXFIL Ballistic Helmet (Coyote Brown),,,,,,,,,None,False,False,5e01ef6886f77445f643baa4
+头部,Team Wendy EXFIL 防弹头盔（复合迷彩）,Team Wendy EXFIL Ballistic Helmet (MultiCam),,,,,,,,,None,False,False,69c26722bf4ff19f50057643
+头部,UNTAR头盔,UNTAR helmet,,,,,,,,,Low,False,False,5aa7d03ae5b5b00016327db5
+头部,Vulkan-5 (火神) LShZ-5 重型防弹头盔 (黑色),Vulkan-5 LShZ-5 bulletproof helmet (Black),,,,,,,,,High,False,False,5ca20ee186f774799474abc2
+头部,Vulkan-5 (火神) LShZ-5 重型防弹头盔 (丛林迷彩),Vulkan-5 LShZ-5 bulletproof helmet (Camouflage),,,,,,,,,High,False,False,68a987a1609a5cb2120ebd2f
+头部,Vulkan-5 (火神) LShZ-5 重型防弹头盔 (8 号球),Vulkan-5 LShZ-5 bulletproof helmet (Eight-ball),,,,,,,,,High,False,False,68a986ca5c0073fa2d0d8cb8
+头部,Vulkan-5 (火神) LShZ-5 重型防弹头盔 (烈焰),Vulkan-5 LShZ-5 bulletproof helmet (Flame),,,,,,,,,High,False,False,68a98762609a5cb2120ebd26
+头部,ZSh-1-2M 头盔（黑色盔罩）,ZSh-1-2M helmet (Black cover),,,,,,,,,High,False,False,5aa7e4a4e5b5b000137b76f2
+头部,ZSh-1-2M 头盔（橄榄绿）,ZSh-1-2M helmet (Olive Drab),,,,,,,,,High,False,False,5aa7e454e5b5b0214e506fa2
+面部,Atomic Defense CQCM 防弹面具（黑色）,Atomic Defense CQCM ballistic mask (Black),,,,,,,,,None,False,False,657089638db3adca1009f4ca
+面部,Atomic Defense CQCM防弹面罩（冰爆）,Atomic Defense CQCM ballistic mask (Blasted Ice),,,,,,,,,None,False,False,6936ff8734029a096c06f95a
+面部,Atomic Defense CQCM 防弹面具（碰撞测试）,Atomic Defense CQCM ballistic mask (Crash Tested),,,,,,,,,None,False,False,68a9a1223e1ee5a70504c126
+面部,Atomic Defense CQCM 防弹面具（恶魔）,Atomic Defense CQCM ballistic mask (Demon),,,,,,,,,None,False,False,67a5c61c7f52620c5b05b4d8
+面部,Atomic Defense CQCM 防弹面具（恶魔獠牙）,Atomic Defense CQCM ballistic mask (Demonic Face),,,,,,,,,None,False,False,68a9a15d73d52d47830759c9
+面部,Atomic Defense CQCM 防弹面具（亡灵节）,Atomic Defense CQCM ballistic mask (El Día de Muertos),,,,,,,,,None,False,False,67a5c657782ce4655104db16
+面部,Atomic Defense CQCM 防弹面具（路易伪登）,Atomic Defense CQCM ballistic mask (Loui Peeton),,,,,,,,,None,False,False,68a9a04373d52d47830759c7
+面部,Atomic Defense CQCM 防弹面具（路易伪登）,Atomic Defense CQCM ballistic mask (Loui Peeton),,,,,,,,,None,False,False,68d54d0525ac8590a8075ac3
+面部,Atomic Defense CQCM 防弹面具（未读消息）,Atomic Defense CQCM ballistic mask (Ping),,,,,,,,,None,False,False,688b3bfa1ed594eccd0c45ee
+面部,Atomic Defense CQCM 防弹面具（战疤）,Atomic Defense CQCM ballistic mask (Scars),,,,,,,,,None,False,False,67a5c5df782ce4655104db14
+面部,Atomic Defense CQCM 防弹面具（骷髅）,Atomic Defense CQCM ballistic mask (Skull),,,,,,,,,None,False,False,67a5c6068fcd9fb73f0752cf
+面部,Atomic Defense CQCM 防弹面具（微笑）,Atomic Defense CQCM ballistic mask (Smile),,,,,,,,,None,False,False,67a4b71ad3228756b6088ee2
+面部,Atomic Defense CQCM 防弹面具 (Stop Me),Atomic Defense CQCM ballistic mask (Stop Me),,,,,,,,,None,False,False,67a5c5b6dfdf568c9009af66
+面部,Atomic Defense CQCM 防弹面具（标靶）,Atomic Defense CQCM ballistic mask (Target),,,,,,,,,None,False,False,67a5c5f37f52620c5b05b4d6
+面部,Atomic Defense CQCM 防弹面具（生化警告）,Atomic Defense CQCM ballistic mask (Toxic),,,,,,,,,None,False,False,68a9a0b01696fb8c1e0ee9cc
+面部,Death Knight面具,Death Knight mask,,,,,,,,,None,False,False,62963c18dbc8ab5f0d382d0b
+面部,"Tagilla的""Gorilla""电焊面罩","Tagilla's welding mask ""Gorilla""",,,,,,,,,Low,False,False,60a7ad3a0c5cb24b0134664a
+面部,"Tagilla的""UBEY""电焊面罩","Tagilla's welding mask ""UBEY""",,,,,,,,,Low,False,False,60a7ad2a2198820d95707a2e
+面部,Tagilla 的“ZABEY”电焊面罩,"Tagilla's welding mask ""ZABEY""",,,,,,,,,Low,False,False,678f84bb9e85556ca60f0362
+其他扩展附件,AN/AVS-6&9 夜视仪基座,AN/AVS-6&9 NVG mount,,,,,,,,,,,,69ce4e3430056e9ce1007c78
+其他扩展附件,AN/PVS-14 Norotos 双燕尾槽安装座,AN/PVS-14 Norotos Dual Dovetail Mount,,,,,,,,,,,,5a16b93dfcdbcbcae6687261
+其他扩展附件,Altyn 盔罩（白桦迷彩）,Altyn helmet cover (Berezka),,,,,,,,,,,False,6a82dce1a750a094fd02923e
+其他扩展附件,Altyn 盔罩（黑色）,Altyn helmet cover (Black),,,,,,,,,,,False,6a82dce8385a6cfafe0d4fa9
+其他扩展附件,Altyn 盔罩（Leto 迷彩）,Altyn helmet cover (Leto),,,,,,,,,,,False,6a82dc5e6bc759779e064205
+其他扩展附件,Altyn 盔罩（橄榄绿）,Altyn helmet cover (Olive Drab),,,,,,,,,,,False,6a82dcf00e3db08b8b0af104
+其他扩展附件,Altyn面罩,Altyn helmet face shield,,,,,,,,,,,False,5aa7e373e5b5b000137b76f0
+其他扩展附件,Altyn 头盔防弹面罩（防弹验证）,Altyn helmet face shield (Impact Tested),,,,,,,,,,,False,6a82dbbf0ccd0eb28d02f240
+其他扩展附件,Armasight N-15 #194 转接支架,Armasight N-15 Swing Arm #194,,,,,,,,,,,,68d159d46c606e46b605094d
+其他扩展附件,Armasight N-15夜视仪,Armasight N-15 night vision goggles,,,,,,,,,,,,5c066e3a0db834001b7353f0
+其他扩展附件,Armytek Predator Pro v3 XHP35 HI手电,Armytek Predator Pro v3 XHP35 HI flashlight,,,,,,,,,,,,59d790f486f77403cb06aec6
+其他扩展附件,MAWL-C1+战术装置,B.E. Meyers MAWL-C1+ tactical device,,,,,,,,,,,,644a3df63b0b6f03e101e065
+其他扩展附件,Crye Precision AirFrame 护颚,Crye Precision AirFrame Chops,,,,,,,,,,,False,5c178a942e22164bef5ceca3
+其他扩展附件,Crye Precision AirFrame 护颚（黑色）,Crye Precision AirFrame Chops (Black),,,,,,,,,,,False,69caa20ff3190e7dfe0c197f
+其他扩展附件,Crye Precision AirFrame 护颚（瘟疫侵袭）,Crye Precision AirFrame Chops (Morbus Incorsio),,,,,,,,,,,False,69cbd37c33d1df198600bfec
+其他扩展附件,Crye Precision AirFrame 护颚（复合迷彩）,Crye Precision AirFrame Chops (MultiCam),,,,,,,,,,,False,69cbd3188eeaa243ed09710e
+其他扩展附件,Crye Precision AirFrame 护颚（橄榄绿）,Crye Precision AirFrame Chops (OD Green),,,,,,,,,,,False,69cbd33bc293038df7002951
+其他扩展附件,Crye Precision AirFrame 护颚（鲨鱼嘴）,Crye Precision AirFrame Chops (Shark),,,,,,,,,,,False,69cbd35600ebef208805cc04
+其他扩展附件,Crye Precision AirFrame 护耳,Crye Precision AirFrame Ears,,,,,,,,,,,False,5c1793902e221602b21d3de2
+其他扩展附件,Crye Precision AirFrame 护耳（黑色）,Crye Precision AirFrame Ears (Black),,,,,,,,,,,False,69caa229512d14715e0fccdf
+其他扩展附件,Crye Precision AirFrame 护耳（灰褐色）,Crye Precision AirFrame Ears (Coyote),,,,,,,,,,,False,69cbd36d8eeaa243ed097112
+其他扩展附件,Crye Precision AirFrame 护耳（瘟疫侵袭）,Crye Precision AirFrame Ears (Morbus Incorsio),,,,,,,,,,,False,69cbd389c0c2364a330c6474
+其他扩展附件,Crye Precision AirFrame 护耳（复合迷彩）,Crye Precision AirFrame Ears (MultiCam),,,,,,,,,,,False,69cbd32a05c5beb41b0781b3
+其他扩展附件,Crye Precision AirFrame 护耳（橄榄绿）,Crye Precision AirFrame Ears (OD Green),,,,,,,,,,,False,69cbd346d0e5ec2c8a0429c2
+其他扩展附件,Daniel Defense 25毫米环形基座,Daniel Defense 25mm accessory ring mount,,,,,,,,,,,,6267c6396b642f77f56f5c1c
+其他扩展附件,DevTac 浪人头盔头甲,DevTac Ronin Crown Plate,,,,,,,,,,,False,6a8433e8cd06047e8e0ad363
+其他扩展附件,DevTac 浪人头盔头甲（橄榄绿）,DevTac Ronin Crown Plate (Olive Drab),,,,,,,,,,,False,6a845d94dc8388b0e609e16e
+其他扩展附件,DevTac 浪人头盔头甲（橄榄色）,DevTac Ronin Crown Plate (Olive),,,,,,,,,,,False,6a845d4013c5fb027c0768b2
+其他扩展附件,DevTac 浪人头盔头甲（瘟疫）,DevTac Ronin Crown Plate (Plague),,,,,,,,,,,False,6a845db3cd06047e8e0ad37c
+其他扩展附件,DevTac 浪人头盔头甲（试作机）,DevTac Ronin Crown Plate (Prototype),,,,,,,,,,,False,6a845d2adc351247420fd2fe
+其他扩展附件,DevTac 浪人头盔头甲（猛禽）,DevTac Ronin Crown Plate (Raptor),,,,,,,,,,,False,6a845d18cd06047e8e0ad377
+其他扩展附件,DevTac 浪人头盔面甲,DevTac Ronin Face Armor,,,,,,,,,,,False,6a8433de350b8a45fd0ec800
+其他扩展附件,DevTac 浪人头盔面甲（橄榄绿）,DevTac Ronin Face Armor (Olive Drab),,,,,,,,,,,False,6a845ce613c5fb027c0768ad
+其他扩展附件,DevTac 浪人头盔面甲（橄榄色）,DevTac Ronin Face Armor (Olive),,,,,,,,,,,False,6a845cd5a5d91e080c06b6e1
+其他扩展附件,DevTac 浪人头盔面甲（瘟疫）,DevTac Ronin Face Armor (Plague),,,,,,,,,,,False,6a845cfd8d1432eeb8016ab9
+其他扩展附件,DevTac 浪人头盔面甲（试作机）,DevTac Ronin Face Armor (Prototype),,,,,,,,,,,False,6a845cbf13c5fb027c0768a9
+其他扩展附件,DevTac 浪人头盔面甲（猛禽）,DevTac Ronin Face Armor (Raptor),,,,,,,,,,,False,6a845c4adc351247420fd2f5
+其他扩展附件,DevTac 浪人头盔护颚,DevTac Ronin Mandible,,,,,,,,,,,False,6a8433fa2309518e9e03a2ae
+其他扩展附件,DevTac 浪人头盔护颚（橄榄绿）,DevTac Ronin Mandible (Olive Drab),,,,,,,,,,,False,6a845e60d68fc921f9023983
+其他扩展附件,DevTac 浪人头盔护颚（橄榄色）,DevTac Ronin Mandible (Olive),,,,,,,,,,,False,6a845e4ea5d91e080c06b6ed
+其他扩展附件,DevTac 浪人头盔护颚（瘟疫）,DevTac Ronin Mandible (Plague),,,,,,,,,,,False,6a845e7fc37980eea20190b2
+其他扩展附件,DevTac 浪人头盔护颚（试作机）,DevTac Ronin Mandible (Prototype),,,,,,,,,,,False,6a845e3e8d1432eeb8016ac2
+其他扩展附件,DevTac 浪人头盔护颚（猛禽）,DevTac Ronin Mandible (Raptor),,,,,,,,,,,False,6a845e2dd68fc921f902397e
+其他扩展附件,DevTac 浪人头盔增强型头甲,DevTac Ronin Reinforced Crown Plate,,,,,,,,,,,False,6a8433f15917e01c560716fc
+其他扩展附件,DevTac 浪人头盔增强型头甲（橄榄绿）,DevTac Ronin Reinforced Crown Plate (Olive Drab),,,,,,,,,,,False,6a845e00eaa1d4d30d038f71
+其他扩展附件,DevTac 浪人头盔增强型头甲（橄榄色）,DevTac Ronin Reinforced Crown Plate (Olive),,,,,,,,,,,False,6a845ded7d4cbd3ee50a191f
+其他扩展附件,DevTac 浪人头盔增强型头甲（瘟疫）,DevTac Ronin Reinforced Crown Plate (Plague),,,,,,,,,,,False,6a845e117d4cbd3ee50a1923
+其他扩展附件,DevTac 浪人头盔增强型头甲（试作机）,DevTac Ronin Reinforced Crown Plate (Prototype),,,,,,,,,,,False,6a845ddeeaa1d4d30d038f6d
+其他扩展附件,DevTac 浪人头盔增强型头甲（猛禽）,DevTac Ronin Reinforced Crown Plate (Raptor),,,,,,,,,,,False,6a845dce7d4cbd3ee50a191b
+其他扩展附件,Bastion 头盔附加装甲,Diamond Age Bastion helmet armor plate,,,,,,,,,,,False,5ea18c84ecf1982c7712d9a2
+其他扩展附件,Diamond Age NeoSteel 头盔护颚 (鲨鱼嘴),Diamond Age NeoSteel helmet ballistic mandible,,,,,,,,,,,False,6570a88c8f221f3b210353b7
+其他扩展附件,Diamond Age NeoSteel 头盔护颚 (王牌),Diamond Age NeoSteel helmet ballistic mandible (Aces),,,,,,,,,,,False,68a9c0ed6d47c49b700faaf9
+其他扩展附件,Diamond Age NeoSteel 头盔护颚 (黑色),Diamond Age NeoSteel helmet ballistic mandible (Black),,,,,,,,,,,False,68a9bf7d9f4c45817b0d83b6
+其他扩展附件,Diamond Age NovaSteel 护颈,Diamond Age NovaSteel Aventail,,,,,,,,,,,False,6a8338c851cfbe231b091a1b
+其他扩展附件,Diamond Age NovaSteel 翻转式防弹护颚（死亡守护者）,Diamond Age NovaSteel Flip Ballistic Mandible (Custos Mortis),,,,,,,,,,,False,6a8338b4350dd848e70feefd
+其他扩展附件,Diamond Age NovaSteel 翻转式防弹护颚（橄榄绿）,Diamond Age NovaSteel Flip Ballistic Mandible (Olive Drab),,,,,,,,,,,False,6a8338846a6ba231700536db
+其他扩展附件,Diamond Age NovaSteel 翻转式防弹护颚（毒素）,Diamond Age NovaSteel Flip Ballistic Mandible (Toxin),,,,,,,,,,,False,6a8338bc992762b7bf08ffb3
+其他扩展附件,Galvion 凯门鳄 面罩固定臂,Galvion Caiman Fixed Arm Visor,,,,,,,,,,,False,5f60bf4558eff926626a60f2
+其他扩展附件,Galvion 凯门鳄 复合防弹贴片,Galvion Caiman Hybrid Ballistic Applique,,,,,,,,,,,False,5f60b85bbdb8e27dee3dc985
+其他扩展附件,Galvion 凯门鳄 复合防弹贴片（高原复合迷彩）,Galvion Caiman Hybrid Ballistic Applique (MultiCam Alpine),,,,,,,,,,,False,693be0ee50fafa102607aebd
+其他扩展附件,Galvion 凯门鳄 复合防弹贴片（复合迷彩）,Galvion Caiman Hybrid Ballistic Applique (MultiCam),,,,,,,,,,,False,68a9b601863d2a71fa0494ae
+其他扩展附件,Galvion 凯门鳄 复合防弹贴片（共生者）,Galvion Caiman Hybrid Ballistic Applique (Mutualist),,,,,,,,,,,False,68a9b669fa39b6976e07de96
+其他扩展附件,Galvion 凯门鳄 复合防弹护颚,Galvion Caiman Hybrid Ballistic Mandible Guard,,,,,,,,,,,False,5f60c076f2bcbb675b00dac2
+其他扩展附件,Galvion 凯门鳄 复合防弹护颚（高原复合迷彩）,Galvion Caiman Hybrid Ballistic Mandible Guard (MultiCam Alpine),,,,,,,,,,,False,693be056fd3a5c751e00de04
+其他扩展附件,Galvion 凯门鳄 复合防弹护颚（复合迷彩）,Galvion Caiman Hybrid Ballistic Mandible Guard (MultiCam),,,,,,,,,,,False,68a9b6c8d3a061d8b6058346
+其他扩展附件,Galvion 凯门鳄 复合防弹护颚（共生者）,Galvion Caiman Hybrid Ballistic Mandible Guard (Mutualist),,,,,,,,,,,False,68a9b73bd3a061d8b6058348
+其他扩展附件,Glock GTL 21 战术手电激光组合,Glock GTL 21 tactical flashlight with laser,,,,,,,,,,,,5a800961159bd4315e3a1657
+其他扩展附件,Holosun LS321战术设备,Holosun LS321 Tactical device,,,,,,,,,,,,57fd23e32459772d0805bcf1
+其他扩展附件,Insight AN/PEQ-2 战术设备,Insight AN/PEQ-2 tactical device,,,,,,,,,,,,5d10b49bd7ad1a1a560708b0
+其他扩展附件,Insight WMX200 战术手电,Insight WMX200 tactical flashlight,,,,,,,,,,,,626becf9582c3e319310b837
+其他扩展附件,Kiba Arms 25毫米环形基座,Kiba Arms 25mm accessory ring mount,,,,,,,,,,,,57d17e212459775a1179a0f5
+其他扩展附件,Kiver-M头盔面罩,Kiver-M face shield,,,,,,,,,,,False,5b46238386f7741a693bcf9c
+其他扩展附件,Kolpak-1S 防暴面罩,Kolpak-1S face shield,,,,,,,,,,,False,5ac4c50d5acfc40019262e87
+其他扩展附件,L3Harris AN/PEQ-15 战术设备,L3Harris AN/PEQ-15 tactical device,,,,,,,,,,,,544909bb4bdc2d6f028b4577
+其他扩展附件,L3Harris AN/PEQ-15 战术设备 (黑色),L3Harris AN/PEQ-15 tactical device (Black),,,,,,,,,,,,68bedc0365e7dcf94f0cb0fc
+其他扩展附件,L3Harris AN/PVS-14 单筒夜视仪,L3Harris AN/PVS-14 night vision monocular,,,,,,,,,,,,57235b6f24597759bf5a30f1
+其他扩展附件,L3Harris GPNVG-18 夜视仪,L3Harris GPNVG-18 night vision goggles,,,,,,,,,,,,5c0558060db834001b735271
+其他扩展附件,L3Harris LA-5B 战术设备,L3Harris LA-5B/PEQ tactical device,,,,,,,,,,,,5c06595c0db834001a66af6c
+其他扩展附件,L3Harris NGAL 战术设备,L3Harris NGAL tactical device,,,,,,,,,,,,6a186ccfbe0d66d438005e4e
+其他扩展附件,L3Harris PVS-31A 夜视仪,L3Harris PVS-31A night vision goggles,,,,,,,,,,,,689b889473ebd6871805edd6
+其他扩展附件,LSHZ-2DTM 护颈,LShZ-2DTM aventail,,,,,,,,,,,False,5d6d3be5a4b9361bc73bc763
+其他扩展附件,LSHZ-2DTM 伪装罩,LShZ-2DTM cover (Black),,,,,,,,,,,False,5d6d3943a4b9360dbc46d0cc
+其他扩展附件,LSHZ-2DTM面罩,LShZ-2DTM face shield,,,,,,,,,,,False,5d6d3829a4b9361bc8618943
+其他扩展附件,Magpul M-LOK 0.93英寸导轨,Magpul M-LOK 0.93 inch rail,,,,,,,,,,,,669a6a4a525be1d2d004b8eb
+其他扩展附件,Magpul M-LOK 2.5英寸导轨,Magpul M-LOK 2.5 inch rail,,,,,,,,,,,,5b7be47f5acfc400170e2dd2
+其他扩展附件,Maska-1SCh 防弹面罩（Killa 版）,Maska-1SCh face shield (Killa Edition),,,,,,,,,,,False,5c0e842486f77443a74d2976
+其他扩展附件,Maska-1SCh 面罩（橄榄绿）,Maska-1SCh face shield (Olive Drab),,,,,,,,,,,False,5c0919b50db834001b7ce3b9
+其他扩展附件,Maska-1SCh 防弹面罩（Vida 版）,Maska-1SCh face shield (Vida Edition),,,,,,,,,,,False,697c7a457c3b0223c30d16e6
+其他扩展附件,NPP KlASS Tor-2头盔面罩,NPP KlASS Tor-2 helmet face shield,,,,,,,,,,,False,65719f9ef392ad76c50a2ec8
+其他扩展附件,NcSTAR Tactical LAM模块 蓝色激光,NcSTAR Tactical Blue Laser,,,,,,,,,,,,5cc9c20cd7f00c001336c65d
+其他扩展附件,Norotos钛合金高级战术支架,Norotos Titanium Advanced Tactical Mount,,,,,,,,,,,,5a16b8a9fcdbcb00165aa6ca
+其他扩展附件,Olight Baldr Pro 战术手电激光组合,Olight Baldr Pro tactical flashlight with laser,,,,,,,,,,,,6272370ee4013c5d7e31f418
+其他扩展附件,Olight Baldr Pro 战术手电激光组合（黄褐色）,Olight Baldr Pro tactical flashlight with laser (Tan),,,,,,,,,,,,6272379924e29f06af4d5ecb
+其他扩展附件,Ops-Core FAST GUNSIGHT护颚,Ops-Core FAST Gunsight Mandible,,,,,,,,,,,False,5a16ba61fcdbcb098008728a
+其他扩展附件,Ops-Core Fast侧甲,Ops-Core FAST Side Armor,,,,,,,,,,,False,5a16badafcdbcb001865f72d
+其他扩展附件,Ops-Core FAST护目罩,Ops-Core FAST Visor,,,,,,,,,,,False,5a16b672fcdbcb001912fa83
+其他扩展附件,Ops-Core FAST头盔多重打击防弹面罩,Ops-Core FAST multi-hit ballistic face shield,,,,,,,,,,,False,5a16b7e1fcdbcb00165aa6c9
+其他扩展附件,Ops Core皮卡汀尼导轨适配器,Ops-Core Picatinny Rail Adapter mount,,,,,,,,,,,,5a398b75c4a282000a51a266
+其他扩展附件,Ops Core单卡头导轨转接基座,Ops-Core Single Clamp Rail Adapter mount,,,,,,,,,,,,5a398ab9c4a282000c5a9842
+其他扩展附件,PNV-10T燕尾槽转接器,PNV-10T dovetail adapter,,,,,,,,,,,,5c0695860db834001b735461
+其他扩展附件,PNV-10T夜视仪,PNV-10T night vision goggles,,,,,,,,,,,,5c0696830db834001d23f5da
+其他扩展附件,PNV-57E 夜视仪,PNV-57E night vision goggles,,,,,,,,,,,,67506ca81f18589016006aa6
+其他扩展附件,PVS-7 Wilcox接口,PVS-7 Wilcox Adapter,,,,,,,,,,,,5c11046cd174af02a012e42b
+其他扩展附件,Rys-T 面罩,Rys-T face shield,,,,,,,,,,,False,5f60c85b58eff926626a60f7
+其他扩展附件,Steiner DBAL-PL 战术装置,Steiner DBAL-PL tactical device,,,,,,,,,,,,5d2369418abbc306c62e0c80
+其他扩展附件,Steiner LAS/TAC 2 战术手电,Steiner LAS/TAC 2 tactical flashlight,,,,,,,,,,,,5b07dd285acfc4001754240d
+其他扩展附件,SureFire M600 Scout 手电夹具基座,SureFire M600 Scout Light Thumbscrew Mount,,,,,,,,,,,,689c8981bce76ccfbf01862f
+其他扩展附件,SureFire M600 Ultra Scout 手电,SureFire M600 Ultra Scout Light,,,,,,,,,,,,689c887cd18a3665b8045743
+其他扩展附件,SureFire X400 Ultra 战术手电与镭射装置,SureFire X400 Ultra tactical flashlight with laser,,,,,,,,,,,,56def37dd2720bec348b456a
+其他扩展附件,Surefire XC1战术手电,SureFire XC1 tactical flashlight,,,,,,,,,,,,5a7b483fe899ef0016170d15
+其他扩展附件,T7 热成像目镜（附夜视仪基座）,T-7 Thermal Goggles with a Night Vision mount,,,,,,,,,,,,5c110624d174af029e69734c
+其他扩展附件,Ops-Core头盔Tac-Kek Heavy Trooper面罩,Tac-Kek Heavy Trooper mask for Ops-Core-type helmets,,,,,,,,,,,False,5ea058e01dbce517f324b3e2
+其他扩展附件,Team Wendy EXFIL 防弹护颚（黑色）,Team Wendy EXFIL Ballistic Mandible (Black),,,,,,,,,,,False,6a834d1f992762b7bf08ffd2
+其他扩展附件,Team Wendy EXFIL 防弹护颚（狼棕色）,Team Wendy EXFIL Ballistic Mandible (Coyote Brown),,,,,,,,,,,False,6a834d286cfa76129a0923b8
+其他扩展附件,Team Wendy EXFIL 防弹护颚（复合迷彩）,Team Wendy EXFIL Ballistic Mandible (MultiCam),,,,,,,,,,,False,6a834d307bea762f500e1b59
+其他扩展附件,TW EXFIL 防弹头盔面罩（黑色）,Team Wendy EXFIL Ballistic face shield (Black),,,,,,,,,,,False,5e00cdd986f7747473332240
+其他扩展附件,TW EXFIL 防弹头盔面罩（狼棕色）,Team Wendy EXFIL Ballistic face shield (Coyote Brown),,,,,,,,,,,False,5e01f37686f774773c6f6c15
+其他扩展附件,TW EXFIL 护耳（黑色）,Team Wendy EXFIL Ear Covers (Black),,,,,,,,,,,False,5e00cfa786f77469dc6e5685
+其他扩展附件,TW EXFIL 护耳（狼棕色）,Team Wendy EXFIL Ear Covers (Coyote Brown),,,,,,,,,,,False,5e01f31d86f77465cf261343
+其他扩展附件,Team Wendy EXFIL 盔罩（极地碎屑迷彩）,Team Wendy EXFIL helmet cover (Arctic Chocolate Chip),,,,,,,,,,,False,6a8355f881430c75c10db040
+其他扩展附件,Team Wendy EXFIL 盔罩（黑系复合迷彩）,Team Wendy EXFIL helmet cover (MultiCam Black),,,,,,,,,,,False,69e24f4f9e6ca1b32508bfbc
+其他扩展附件,Team Wendy EXFIL 盔罩（复合迷彩）,Team Wendy EXFIL helmet cover (MultiCam),,,,,,,,,,,False,6a8355f08ce81861440b6ec1
+其他扩展附件,Team Wendy EXFIL 盔罩（Pencott 荒林迷彩）,Team Wendy EXFIL helmet cover (Pencott WildWood),,,,,,,,,,,False,6a8355e36a6ba231700536f6
+其他扩展附件,Team Wendy EXFIL 盔罩（狼灰色）,Team Wendy EXFIL helmet cover (Wolf Gray),,,,,,,,,,,False,6a835600c0378ed820059151
+其他扩展附件,Ultrafire WF-501B手电筒,Ultrafire WF-501B flashlight,,,,,,,,,,,,57d17c5e2459775a5c57d17d
+其他扩展附件,Ops-Core SLAAP 附加防弹板（黄褐色）,Velocity Systems SLAAP Plate (Tan),,,,,,,,,,,False,5c0e66e2d174af02a96252f4
+其他扩展附件,Vulkan-5面罩,Vulkan-5 helmet face shield,,,,,,,,,,,False,5ca2113f86f7740b2547e1d2
+其他扩展附件,Wilcox L4G24 夜视仪支架 (黑色),Wilcox L4G24 NVG Mount (Black),,,,,,,,,,,,689dbded6c7e684817080c29
+其他扩展附件,Wilcox L4G24 夜视仪支架 (狼棕色),Wilcox L4G24 NVG Mount (Coyote),,,,,,,,,,,,689b8883b49f27df1c0873f8
+其他扩展附件,Wilcox RAPTAR ES 战术测距仪,Wilcox RAPTAR ES Tactical Rangefinder,,,,,,,,,,,,61605d88ffa6e502ac5e7eeb
+其他扩展附件,ZSh-1-2M面罩,ZSh-1-2M face shield,,,,,,,,,,,False,5aa7e3abe5b5b000171d064d
+其他扩展附件,Zenit 2D 战术手电,Zenit 2D flashlight,,,,,,,,,,,,646f62fee779812413011ab7
+其他扩展附件,Zenit KR-2 老款手电基座,Zenit KR-2 old gen mount,,,,,,,,,,,,646f6322f43d0c5d62063715
+其他扩展附件,Zenit Klesch-2IKS 红外补光/激光指示器,Zenit Klesch-2IKS IR illuminator with laser,,,,,,,,,,,,5a5f1ce64f39f90b401987bc
+其他扩展附件,Zenit 2P Klesch 手电激光指示器,Zenit Klesch-2P flashlight with laser,,,,,,,,,,,,560d657b4bdc2da74d8b4572
+其他扩展附件,Zenit Klesch-2U 战术手电,Zenit Klesch-2U tactical flashlight,,,,,,,,,,,,5b3a337e5acfc4704b4a19a0
+其他扩展附件,Zenit Perst-3战术设备,Zenit Perst-3 tactical device,,,,,,,,,,,,5c5952732e2216398b5abda2
+头部,Armasight夜视镜头罩基座,Armasight NVG head strap,,,,,,,,,,,False,5c066ef40db834001966a595
+头部,陆军帽,Army cap,,,,,,,,,,,False,59e770f986f7742cbe3164ef
+头部,黑色军帽,Army cap (Black),,,,,,,,,,,False,603618feffd42c541047f771
+头部,CADPAT军帽,Army cap (CADPAT),,,,,,,,,,,False,6040de02647ad86262233012
+头部,军帽（黄褐色）,Army cap (Coyote Tan),,,,,,,,,,,False,603619720ca681766b6a0fc4
+头部,沙漠军帽,Army cap (Desert),,,,,,,,,,,False,60361b0b5a45383c122086a1
+头部,Flora军帽,Army cap (Flora),,,,,,,,,,,False,60361a7497633951dc245eb4
+头部,UCP军帽,Army cap (UCP),,,,,,,,,,,False,60361b5a9a15b10d96792291
+头部,BEAR 棒球帽（黑色）,BEAR baseball cap (Black),,,,,,,,,,,False,5b40e5e25acfc4001a599bea
+头部,BEAR 棒球帽（橄榄绿）,BEAR baseball cap (Olive Drab),,,,,,,,,,,False,5aa2b87de5b5b00016327c25
+头部,BOSS鸭舌帽,BOSS cap,,,,,,,,,,,False,60a7acf20c5cb24b01346648
+头部,头巾,Bandana,,,,,,,,,,,False,5b43271c5acfc432ff4dce65
+头部,棒球帽,Baseball cap,,,,,,,,,,,False,572b7d8524597762b472f9d1
+头部,棒球帽（波士顿）,Baseball cap (Boston),,,,,,,,,,,False,69ceab1a8562e71bbe063511
+头部,逃离塔科夫徽章棒球帽,Baseball cap (EFT Patch),,,,,,,,,,,False,68f263f099d2172e150d7ff8
+头部,棒球帽（黑系复合迷彩）,Baseball cap (MultiCam Black),,,,,,,,,,,False,69ceab3a8562e71bbe063514
+头部,复合迷彩棒球帽,Baseball cap (MultiCam),,,,,,,,,,,False,6a8316cb0ccd0eb28d02f264
+头部,棒球帽（创伤）,Baseball cap (Trauma),,,,,,,,,,,False,6a8316e7608278aaac018b5b
+头部,白桦迷彩棒球帽 (Zaebtsa),Baseball cap (Zaebtsa Berezka),,,,,,,,,,,False,69ce8ea6c5fbc777150faf69
+头部,德国斑点迷彩棒球帽 (Zaebtsa),Baseball cap (Zaebtsa Flecktarn),,,,,,,,,,,False,69ce8fa8579d5d18300a1fd3
+头部,红色虎纹迷彩棒球帽 (Zaebtsa),Baseball cap (Zaebtsa Red Tiger Stripe),,,,,,,,,,,False,6a622f797a1ca14e57077819
+头部,林地迷彩棒球帽 (Zaebtsa),Baseball cap (Zaebtsa Woodland),,,,,,,,,,,False,6a622ebeace4474db90fc85c
+头部,Basmach皮革帽,Basmach leather cap,,,,,,,,,,,False,65749ccf33fdc9c0cf06d3ca
+头部,无檐毛线帽,Beanie,,,,,,,,,,,False,572b7fa124597762b472f9d2
+头部,黑色贝雷帽,Beret (Black),,,,,,,,,,,False,5f60e6403b85f6263c14558c
+头部,蓝色贝雷帽,Beret (Blue),,,,,,,,,,,False,5f60e7788adaa7100c3adb49
+头部,橄榄绿贝雷帽,Beret (Olive Drab),,,,,,,,,,,False,5f60e784f2bcbb675b00dac7
+头部,Big Pipe的头巾,Big Pipe's bandana,,,,,,,,,,,False,628e4dd1f477aa12234918aa
+头部,森林爷爷帽,Ded Moroz hat,,,,,,,,,,,False,5a43943586f77416ad2f06e2
+头部,Domontovich 毛帽,Domontovich ushanka hat,,,,,,,,,,,False,6937f02dfd6488bb27024839
+头部,Door Kicker 奔尼帽,Door Kicker boonie hat,,,,,,,,,,,False,5d96141523f0ea1b7f2aacab
+头部,竞技场棒球帽,EFT: ARENA baseball cap,,,,,,,,,,,False,68daab6d1e0a6a3f2f0db279
+头部,竞技场棒球帽,EFT: ARENA baseball cap,,,,,,,,,,,False,68deaddfd149b3493e049c13
+头部,EMERCOM 帽子,EMERCOM cap,,,,,,,,,,,False,5aa2b89be5b5b0001569311f
+头部,精灵帽,Elf hat,,,,,,,,,,,False,675aadf3003bb2e826030996
+头部,Gus 棒球帽,Gus baseball cap,,,,,,,,,,,False,65749cb8e0423b9ebe0c79c9
+头部,鹿角帽,Hat with antlers,,,,,,,,,,,False,675aae1c26dc64e17800fee6
+头部,Jack Pyke Hunting LLCS奔尼帽,Jack Pyke Hunting LLCS boonie hat,,,,,,,,,,,False,618aef6d0a5a59657e5f55ee
+头部,Kinda牛仔帽,Kinda cowboy hat,,,,,,,,,,,False,5aa2b9ede5b5b000137b758b
+头部,Kotton无檐小便帽,Kotton beanie,,,,,,,,,,,False,5bd073c986f7747f627e796c
+头部,皮帽,Leather cap,,,,,,,,,,,False,61c18db6dfd64163ea78fbb4
+头部,军用科技奔尼帽,MIL-TEC boonie hat,,,,,,,,,,,False,5b4327aa5acfc400175496e0
+头部,新年苏联毛帽,New Year ushanka hat,,,,,,,,,,,False,6937efd50543dcc2560a2c81
+头部,警帽,Police cap,,,,,,,,,,,False,5aa2b8d7e5b5b00014028f4a
+头部,绒球毛线帽,Pompon hat,,,,,,,,,,,False,5b4329075acfc400153b78ff
+头部,Rivals 2020 圆帽,Rivals 2020 beanie,,,,,,,,,,,False,5f994730c91ed922dd355de3
+头部,Rivals 2020 帽,Rivals 2020 cap,,,,,,,,,,,False,5f99418230835532b445e954
+头部,圣诞老人帽,Santa hat,,,,,,,,,,,False,5a43957686f7742a2c2f11b0
+头部,带眼洞滑雪头套,Ski hat with holes for eyes,,,,,,,,,,,False,5ab8f20c86f7745cdb629fb2
+头部,Stich Profi 奇美拉奔尼帽,Stich Profi Chimera boonie hat,,,,,,,,,,,False,60b52e5bc7d8103275739d67
+头部,战术羊绒帽（黄褐色）,Tactical fleece beanie (Tan),,,,,,,,,,,False,5aa2ba19e5b5b00014028f4e
+头部,USEC 棒球帽（黑色）,USEC baseball cap (Black),,,,,,,,,,,False,5b40e61f5acfc4001a599bec
+头部,USEC 棒球帽（灰褐色）,USEC baseball cap (Coyote),,,,,,,,,,,False,5aa2a7e8e5b5b00016327c16
+头部,UX PRO无檐小便帽,UX PRO beanie,,,,,,,,,,,False,5aa2ba46e5b5b000137b758d
+头部,带耳罩的苏联毛帽,Ushanka ear flap hat,,,,,,,,,,,False,59e7708286f7742cbd762753
+头部,复仇Zryachiy巴拉克拉瓦（折叠）,Vengeful Zryachiy's balaclava (folded),,,,,,,,,,,False,6531119b9afebff7ff0a1769
+头部,Wilcox Skull Lock头罩基座,Wilcox Skull Lock head mount,,,,,,,,,,,False,5a16bb52fcdbcb001a3b00dc
+头部,Zryachiy巴拉克拉瓦帽子,Zryachiy's balaclava (folded),,,,,,,,,,,False,636270263f2495c26f00b007
+眼部,6B34防破片护目镜,6B34 anti-fragmentation glasses,,,,,,,,,,,False,5b432be65acfc433000ed01f
+眼部,防破片护目镜,Anti-fragmentation glasses,,,,,,,,,,,False,59e770b986f7742cbd762754
+眼部,Dundukk运动太阳镜,Dundukk sport sunglasses,,,,,,,,,,,False,5aa2b986e5b5b00014028f4c
+眼部,Dundukk 运动太阳镜（橙色镜片）,Dundukk sport sunglasses (Orange lenses),,,,,,,,,,,False,67af41dd1eb308667602db4a
+眼部,Crossbow战术目镜,ESS Crossbow tactical glasses,,,,,,,,,,,False,5d5fca1ea4b93635fd598c07
+眼部,斐格力太阳镜,Figley sunglasses,,,,,,,,,,,False,68beded9233f2c935b0eda04
+眼部,斐格力太阳镜 (绿色),Figley sunglasses (Green),,,,,,,,,,,False,68bedee076e02b9e340ef111
+眼部,斐格力太阳镜 (红色),Figley sunglasses (Red),,,,,,,,,,,False,68bedeedd6da72c13f03db93
+眼部,Fit Viper 防护眼镜 (Actualbush),Fit Viper glasses (Actualbush),,,,,,,,,,,False,6a8317166a6ba231700536ce
+眼部,Fit Viper 防护眼镜 (Exec),Fit Viper glasses (Exec),,,,,,,,,,,False,6a83172b6a6ba231700536d1
+眼部,Fit Viper 防护眼镜 (Straya),Fit Viper glasses (Straya),,,,,,,,,,,False,6a83173e350dd848e70feeec
+眼部,气焊护目镜,Gas welder safety goggles,,,,,,,,,,,False,61c18d83b00456371a66814b
+眼部,Gatorz Specter 军规防弹眼镜,Gatorz Specter MILSPEC ballistic glasses,,,,,,,,,,,False,689b3fffa1295e322207a677
+眼部,"JohnB ""Liquid DNB""墨镜",JohnB Liquid DNB glasses,,,,,,,,,,,False,62a09e410b9d3c46de5b6e78
+眼部,反光太阳镜 (蓝色),Mirror glasses (Blue),,,,,,,,,,,False,68bedd9879c8186398098e69
+眼部,反光太阳镜 (绿色),Mirror glasses (Green),,,,,,,,,,,False,68bedd86191bb52a5605af8e
+眼部,反光太阳镜 (白色),Mirror glasses (White),,,,,,,,,,,False,68bedd43af253218c00ebbb2
+眼部,NPP KIASS Condor 护目镜,NPP KlASS Condor glasses,,,,,,,,,,,False,603409c80ca681766b6a0fb2
+眼部,Oakley SI Batwolf 墨镜,Oakley SI Batwolf glasses,,,,,,,,,,,False,62a61c988ec41a51b34758d5
+眼部,Oakley SI Gascan 墨镜,Oakley SI Gascan glasses,,,,,,,,,,,False,5d6d2e22a4b9361bd5780d05
+眼部,Oakley SI M Frame 护目镜,Oakley SI M Frame safety glasses,,,,,,,,,,,False,5c1a1cc52e221602b3136e3d
+眼部,Oakley SI M Frame 护目镜（橙色镜片）,Oakley SI M Frame safety glasses (Orange lenses),,,,,,,,,,,False,67af42942676ade5750b50e8
+眼部,Pyramex Proximity防护眼镜,Pyramex Proximity safety glasses,,,,,,,,,,,False,5c0d32fcd174af02a1659c75
+眼部,雷硼飞行员墨镜,RayBench Aviator glasses,,,,,,,,,,,False,5d6d2ef3a4b93618084f58bd
+眼部,雷硼飞行员墨镜（绿色镜片）,RayBench Aviator glasses (Green lenses),,,,,,,,,,,False,67af425c2676ade5750b50e6
+眼部,雷硼嬉皮太阳镜,RayBench Hipster Reserve sunglasses,,,,,,,,,,,False,5aa2b9aee5b5b00015693121
+眼部,Revision ShadowStrike 战术眼镜（灰色）,Revision ShadowStrike tactical glasses (Gray),,,,,,,,,,,False,69cfc77a596291dd380576e6
+眼部,Revision ShadowStrike 战术眼镜（黄褐色）,Revision ShadowStrike tactical glasses (Tan),,,,,,,,,,,False,69cfc7699aed3ea997094cce
+眼部,圆框太阳镜,Round frame sunglasses,,,,,,,,,,,False,5aa2b923e5b5b000137b7589
+眼部,圆框太阳镜（绿色镜片）,Round frame sunglasses (Green lenses),,,,,,,,,,,False,67af42b38d9ef5c57e0d5126
+眼部,百叶窗太阳镜 (黑色),Shutter glasses (Black),,,,,,,,,,,False,68d6b3568f9527c33609ce83
+眼部,百叶窗太阳镜 (蓝色),Shutter glasses (Blue),,,,,,,,,,,False,68bede1d233f2c935b0eda02
+眼部,百叶窗太阳镜 (绿色),Shutter glasses (Green),,,,,,,,,,,False,68bede2876e02b9e340ef10f
+眼部,百叶窗太阳镜 (红色),Shutter glasses (Red),,,,,,,,,,,False,68bede2fd6da72c13f03db91
+眼部,百叶窗太阳镜 (白色),Shutter glasses (White),,,,,,,,,,,False,68bede355f1439bc3c0bf814
+眼部,大佬墨镜,Sunglasses (Deal With It),,,,,,,,,,,False,68bede896b0736bebc012ad7
+眼部,战术目镜,Tactical glasses,,,,,,,,,,,False,557ff21e4bdc2d89578b4586
+眼部,Twitch Rivals 2020 眼镜,Twitch Rivals 2020 glasses,,,,,,,,,,,False,5e71f70186f77429ee09f183
+眼部,Wiley X SPEAR 防护眼镜（黑色）,Wiley X SPEAR ballistic goggles (Black),,,,,,,,,,,False,69cfe083ce0df53f230f29b0
+眼部,Wiley X SPEAR 防护眼镜（黄褐色）,Wiley X SPEAR ballistic goggles (Tan),,,,,,,,,,,False,69cfe095b96c8e8d3e002aa3
+面部,竞技场杯系列巴拉克拉瓦,Arena Cup Series balaclava,,,,,,,,,,,False,67f90180f07898267b0a4ed7
+面部,天文学家面具,Astronomer mask,,,,,,,,,,,False,67602a39c8e72a73250de739
+面部,Avon M53A1 防毒面具,Avon M53A1 gas mask,,,,,,,,,,,False,689b880fff8b4adc420f5b56
+面部,Aybolit 医生面具,Aybolit mask,,,,,,,,,,,False,676029e22749de558a0b7e69
+面部,Baddie的红胡子,Baddie's red beard,,,,,,,,,,,False,62a09dd4621468534a797ac7
+面部,巴拉克拉瓦头套,Balaclava,,,,,,,,,,,False,572b7f1624597762ae139822
+面部,“为死而生”巴拉克拉瓦头套,Balaclava (Born to Die),,,,,,,,,,,False,67a9cd28cade15e0f00123b6
+面部,天狗恶魔巴拉克拉瓦头套,Balaclava (Demon),,,,,,,,,,,False,67a9e9e0c185de5a4d0c2a13
+面部,“恐惧”巴拉克拉瓦头套,Balaclava (Fear),,,,,,,,,,,False,67a9ea004fb4a4a8a00d2828
+面部,绿色巴拉克拉瓦头套,Balaclava (Green),,,,,,,,,,,False,67a9cc9cf05be177170bcd76
+面部,奢华巴拉克拉瓦头套,Balaclava (Luxury),,,,,,,,,,,False,67a9cd6ecade15e0f00123b8
+面部,“惹不起”巴拉克拉瓦头套,Balaclava (Not Nice),,,,,,,,,,,False,67a9cd381fb22063280728a6
+面部,红鼻子巴拉克拉瓦头套,Balaclava (Red Nose),,,,,,,,,,,False,67a9e9d04fb4a4a8a00d2826
+面部,赤鬼巴拉克拉瓦头套,Balaclava (Red Oni),,,,,,,,,,,False,67a9ea39de7fb0f19e077da6
+面部,疤脸巴拉克拉瓦头套,Balaclava (Scars),,,,,,,,,,,False,67a9ccfff05be177170bcd78
+面部,抓痕巴拉克拉瓦头套,Balaclava (Scratches),,,,,,,,,,,False,67a9cd18f05be177170bcd7a
+面部,骷髅巴拉克拉瓦头套,Balaclava (Skull),,,,,,,,,,,False,67a9e9f09de6826a650ee074
+面部,诡笑巴拉克拉瓦头套,Balaclava (Smile),,,,,,,,,,,False,67a9ea98de7fb0f19e077da8
+面部,独角兽巴拉克拉瓦头套,Balaclava (Unicorn),,,,,,,,,,,False,68a9acd9389d6cb1f90af562
+面部,白色恶鬼巴拉克拉瓦头套,Balaclava (White Oni),,,,,,,,,,,False,67a9ea7e4fb4a4a8a00d282a
+面部,白色巴拉克拉瓦头套,Balaclava (White),,,,,,,,,,,False,675ac888803644528007b3f6
+面部,黄色恶鬼巴拉克拉瓦头套,Balaclava (Yellow Oni),,,,,,,,,,,False,67a9ea10c185de5a4d0c2a15
+面部,黄色巴拉克拉瓦头套,Balaclava (Yellow),,,,,,,,,,,False,67a9cd55c2a2d940930aec86
+面部,“Zaebtsa”巴拉克拉瓦头套,Balaclava (Zaebtsa),,,,,,,,,,,False,68a9adc2bc09b91c4f07dbe6
+面部,Big Pipe的烟斗,Big Pipe's smoking pipe,,,,,,,,,,,False,62a61bbf8ec41a51b34758d2
+面部,洋葱头面具,Cipollino mask,,,,,,,,,,,False,676029ca2749de558a0b7e67
+面部,Cold Fear 隔热巴拉克拉瓦头套,Cold Fear infrared balaclava,,,,,,,,,,,False,5ab8f39486f7745cd93a1cca
+面部,Cold Fear 隔热巴拉克拉瓦头套（外星人）,Cold Fear infrared balaclava (Alien),,,,,,,,,,,False,68beef31a3433485d30d5ae1
+面部,Cold Fear 隔热巴拉克拉瓦头套（蓝色苔纹）,Cold Fear infrared balaclava (Blue Moss),,,,,,,,,,,False,69c129fe5929f7d94804fe30
+面部,Cold Fear 隔热巴拉克拉瓦头套（沙漠防夜视迷彩）,Cold Fear infrared balaclava (DNC),,,,,,,,,,,False,69c12d74e0921a7ebc0f0a58
+面部,Cold Fear 隔热巴拉克拉瓦头套（DPM 沙漠迷彩）,Cold Fear infrared balaclava (DPM Desert),,,,,,,,,,,False,67a9dccf9de6826a650ee06a
+面部,Cold Fear 隔热巴拉克拉瓦头套（绿色）,Cold Fear infrared balaclava (Green),,,,,,,,,,,False,67a9dc769de6826a650ee066
+面部,Cold Fear 隔热巴拉克拉瓦头套（Kukla 迷彩）,Cold Fear infrared balaclava (Kukla),,,,,,,,,,,False,69c133c82c6b85dee30fab20
+面部,Cold Fear 隔热巴拉克拉瓦头套 (M90),Cold Fear infrared balaclava (M90),,,,,,,,,,,False,69d46480fe02b60eed07a402
+面部,Cold Fear 隔热巴拉克拉瓦头套（高原复合迷彩）,Cold Fear infrared balaclava (MultiCam Alpine),,,,,,,,,,,False,6936ff4ec5b365205f082e38
+面部,Cold Fear 隔热巴拉克拉瓦头套（热带复合迷彩）,Cold Fear infrared balaclava (MultiCam Tropic),,,,,,,,,,,False,67a9dce47faa4210bb0807c8
+面部,Cold Fear 隔热巴拉克拉瓦头套（橡木纹）,Cold Fear infrared balaclava (Oak),,,,,,,,,,,False,67a9dca99de6826a650ee068
+面部,Cold Fear 隔热巴拉克拉瓦头套（SBEU）,Cold Fear infrared balaclava (SBEU),,,,,,,,,,,False,67a9dc997faa4210bb0807c6
+面部,Cold Fear 隔热巴拉克拉瓦头套（生存迷彩）,Cold Fear infrared balaclava (Surpat),,,,,,,,,,,False,67a9dcbac185de5a4d0c2a06
+面部,Cold Fear 隔热巴拉克拉瓦头套（虎纹迷彩）,Cold Fear infrared balaclava (Tiger Stripe),,,,,,,,,,,False,67a9dd619de6826a650ee06c
+面部,Cold Fear 隔热巴拉克拉瓦头套（台风）,Cold Fear infrared balaclava (Typhon),,,,,,,,,,,False,68beef6ca3433485d30d5ae3
+面部,恐怖骷髅面具,Deadly Skull mask,,,,,,,,,,,False,5b432b6c5acfc4001a599bf0
+面部,Death Shadow (死亡阴影) 轻量化防弹面具 (金色),Death Shadow lightweight armored mask (Gold),,,,,,,,,,,False,68a9b821cdf661cc5a0626c6
+面部,Death Shadow (死亡阴影) 轻量化防弹面具 (白色),Death Shadow lightweight armored mask (White),,,,,,,,,,,False,68a9b873a4b28d56c80a1818
+面部,Death Shadow（死亡阴影）面具,Death Shadow mask,,,,,,,,,,,False,6570aead4d84f81fd002a033
+面部,Death Shadow（死亡阴影）面具（灰色）,Death Shadow mask (Gray),,,,,,,,,,,False,68a9b852cdf661cc5a0626c9
+面部,DevTaс 武士下颊 防弹面具,DevTaс Samurai Menpo Mask,,,,,,,,,,,False,68bee22e79c8186398098e6d
+面部,DevTaс 武士下颊 防弹面具 (金色),DevTaс Samurai Menpo Mask (Gold),,,,,,,,,,,False,68bee238a48c3c320808abc4
+面部,DevTaс 武士下颊 防弹面具 (紫色),DevTaс Samurai Menpo Mask (Purple),,,,,,,,,,,False,68bee23f6b0736bebc012add
+面部,DevTaс 武士下颊 防弹面具 (白色),DevTaс Samurai Menpo Mask (White),,,,,,,,,,,False,68bee246ede5c8489f08e1b3
+面部,极寒天气面具,Extreme cold weather face mask,,,,,,,,,,,False,69412e1d0045b2176002e4eb
+面部,无头鬼面具,Faceless mask,,,,,,,,,,,False,6176a48d732a664031271438
+面部,假胡子,Fake mustache,,,,,,,,,,,False,5bd073a586f7747e6f135799
+面部,假白胡子,Fake white beard,,,,,,,,,,,False,5c1a1e3f2e221602b66cc4c2
+面部,狐狸面具,Fox mask,,,,,,,,,,,False,676029f997f19b78f00a0197
+面部,GP-5防毒面具,GP-5 gas mask,,,,,,,,,,,False,5b432c305acfc40019478128
+面部,GP-7防毒面具,GP-7 gas mask,,,,,,,,,,,False,60363c0c92ec1c31037959f5
+面部,Gentex Ops-Core SOTR 面罩,Gentex Ops-Core SOTR respirator,,,,,,,,,,,False,689b404db49f27df1c0873f6
+面部,幽灵头套,Ghost balaclava,,,,,,,,,,,False,5ab8f4ff86f77431c60d91ba
+面部,幽灵半面巾,Ghost half-mask,,,,,,,,,,,False,6571bde39837cc51b800c212
+面部,食尸鬼面具,Ghoul mask,,,,,,,,,,,False,6176a40f0b8c0312ac75a3d3
+面部,Glorious E 面具,Glorious E mask,,,,,,,,,,,False,62a09e08de7ac81993580532
+面部,绿毛怪 Grinch 面具,Grinch mask,,,,,,,,,,,False,67602a0f97f19b78f00a0199
+面部,野兔面具,Hare mask,,,,,,,,,,,False,67602a23c8e72a73250de737
+面部,骠骑兵式小胡子,Hussar mustache,,,,,,,,,,,False,68bedfdd233f2c935b0eda06
+面部,杰森面具,Jason mask,,,,,,,,,,,False,5bd071d786f7747e707b93a3
+面部,遮脸半面巾,Lower half-mask,,,,,,,,,,,False,572b7fa524597762b747ce82
+面部,半面巾（绿色头套图样）,Lower half-mask (Balaclavas Green),,,,,,,,,,,False,67a5f9c8fafb8efd440694b8
+面部,半面巾（红色头套图样）,Lower half-mask (Balaclavas Red),,,,,,,,,,,False,67a5f9e7f7041a25760dda38
+面部,半面巾（白色头套图样）,Lower half-mask (Balaclavas White),,,,,,,,,,,False,67a5fa01fafb8efd440694ba
+面部,半面巾（亡灵节）,Lower half-mask (El Día de Muertos),,,,,,,,,,,False,67a5f989f7041a25760dda36
+面部,半面巾（苔藓迷彩）,Lower half-mask (Moss),,,,,,,,,,,False,67a5f968fafb8efd440694b6
+面部,半面巾（复合迷彩）,Lower half-mask (MultiCam),,,,,,,,,,,False,67a5f917dfdf568c9009af6b
+面部,半面巾（圣诞骷髅）,Lower half-mask (Skull Santa),,,,,,,,,,,False,6936fe4a3f4d6dfa3900c33c
+面部,半面巾（鬼魂）,Lower half-mask (Wraith),,,,,,,,,,,False,67a5f9a193f7b62b6b0f6576
+面部,半面巾（僵尸）,Lower half-mask (Zombie),,,,,,,,,,,False,67a5f94e802d287c670bb966
+面部,MSA Millennium 暴乱控制防毒面具,MSA Millennium Riot Control gas mask,,,,,,,,,,,False,6a83168651cfbe231b091a0f
+面部,Misha Mayorov的面具,Misha Mayorov mask,,,,,,,,,,,False,5bd0716d86f774171822ef4b
+面部,Momex巴拉克拉瓦头套,Momex balaclava,,,,,,,,,,,False,5b432f3d5acfc4704b4a1dfb
+面部,氯丁橡胶面具,Neoprene mask,,,,,,,,,,,False,5b4326435acfc433000ed01d
+面部,氯丁橡胶面具（路易伪登）,Neoprene mask (Loui Peeton),,,,,,,,,,,False,67aaf82d508ee9b6440e9c46
+面部,氯丁橡胶面具（自由摔跤）,Neoprene mask (Lucha Libre),,,,,,,,,,,False,67aaf84104dca1c82c071cf6
+面部,氯丁橡胶面具（M90 沙漠迷彩）,Neoprene mask (M90 Desert),,,,,,,,,,,False,67aaf808bf7609058606a926
+面部,氯丁橡胶面具（鬼）,Neoprene mask (ONI),,,,,,,,,,,False,67aaf879508ee9b6440e9c48
+面部,氯丁橡胶面具（非礼勿言）,Neoprene mask (Say Nothing),,,,,,,,,,,False,67aaf863de7fb0f19e077db9
+面部,氯丁橡胶面具（僵尸）,Neoprene mask (Zombie),,,,,,,,,,,False,67aaf851bf7609058606a928
+面部,Nut Sack 巴拉克拉瓦头套,Nut Sack balaclava,,,,,,,,,,,False,69398e94ca94fd2877039504
+面部,Pestily 瘟疫面具,Pestily plague mask,,,,,,,,,,,False,5e54f79686f7744022011103
+面部,呼吸面罩,Respirator,,,,,,,,,,,False,59e7715586f7742ee5789605
+面部,鸡哥面具,Rooster mask,,,,,,,,,,,False,676029a6bdead929d40bc368
+面部,破碎面具,Shattered mask,,,,,,,,,,,False,5b432b2f5acfc4771e1c6622
+面部,提花头巾（绿色）,Shemagh (Green),,,,,,,,,,,False,5ab8f85d86f7745cd93a1cf5
+面部,提花头巾（黄褐色）,Shemagh (Tan),,,,,,,,,,,False,5b4325355acfc40019478126
+面部,Shroud 半面巾,Shroud half-mask,,,,,,,,,,,False,5e54f76986f7740366043752
+面部,瘦长鬼面具,Slender mask,,,,,,,,,,,False,5bd06f5d86f77427101ad47c
+面部,Smoke巴拉克拉瓦头套,Smoke balaclava,,,,,,,,,,,False,5fd8d28367cb5e077335170f
+面部,恐怖头颅面具,Spooky skull mask,,,,,,,,,,,False,635267ab3c89e2112001f826
+面部,Twitch Rivals 2020 半面巾,Twitch Rivals 2020 half-mask,,,,,,,,,,,False,5e71fad086f77422443d4604
+面部,Twitch Rivals 2020 面罩,Twitch Rivals 2020 mask,,,,,,,,,,,False,5e71f6be86f77429f2683c44
+面部,Twitch Rivals 2021 巴拉克拉瓦,Twitch Rivals 2021 balaclava,,,,,,,,,,,False,607f201b3c672b3b3a24a800
+面部,复仇Zryachiy巴拉克拉瓦,Vengeful Zryachiy's balaclava,,,,,,,,,,,False,6530e8587cbfc1e309011e37
+面部,Work Peak 运动面罩,Work Peak training mask,,,,,,,,,,,False,68bee0ee79c8186398098e6b
+面部,Work Peak 运动面罩 (灰色),Work Peak training mask (Gray),,,,,,,,,,,False,68bee1066b0736bebc012adb
+面部,Work Peak 运动面罩 (健身房打卡),Work Peak training mask (Gym Duty),,,,,,,,,,,False,68bee0fac89ccaee060c81d4
+面部,Work Peak 运动面罩 (鲨鱼嘴),Work Peak training mask (Sharky),,,,,,,,,,,False,68bee20bede5c8489f08e1b1
+面部,Work Peak 运动面罩 (黄色),Work Peak training mask (Yellow),,,,,,,,,,,False,68bee21213febe37b20e7e11
+面部,摔跤传奇假胡子,Wrestling Legend mustache,,,,,,,,,,,False,68bedfa56b0736bebc012ad9
+面部,Zryachiy巴拉克拉瓦,Zryachiy's balaclava,,,,,,,,,,,False,63626d904aa74b8fe30ab426

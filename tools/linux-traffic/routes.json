@@ -1,0 +1,23 @@
+{
+  "/": "home",
+  "/index.html": "home",
+  "/api/bootstrap": "catalog",
+  "/api/choices": "catalog",
+  "/api/catalog/items": "catalog",
+  "/api/catalog/presets": "catalog",
+  "/api/catalog/roots": "catalog",
+  "/api/catalog/preset-slots": "catalog",
+  "/api/status": "catalog",
+  "/api/market/history": "history",
+  "/api/run/data/search": "search",
+  "/api/run/price/route": "route",
+  "/api/run/price/sell": "sell",
+  "/api/run/loadout/optimize": "solve",
+  "/api/run/loadout/preset": "preset",
+  "/api/run/loadout/head": "head",
+  "/api/run/loadout/sensitivity": "sensitivity",
+  "/api/run/market/radar": "market",
+  "/api/run/market/price-gap": "market",
+  "/api/variants": "variants",
+  "/api/variants/select": "replace"
+}

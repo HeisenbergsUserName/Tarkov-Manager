@@ -1,0 +1,20 @@
+{
+  "id": "GOLDEN-R7-IMPORT-001",
+  "requirement": "R7-FR-004",
+  "description": "A valid two-item source publishes once; a repeat with identical hashes adds no business rows; a conflicting same-id source blocks the whole run.",
+  "input": {
+    "valid_files": ["items/en/items.json", "items/zh/items.json", "config/disabled_items.json"],
+    "business_item_count": 2,
+    "disabled_item_count": 1,
+    "repeat_same_hash": true,
+    "conflicting_item_id": "fixture-a"
+  },
+  "expected": {
+    "dry_run_business_writes": 0,
+    "first_apply_item_rows": 2,
+    "repeat_apply_added_item_rows": 0,
+    "conflict_status": "blocked",
+    "conflict_added_business_rows": 0,
+    "source_files_modified": false
+  }
+}

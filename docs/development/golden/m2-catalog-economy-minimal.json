@@ -1,0 +1,74 @@
+{
+  "id": "GOLDEN-M2-DATA-001",
+  "requirements": ["R1-FR-001", "R1-FR-002", "R7-FR-002", "D-05", "D-06"],
+  "description": "Two-item bilingual Catalog with one slot relation and three mode-isolated Economy snapshots.",
+  "catalog": {
+    "revisionId": "cat-fixture-001",
+    "items": [
+      {
+        "itemId": "fixture-base",
+        "width": 2,
+        "height": 1,
+        "stackMaxSize": 1,
+        "texts": {
+          "en": {"name": "Fixture Base", "shortName": "Base"},
+          "zh-CN": {"name": "测试主体", "shortName": "主体"}
+        },
+        "aliases": ["base test"],
+        "slots": [
+          {
+            "slotId": "slot-part",
+            "required": true,
+            "allowedItemIds": ["fixture-part"],
+            "excludedItemIds": []
+          }
+        ]
+      },
+      {
+        "itemId": "fixture-part",
+        "width": 1,
+        "height": 1,
+        "stackMaxSize": 1,
+        "texts": {
+          "en": {"name": "Fixture Part", "shortName": "Part"},
+          "zh-CN": {"name": "测试零件", "shortName": "零件"}
+        },
+        "aliases": ["part test"],
+        "slots": []
+      }
+    ]
+  },
+  "economy": [
+    {
+      "mode": "pve",
+      "generationId": "eco-pve-001",
+      "catalogRevisionId": "cat-fixture-001",
+      "quotes": [{"itemId": "fixture-part", "source": "flea", "unitPriceRUB": 100}]
+    },
+    {
+      "mode": "pvp",
+      "generationId": "eco-pvp-001",
+      "catalogRevisionId": "cat-fixture-001",
+      "quotes": [{"itemId": "fixture-part", "source": "flea", "unitPriceRUB": 200}]
+    },
+    {
+      "mode": "pvps",
+      "generationId": "eco-pvps-001",
+      "catalogRevisionId": "cat-fixture-001",
+      "quotes": [{"itemId": "fixture-part", "source": "flea", "unitPriceRUB": 300}]
+    }
+  ],
+  "expected": {
+    "catalogItemCount": 2,
+    "relationshipCount": 1,
+    "orderedItemIds": ["fixture-base", "fixture-part"],
+    "search": {
+      "query": "测试零件",
+      "itemIds": ["fixture-part"],
+      "identityUnchangedWhenLocaleChanges": true
+    },
+    "modePricesRUB": {"pve": 100, "pvp": 200, "pvps": 300},
+    "crossModeReuseAllowed": false,
+    "missingPriceMeaning": null
+  }
+}

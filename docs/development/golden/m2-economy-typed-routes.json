@@ -1,0 +1,56 @@
+{
+  "id": "GOLDEN-M2-ECONOMY-TYPED-001",
+  "requirements": ["R1-FR-001", "R1-FR-002", "R1-FR-003", "R7-FR-005"],
+  "description": "Versioned typed Economy payload with flea, trader cash and one barter; no business field is inferred from evidence_json.",
+  "generation": {
+    "generationId": "eco-pve-typed-001",
+    "catalogRevisionId": "cat-fixture-001",
+    "mode": "pve",
+    "sourceFetchedAt": "2026-09-28T00:00:00Z",
+    "quotes": [
+      {
+        "itemId": "fixture-part",
+        "source": "flea",
+        "evidenceKey": "flea-current",
+        "unitPriceRUB": 120,
+        "minPlayerLevel": 15,
+        "noFlea": false
+      },
+      {
+        "itemId": "fixture-part",
+        "source": "trader_cash",
+        "evidenceKey": "prapor-cash-1",
+        "unitPriceRUB": 100,
+        "traderId": "prapor",
+        "requiredTraderLevel": 2,
+        "taskUnlockId": null,
+        "allowedEditions": [],
+        "buyLimit": 1
+      }
+    ],
+    "barters": [
+      {
+        "barterId": "prapor-barter-1",
+        "outputItemId": "fixture-part",
+        "outputCount": 2,
+        "traderId": "prapor",
+        "requiredTraderLevel": 2,
+        "taskUnlockId": null,
+        "allowedEditions": [],
+        "buyLimit": 1,
+        "requirements": [
+          {"itemId": "fixture-base", "quantity": 1}
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "quoteCount": 2,
+    "barterCount": 1,
+    "barterInputCount": 1,
+    "routeIds": ["flea:fixture-part:flea-current", "trader_cash:fixture-part:prapor-cash-1", "barter:prapor-barter-1"],
+    "quantityThreeBarterBatches": 2,
+    "quantityThreeRequiredBase": 2,
+    "evidenceJsonBusinessInferenceAllowed": false
+  }
+}

@@ -1,0 +1,26 @@
+[Unit]
+Description=HTTP to HTTPS redirect and ACME HTTP-01
+After=network.target
+
+[Service]
+EnvironmentFile=/etc/tarkov-manager/public.env
+DynamicUser=yes
+ExecStart=/opt/linux-traffic/runtime/bin/python -IB /opt/linux-traffic/live/redirect.py --host ${PUBLIC_HOST} --webroot /var/www/tarkov-acme
+Restart=on-failure
+RestartSec=3
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+PrivateTmp=true
+PrivateDevices=true
+RestrictAddressFamilies=AF_INET AF_UNIX
+InaccessiblePaths=-/var/lib/tarkov-feed -/var/lib/linux-traffic -/etc/letsencrypt
+MemoryMax=128M
+LimitCORE=0
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target

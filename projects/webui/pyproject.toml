@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tarkov-optimizer-webui"
+version = "0.1.0"
+description = "Windows standalone WebUI and headless CLI"
+requires-python = ">=3.12"
+dependencies = [
+    "tarkov-optimizer-core==1.0.0",
+    "tarkov-optimizer-windows==1.0.0",
+]
+
+[project.scripts]
+tarkov = "tarkov_optimizer_cli.cli:main"
+tarkov-webui = "tarkov_optimizer_webui.server:main"
+
+[tool.uv.sources]
+tarkov-optimizer-core = { path = "../core", editable = true }
+tarkov-optimizer-windows = { path = "../backends/windows", editable = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tarkov_optimizer_webui"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [".test-runs", "frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true

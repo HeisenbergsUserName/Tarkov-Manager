@@ -1,0 +1,12 @@
+[Unit]
+Description=Renew the IP certificate and apply any outstanding certificate change
+After=network-online.target linux-redirect.service
+Wants=network-online.target linux-redirect.service
+
+[Service]
+EnvironmentFile=/etc/tarkov-manager/public.env
+Type=oneshot
+TimeoutStartSec=15min
+UMask=0077
+ExecStart=/opt/certbot/bin/certbot renew --cert-name ${PUBLIC_HOST} --non-interactive --no-random-sleep-on-renew
+ExecStart=/bin/bash /opt/linux-traffic/live/apply-certificate.sh

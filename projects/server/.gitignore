@@ -1,0 +1,4 @@
+/.test-runs/
+/dist/
+/.venv/
+/.ruff_cache/

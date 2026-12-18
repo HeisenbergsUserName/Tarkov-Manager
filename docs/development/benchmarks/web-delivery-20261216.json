@@ -1,0 +1,3358 @@
+{
+  "viewport": [
+    2560,
+    1440
+  ],
+  "unit": "ms",
+  "notes": {
+    "before": "release-sample-5, public",
+    "test-buffered": "release-sample-6 private loopback via SSH",
+    "control": "private site, same assets, single vs batch",
+    "live": "public release-sample-6",
+    "live-ab": "fresh contexts. original disables IntersectionObserver for the icon loader, batch uses the normal frontend. batch-4 timed out waiting for the catalog; retry shown.",
+    "buffered": "browser delivers primary response to UI only at EOF",
+    "network": "resource entries with positive transferSize through the observation cutoff, including revalidation",
+    "errors": "no request payloads, nonces, IDs or player data recorded"
+  },
+  "results": {
+    "before-buffered": {
+      "runs": [
+        {
+          "case": "progress",
+          "iteration": 1,
+          "readyMs": 5657,
+          "status": "succeeded",
+          "error": null,
+          "events": 20,
+          "samples": [
+            [
+              1,
+              null,
+              null,
+              null
+            ],
+            [
+              9,
+              "running",
+              "正在启动计算",
+              "已用 0.0 秒"
+            ],
+            [
+              10121,
+              "complete",
+              "读取结果",
+              "已用 10.1 秒"
+            ],
+            [
+              10124,
+              "complete",
+              null,
+              null
+            ]
+          ],
+          "elapsed": 10123,
+          "resource": [
+            [
+              928,
+              10097,
+              16733,
+              "http/1.1"
+            ]
+          ],
+          "polls": 0,
+          "icons": {
+            "visible": 13,
+            "loaded": 13,
+            "first": 1064,
+            "last": 1873,
+            "p50": 1064,
+            "p95": 1873,
+            "resources": 18,
+            "network": 18,
+            "bytes": 51100,
+            "protocol": [
+              "http/1.1"
+            ],
+            "ttfbMs": 460,
+            "lastNetwork": 1872
+          }
+        }
+      ],
+      "errors": []
+    },
+    "before": {
+      "runs": [
+        {
+          "case": "progress",
+          "iteration": 1,
+          "readyMs": 5900,
+          "status": "succeeded",
+          "error": null,
+          "events": 20,
+          "samples": [
+            [
+              1,
+              null,
+              null,
+              null
+            ],
+            [
+              8,
+              "running",
+              "正在启动计算",
+              "已用 0.0 秒"
+            ],
+            [
+              1178,
+              "solver.seed",
+              "生成初始方案",
+              "已用 1.2 秒"
+            ],
+            [
+              1915,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 1.9 秒"
+            ],
+            [
+              3857,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 3.9 秒"
+            ],
+            [
+              5820,
+              "solver.proof",
+              "检查求解证据",
+              "已用 5.8 秒"
+            ],
+            [
+              5826,
+              "solver.model",
+              "构建计算模型",
+              "已用 5.8 秒"
+            ],
+            [
+              5923,
+              "solver.seed",
+              "生成初始方案",
+              "已用 5.9 秒"
+            ],
+            [
+              6813,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 6.8 秒"
+            ],
+            [
+              8722,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.7 秒"
+            ],
+            [
+              10682,
+              "solver.proof",
+              "检查求解证据",
+              "已用 10.7 秒"
+            ],
+            [
+              10686,
+              "canonical_result",
+              "整理物品连接关系",
+              "已用 10.7 秒"
+            ],
+            [
+              10718,
+              "revalidate",
+              "复验方案与价格",
+              "已用 10.7 秒"
+            ],
+            [
+              10916,
+              "complete",
+              "读取结果",
+              "已用 10.9 秒"
+            ],
+            [
+              11264,
+              "complete",
+              null,
+              null
+            ]
+          ],
+          "elapsed": 11262,
+          "resource": [
+            [
+              1161,
+              11252,
+              16734,
+              "http/1.1"
+            ]
+          ],
+          "icons": {
+            "visible": 13,
+            "loaded": 13,
+            "first": 4722,
+            "last": 4722,
+            "p50": 4722,
+            "p95": 4722,
+            "resources": 18,
+            "network": 18,
+            "bytes": 51100,
+            "protocol": [
+              "http/1.1"
+            ],
+            "ttfbMs": 395,
+            "lastNetwork": 2491
+          }
+        },
+        {
+          "case": "head",
+          "iteration": 1,
+          "readyMs": 3308,
+          "visible": 30,
+          "loaded": 29,
+          "first": 701,
+          "last": 4165,
+          "p50": 2348,
+          "p95": 3565,
+          "resources": 99,
+          "network": 99,
+          "bytes": 442380,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 1190,
+          "lastNetwork": 37510
+        },
+        {
+          "case": "head",
+          "iteration": 2,
+          "readyMs": 28342,
+          "visible": 30,
+          "loaded": 30,
+          "first": 683,
+          "last": 3026,
+          "p50": 1721,
+          "p95": 2568,
+          "resources": 40,
+          "network": 40,
+          "bytes": 17120,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 393,
+          "lastNetwork": 3600
+        },
+        {
+          "case": "preset",
+          "iteration": 1,
+          "readyMs": 5539,
+          "visible": 12,
+          "loaded": 12,
+          "first": 687,
+          "last": 2262,
+          "p50": 1438,
+          "p95": 2262,
+          "resources": 34,
+          "network": 34,
+          "bytes": 57202,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 409,
+          "lastNetwork": 2630
+        },
+        {
+          "case": "preset",
+          "iteration": 2,
+          "readyMs": 4982,
+          "visible": 12,
+          "loaded": 12,
+          "first": 736,
+          "last": 1808,
+          "p50": 1423,
+          "p95": 1808,
+          "resources": 30,
+          "network": 30,
+          "bytes": 9000,
+          "protocol": [
+            ""
+          ],
+          "ttfbMs": 390,
+          "lastNetwork": 2342
+        }
+      ],
+      "errors": []
+    },
+    "boot-check": [
+      {
+        "ui": 5462,
+        "readyMs": 3123,
+        "loads": [
+          [
+            "/",
+            660,
+            2443,
+            2857,
+            200
+          ],
+          [
+            "/app-c926c273a79cb50f80e1ca47.css",
+            336,
+            670,
+            17453,
+            200
+          ],
+          [
+            "/api/bootstrap",
+            655,
+            657,
+            3192,
+            200
+          ],
+          [
+            "/api/choices",
+            673,
+            2339,
+            478229,
+            200
+          ],
+          [
+            "/app-6842451bbf18bed992755f67.js",
+            712,
+            1768,
+            79046,
+            200
+          ]
+        ],
+        "errors": []
+      },
+      {
+        "ui": 5462,
+        "readyMs": 3871,
+        "loads": [
+          [
+            "/",
+            676,
+            3839,
+            2857,
+            200
+          ],
+          [
+            "/api/bootstrap",
+            346,
+            346,
+            3192,
+            200
+          ],
+          [
+            "/app-c926c273a79cb50f80e1ca47.css",
+            339,
+            674,
+            17453,
+            200
+          ],
+          [
+            "/api/choices",
+            644,
+            2249,
+            478229,
+            200
+          ],
+          [
+            "/app-6842451bbf18bed992755f67.js",
+            688,
+            3148,
+            79046,
+            200
+          ]
+        ],
+        "errors": []
+      },
+      {
+        "ui": 5462,
+        "readyMs": 3886,
+        "loads": [
+          [
+            "/",
+            707,
+            3168,
+            2857,
+            200
+          ],
+          [
+            "/app-c926c273a79cb50f80e1ca47.css",
+            358,
+            713,
+            17453,
+            200
+          ],
+          [
+            "/api/bootstrap",
+            367,
+            369,
+            3192,
+            200
+          ],
+          [
+            "/app-6842451bbf18bed992755f67.js",
+            735,
+            2446,
+            79046,
+            200
+          ],
+          [
+            "/api/choices",
+            1392,
+            3092,
+            478229,
+            200
+          ]
+        ],
+        "errors": []
+      }
+    ],
+    "control-batch": {
+      "runs": [
+        {
+          "case": "preset",
+          "iteration": 1,
+          "readyMs": 3514,
+          "visible": 12,
+          "loaded": 12,
+          "first": 1007,
+          "last": 1329,
+          "p50": 1008,
+          "p95": 1329,
+          "resources": 2,
+          "network": 2,
+          "bytes": 17464,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 1117,
+          "lastNetwork": 1328
+        },
+        {
+          "case": "preset",
+          "iteration": 2,
+          "readyMs": 1458,
+          "visible": 12,
+          "loaded": 12,
+          "first": 25,
+          "last": 25,
+          "p50": 25,
+          "p95": 25,
+          "resources": 2,
+          "network": 0,
+          "bytes": 0,
+          "protocol": [],
+          "ttfbMs": 0,
+          "lastNetwork": 0
+        },
+        {
+          "case": "head",
+          "iteration": 1,
+          "readyMs": 1075,
+          "visible": 30,
+          "loaded": 30,
+          "first": 887,
+          "last": 2947,
+          "p50": 891,
+          "p95": 2947,
+          "resources": 3,
+          "network": 3,
+          "bytes": 127368,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 1409,
+          "lastNetwork": 2942
+        },
+        {
+          "case": "head",
+          "iteration": 2,
+          "readyMs": 1125,
+          "visible": 30,
+          "loaded": 30,
+          "first": 39,
+          "last": 43,
+          "p50": 42,
+          "p95": 43,
+          "resources": 3,
+          "network": 0,
+          "bytes": 0,
+          "protocol": [],
+          "ttfbMs": 0,
+          "lastNetwork": 0
+        }
+      ],
+      "errors": []
+    },
+    "control-single": {
+      "runs": [
+        {
+          "case": "preset",
+          "iteration": 1,
+          "readyMs": 5028,
+          "visible": 12,
+          "loaded": 12,
+          "first": 1319,
+          "last": 3032,
+          "p50": 2004,
+          "p95": 3032,
+          "resources": 30,
+          "network": 30,
+          "bytes": 49254,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 639,
+          "lastNetwork": 3379
+        },
+        {
+          "case": "preset",
+          "iteration": 2,
+          "readyMs": 1254,
+          "visible": 12,
+          "loaded": 12,
+          "first": 1344,
+          "last": 3799,
+          "p50": 2029,
+          "p95": 3799,
+          "resources": 27,
+          "network": 27,
+          "bytes": 8100,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 829,
+          "lastNetwork": 3797
+        },
+        {
+          "case": "head",
+          "iteration": 1,
+          "readyMs": 2276,
+          "visible": 30,
+          "loaded": 30,
+          "first": 1741,
+          "last": 4772,
+          "p50": 3348,
+          "p95": 4437,
+          "resources": 31,
+          "network": 31,
+          "bytes": 139538,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 784,
+          "lastNetwork": 5113
+        },
+        {
+          "case": "head",
+          "iteration": 2,
+          "readyMs": 2582,
+          "visible": 30,
+          "loaded": 30,
+          "first": 2050,
+          "last": 30945,
+          "p50": 28904,
+          "p95": 30611,
+          "resources": 32,
+          "network": 32,
+          "bytes": 17740,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 4725,
+          "lastNetwork": 31282
+        }
+      ],
+      "errors": []
+    },
+    "live-ab-batch-2": {
+      "runs": [
+        {
+          "case": "preset",
+          "iteration": 1,
+          "readyMs": 6666,
+          "visible": 12,
+          "loaded": 12,
+          "first": 762,
+          "last": 1106,
+          "p50": 1106,
+          "p95": 1106,
+          "resources": 2,
+          "network": 2,
+          "bytes": 17464,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 341,
+          "lastNetwork": 1103
+        }
+      ],
+      "errors": []
+    },
+    "live-ab-batch-3": {
+      "runs": [
+        {
+          "case": "preset",
+          "iteration": 1,
+          "readyMs": 4414,
+          "visible": 12,
+          "loaded": 12,
+          "first": 5734,
+          "last": 6888,
+          "p50": 5735,
+          "p95": 6888,
+          "resources": 2,
+          "network": 2,
+          "bytes": 17464,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 1158,
+          "lastNetwork": 6886
+        }
+      ],
+      "errors": []
+    },
+    "live-ab-batch-4-retry": {
+      "runs": [
+        {
+          "case": "preset",
+          "iteration": 1,
+          "readyMs": 16805,
+          "visible": 12,
+          "loaded": 12,
+          "first": 786,
+          "last": 1115,
+          "p50": 1115,
+          "p95": 1115,
+          "resources": 2,
+          "network": 2,
+          "bytes": 17464,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 334,
+          "lastNetwork": 1111
+        },
+        {
+          "case": "preset",
+          "iteration": 2,
+          "readyMs": 753,
+          "visible": 12,
+          "loaded": 12,
+          "first": 21,
+          "last": 21,
+          "p50": 21,
+          "p95": 21,
+          "resources": 2,
+          "network": 0,
+          "bytes": 0,
+          "protocol": [],
+          "ttfbMs": 0,
+          "lastNetwork": 0
+        },
+        {
+          "case": "head",
+          "iteration": 1,
+          "readyMs": 751,
+          "visible": 30,
+          "loaded": 30,
+          "first": 745,
+          "last": 1185,
+          "p50": 1081,
+          "p95": 1185,
+          "resources": 3,
+          "network": 3,
+          "bytes": 127368,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 357,
+          "lastNetwork": 1181
+        },
+        {
+          "case": "head",
+          "iteration": 2,
+          "readyMs": 725,
+          "visible": 30,
+          "loaded": 30,
+          "first": 36,
+          "last": 39,
+          "p50": 39,
+          "p95": 39,
+          "resources": 3,
+          "network": 0,
+          "bytes": 0,
+          "protocol": [],
+          "ttfbMs": 0,
+          "lastNetwork": 0
+        }
+      ],
+      "errors": []
+    },
+    "live-ab-batch": {
+      "runs": [
+        {
+          "case": "preset",
+          "iteration": 1,
+          "readyMs": 4142,
+          "visible": 12,
+          "loaded": 12,
+          "first": 843,
+          "last": 1913,
+          "p50": 1913,
+          "p95": 1913,
+          "resources": 2,
+          "network": 2,
+          "bytes": 17464,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 715,
+          "lastNetwork": 1910
+        },
+        {
+          "case": "preset",
+          "iteration": 2,
+          "readyMs": 745,
+          "visible": 12,
+          "loaded": 12,
+          "first": 21,
+          "last": 22,
+          "p50": 21,
+          "p95": 22,
+          "resources": 2,
+          "network": 0,
+          "bytes": 0,
+          "protocol": [],
+          "ttfbMs": 0,
+          "lastNetwork": 0
+        },
+        {
+          "case": "head",
+          "iteration": 1,
+          "readyMs": 1411,
+          "visible": 30,
+          "loaded": 30,
+          "first": 763,
+          "last": 1476,
+          "p50": 1118,
+          "p95": 1476,
+          "resources": 3,
+          "network": 3,
+          "bytes": 127368,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 482,
+          "lastNetwork": 1472
+        },
+        {
+          "case": "head",
+          "iteration": 2,
+          "readyMs": 741,
+          "visible": 30,
+          "loaded": 30,
+          "first": 31,
+          "last": 38,
+          "p50": 37,
+          "p95": 38,
+          "resources": 3,
+          "network": 0,
+          "bytes": 0,
+          "protocol": [],
+          "ttfbMs": 0,
+          "lastNetwork": 0
+        }
+      ],
+      "errors": []
+    },
+    "live-ab-original-2": {
+      "runs": [
+        {
+          "case": "preset",
+          "iteration": 1,
+          "readyMs": 3654,
+          "visible": 12,
+          "loaded": 12,
+          "first": 717,
+          "last": 3041,
+          "p50": 1809,
+          "p95": 3041,
+          "resources": 40,
+          "network": 40,
+          "bytes": 66944,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 453,
+          "lastNetwork": 3602
+        }
+      ],
+      "errors": []
+    },
+    "live-ab-original-3": {
+      "runs": [
+        {
+          "case": "preset",
+          "iteration": 1,
+          "readyMs": 4437,
+          "visible": 12,
+          "loaded": 12,
+          "first": 743,
+          "last": 1898,
+          "p50": 1438,
+          "p95": 1898,
+          "resources": 29,
+          "network": 29,
+          "bytes": 48426,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 351,
+          "lastNetwork": 2314
+        }
+      ],
+      "errors": []
+    },
+    "live-ab-original-4": {
+      "runs": [
+        {
+          "case": "preset",
+          "iteration": 1,
+          "readyMs": 24095,
+          "visible": 12,
+          "loaded": 12,
+          "first": 762,
+          "last": 1762,
+          "p50": 1426,
+          "p95": 1762,
+          "resources": 29,
+          "network": 29,
+          "bytes": 48864,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 367,
+          "lastNetwork": 2175
+        }
+      ],
+      "errors": []
+    },
+    "live-ab-original": {
+      "runs": [
+        {
+          "case": "preset",
+          "iteration": 1,
+          "readyMs": 3067,
+          "visible": 12,
+          "loaded": 12,
+          "first": 761,
+          "last": 1585,
+          "p50": 1257,
+          "p95": 1585,
+          "resources": 28,
+          "network": 28,
+          "bytes": 47026,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 339,
+          "lastNetwork": 2109
+        },
+        {
+          "case": "preset",
+          "iteration": 2,
+          "readyMs": 1129,
+          "visible": 12,
+          "loaded": 12,
+          "first": 590,
+          "last": 1956,
+          "p50": 1077,
+          "p95": 1956,
+          "resources": 33,
+          "network": 33,
+          "bytes": 9900,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 380,
+          "lastNetwork": 2438
+        },
+        {
+          "case": "head",
+          "iteration": 1,
+          "readyMs": 1053,
+          "visible": 30,
+          "loaded": 30,
+          "first": 1331,
+          "last": 3709,
+          "p50": 2326,
+          "p95": 3132,
+          "resources": 40,
+          "network": 40,
+          "bytes": 177982,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 374,
+          "lastNetwork": 4166
+        },
+        {
+          "case": "head",
+          "iteration": 2,
+          "readyMs": 1916,
+          "visible": 30,
+          "loaded": 30,
+          "first": 1345,
+          "last": 3696,
+          "p50": 2398,
+          "p95": 3306,
+          "resources": 37,
+          "network": 37,
+          "bytes": 11100,
+          "protocol": [
+            ""
+          ],
+          "ttfbMs": 407,
+          "lastNetwork": 4038
+        }
+      ],
+      "errors": []
+    },
+    "live-buffered": {
+      "runs": [
+        {
+          "case": "progress",
+          "iteration": 1,
+          "readyMs": 3812,
+          "status": "succeeded",
+          "error": null,
+          "events": 9,
+          "samples": [
+            [
+              1,
+              null,
+              null,
+              null
+            ],
+            [
+              6,
+              "running",
+              "正在启动计算",
+              "已用 0.0 秒"
+            ],
+            [
+              109,
+              "running",
+              "正在启动计算",
+              "已用 0.1 秒"
+            ],
+            [
+              209,
+              "running",
+              "正在启动计算",
+              "已用 0.2 秒"
+            ],
+            [
+              309,
+              "running",
+              "正在启动计算",
+              "已用 0.3 秒"
+            ],
+            [
+              409,
+              "running",
+              "正在启动计算",
+              "已用 0.4 秒"
+            ],
+            [
+              510,
+              "running",
+              "正在启动计算",
+              "已用 0.5 秒"
+            ],
+            [
+              609,
+              "running",
+              "正在启动计算",
+              "已用 0.6 秒"
+            ],
+            [
+              710,
+              "running",
+              "正在启动计算",
+              "已用 0.7 秒"
+            ],
+            [
+              809,
+              "running",
+              "正在启动计算",
+              "已用 0.8 秒"
+            ],
+            [
+              909,
+              "running",
+              "正在启动计算",
+              "已用 0.9 秒"
+            ],
+            [
+              1009,
+              "running",
+              "正在启动计算",
+              "已用 1.0 秒"
+            ],
+            [
+              1109,
+              "running",
+              "正在启动计算",
+              "已用 1.1 秒"
+            ],
+            [
+              1209,
+              "running",
+              "正在启动计算",
+              "已用 1.2 秒"
+            ],
+            [
+              1309,
+              "running",
+              "正在启动计算",
+              "已用 1.3 秒"
+            ],
+            [
+              1406,
+              "running",
+              "正在启动计算",
+              "已用 1.4 秒"
+            ],
+            [
+              1509,
+              "running",
+              "正在启动计算",
+              "已用 1.5 秒"
+            ],
+            [
+              1609,
+              "running",
+              "正在启动计算",
+              "已用 1.6 秒"
+            ],
+            [
+              1709,
+              "running",
+              "正在启动计算",
+              "已用 1.7 秒"
+            ],
+            [
+              1809,
+              "running",
+              "正在启动计算",
+              "已用 1.8 秒"
+            ],
+            [
+              1909,
+              "running",
+              "正在启动计算",
+              "已用 1.9 秒"
+            ],
+            [
+              2009,
+              "running",
+              "正在启动计算",
+              "已用 2.0 秒"
+            ],
+            [
+              2109,
+              "running",
+              "正在启动计算",
+              "已用 2.1 秒"
+            ],
+            [
+              2209,
+              "running",
+              "正在启动计算",
+              "已用 2.2 秒"
+            ],
+            [
+              2309,
+              "running",
+              "正在启动计算",
+              "已用 2.3 秒"
+            ],
+            [
+              2409,
+              "running",
+              "正在启动计算",
+              "已用 2.4 秒"
+            ],
+            [
+              2509,
+              "running",
+              "正在启动计算",
+              "已用 2.5 秒"
+            ],
+            [
+              2609,
+              "running",
+              "正在启动计算",
+              "已用 2.6 秒"
+            ],
+            [
+              2709,
+              "running",
+              "正在启动计算",
+              "已用 2.7 秒"
+            ],
+            [
+              2809,
+              "running",
+              "正在启动计算",
+              "已用 2.8 秒"
+            ],
+            [
+              2909,
+              "running",
+              "正在启动计算",
+              "已用 2.9 秒"
+            ],
+            [
+              3009,
+              "running",
+              "正在启动计算",
+              "已用 3.0 秒"
+            ],
+            [
+              3109,
+              "running",
+              "正在启动计算",
+              "已用 3.1 秒"
+            ],
+            [
+              3209,
+              "running",
+              "正在启动计算",
+              "已用 3.2 秒"
+            ],
+            [
+              3309,
+              "running",
+              "正在启动计算",
+              "已用 3.3 秒"
+            ],
+            [
+              3409,
+              "running",
+              "正在启动计算",
+              "已用 3.4 秒"
+            ],
+            [
+              3507,
+              "running",
+              "正在启动计算",
+              "已用 3.5 秒"
+            ],
+            [
+              3590,
+              "solver.seed",
+              "生成初始方案",
+              "已用 3.5 秒"
+            ],
+            [
+              3609,
+              "solver.seed",
+              "生成初始方案",
+              "已用 3.6 秒"
+            ],
+            [
+              3709,
+              "solver.seed",
+              "生成初始方案",
+              "已用 3.7 秒"
+            ],
+            [
+              3809,
+              "solver.seed",
+              "生成初始方案",
+              "已用 3.8 秒"
+            ],
+            [
+              3909,
+              "solver.seed",
+              "生成初始方案",
+              "已用 3.9 秒"
+            ],
+            [
+              4009,
+              "solver.seed",
+              "生成初始方案",
+              "已用 4.0 秒"
+            ],
+            [
+              4109,
+              "solver.seed",
+              "生成初始方案",
+              "已用 4.1 秒"
+            ],
+            [
+              4209,
+              "solver.seed",
+              "生成初始方案",
+              "已用 4.2 秒"
+            ],
+            [
+              4309,
+              "solver.seed",
+              "生成初始方案",
+              "已用 4.3 秒"
+            ],
+            [
+              4409,
+              "solver.seed",
+              "生成初始方案",
+              "已用 4.4 秒"
+            ],
+            [
+              4509,
+              "solver.seed",
+              "生成初始方案",
+              "已用 4.5 秒"
+            ],
+            [
+              4609,
+              "solver.seed",
+              "生成初始方案",
+              "已用 4.6 秒"
+            ],
+            [
+              4709,
+              "solver.seed",
+              "生成初始方案",
+              "已用 4.7 秒"
+            ],
+            [
+              4809,
+              "solver.seed",
+              "生成初始方案",
+              "已用 4.8 秒"
+            ],
+            [
+              4909,
+              "solver.seed",
+              "生成初始方案",
+              "已用 4.9 秒"
+            ],
+            [
+              5009,
+              "solver.seed",
+              "生成初始方案",
+              "已用 5.0 秒"
+            ],
+            [
+              5109,
+              "solver.seed",
+              "生成初始方案",
+              "已用 5.1 秒"
+            ],
+            [
+              5209,
+              "solver.seed",
+              "生成初始方案",
+              "已用 5.2 秒"
+            ],
+            [
+              5283,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.2 秒"
+            ],
+            [
+              5309,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.3 秒"
+            ],
+            [
+              5409,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.4 秒"
+            ],
+            [
+              5509,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.5 秒"
+            ],
+            [
+              5609,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.6 秒"
+            ],
+            [
+              5709,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.7 秒"
+            ],
+            [
+              5809,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.8 秒"
+            ],
+            [
+              5909,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.9 秒"
+            ],
+            [
+              6009,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 6.0 秒"
+            ],
+            [
+              6109,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 6.1 秒"
+            ],
+            [
+              6209,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 6.2 秒"
+            ],
+            [
+              6309,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 6.3 秒"
+            ],
+            [
+              6409,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 6.4 秒"
+            ],
+            [
+              6509,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 6.5 秒"
+            ],
+            [
+              6609,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 6.6 秒"
+            ],
+            [
+              6631,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 6.6 秒"
+            ],
+            [
+              6709,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 6.7 秒"
+            ],
+            [
+              6809,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 6.8 秒"
+            ],
+            [
+              6909,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 6.9 秒"
+            ],
+            [
+              7009,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 7.0 秒"
+            ],
+            [
+              7109,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 7.1 秒"
+            ],
+            [
+              7209,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 7.2 秒"
+            ],
+            [
+              7309,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 7.3 秒"
+            ],
+            [
+              7409,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 7.4 秒"
+            ],
+            [
+              7509,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 7.5 秒"
+            ],
+            [
+              7609,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 7.6 秒"
+            ],
+            [
+              7709,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 7.7 秒"
+            ],
+            [
+              7809,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 7.8 秒"
+            ],
+            [
+              7909,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 7.9 秒"
+            ],
+            [
+              7980,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 7.9 秒"
+            ],
+            [
+              8009,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.0 秒"
+            ],
+            [
+              8109,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.1 秒"
+            ],
+            [
+              8209,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.2 秒"
+            ],
+            [
+              8309,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.3 秒"
+            ],
+            [
+              8409,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.4 秒"
+            ],
+            [
+              8509,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.5 秒"
+            ],
+            [
+              8609,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.6 秒"
+            ],
+            [
+              8709,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.7 秒"
+            ],
+            [
+              8809,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.8 秒"
+            ],
+            [
+              8909,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.9 秒"
+            ],
+            [
+              9009,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.0 秒"
+            ],
+            [
+              9109,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.1 秒"
+            ],
+            [
+              9209,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.2 秒"
+            ],
+            [
+              9309,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.3 秒"
+            ],
+            [
+              9409,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.4 秒"
+            ],
+            [
+              9509,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.5 秒"
+            ],
+            [
+              9609,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.6 秒"
+            ],
+            [
+              9709,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.7 秒"
+            ],
+            [
+              9809,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.8 秒"
+            ],
+            [
+              9909,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.9 秒"
+            ],
+            [
+              9948,
+              "complete",
+              "读取结果",
+              "已用 9.9 秒"
+            ],
+            [
+              9951,
+              "complete",
+              null,
+              null
+            ]
+          ],
+          "elapsed": 9950,
+          "resource": [
+            [
+              650,
+              9938,
+              16794,
+              "http/1.1"
+            ]
+          ],
+          "polls": 5,
+          "icons": {
+            "visible": 13,
+            "loaded": 13,
+            "first": 1804,
+            "last": 1805,
+            "p50": 1805,
+            "p95": 1805,
+            "resources": 2,
+            "network": 2,
+            "bytes": 34518,
+            "protocol": [
+              "http/1.1"
+            ],
+            "ttfbMs": 347,
+            "lastNetwork": 1055
+          }
+        }
+      ],
+      "errors": []
+    },
+    "live": {
+      "runs": [
+        {
+          "case": "progress",
+          "iteration": 1,
+          "readyMs": 4264,
+          "status": "succeeded",
+          "error": null,
+          "events": 20,
+          "samples": [
+            [
+              2,
+              null,
+              null,
+              null
+            ],
+            [
+              8,
+              "running",
+              "正在启动计算",
+              "已用 0.0 秒"
+            ],
+            [
+              123,
+              "running",
+              "正在启动计算",
+              "已用 0.1 秒"
+            ],
+            [
+              210,
+              "running",
+              "正在启动计算",
+              "已用 0.2 秒"
+            ],
+            [
+              310,
+              "running",
+              "正在启动计算",
+              "已用 0.3 秒"
+            ],
+            [
+              410,
+              "running",
+              "正在启动计算",
+              "已用 0.4 秒"
+            ],
+            [
+              510,
+              "running",
+              "正在启动计算",
+              "已用 0.5 秒"
+            ],
+            [
+              610,
+              "running",
+              "正在启动计算",
+              "已用 0.6 秒"
+            ],
+            [
+              710,
+              "running",
+              "正在启动计算",
+              "已用 0.7 秒"
+            ],
+            [
+              770,
+              "model",
+              "整理可选物品与冲突条件",
+              "已用 0.7 秒"
+            ],
+            [
+              810,
+              "model",
+              "整理可选物品与冲突条件",
+              "已用 0.8 秒"
+            ],
+            [
+              910,
+              "model",
+              "整理可选物品与冲突条件",
+              "已用 0.9 秒"
+            ],
+            [
+              947,
+              "solve",
+              "正在比较候选方案",
+              "已用 0.9 秒"
+            ],
+            [
+              952,
+              "solver.model",
+              "构建计算模型",
+              "已用 0.9 秒"
+            ],
+            [
+              1010,
+              "solver.model",
+              "构建计算模型",
+              "已用 1.0 秒"
+            ],
+            [
+              1047,
+              "solver.search",
+              "搜索可行方案",
+              "已用 1.0 秒"
+            ],
+            [
+              1049,
+              "solver.seed",
+              "生成初始方案",
+              "已用 1.0 秒"
+            ],
+            [
+              1110,
+              "solver.seed",
+              "生成初始方案",
+              "已用 1.1 秒"
+            ],
+            [
+              1210,
+              "solver.seed",
+              "生成初始方案",
+              "已用 1.2 秒"
+            ],
+            [
+              1310,
+              "solver.seed",
+              "生成初始方案",
+              "已用 1.3 秒"
+            ],
+            [
+              1411,
+              "solver.seed",
+              "生成初始方案",
+              "已用 1.4 秒"
+            ],
+            [
+              1510,
+              "solver.seed",
+              "生成初始方案",
+              "已用 1.5 秒"
+            ],
+            [
+              1610,
+              "solver.seed",
+              "生成初始方案",
+              "已用 1.6 秒"
+            ],
+            [
+              1710,
+              "solver.seed",
+              "生成初始方案",
+              "已用 1.7 秒"
+            ],
+            [
+              1810,
+              "solver.seed",
+              "生成初始方案",
+              "已用 1.8 秒"
+            ],
+            [
+              1907,
+              "solver.seed",
+              "生成初始方案",
+              "已用 1.9 秒"
+            ],
+            [
+              1942,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 1.9 秒"
+            ],
+            [
+              2010,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 2.0 秒"
+            ],
+            [
+              2110,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 2.1 秒"
+            ],
+            [
+              2208,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 2.2 秒"
+            ],
+            [
+              2310,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 2.3 秒"
+            ],
+            [
+              2410,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 2.4 秒"
+            ],
+            [
+              2507,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 2.5 秒"
+            ],
+            [
+              2610,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 2.6 秒"
+            ],
+            [
+              2711,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 2.7 秒"
+            ],
+            [
+              2810,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 2.8 秒"
+            ],
+            [
+              2910,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 2.9 秒"
+            ],
+            [
+              3010,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 3.0 秒"
+            ],
+            [
+              3110,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 3.1 秒"
+            ],
+            [
+              3210,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 3.2 秒"
+            ],
+            [
+              3274,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 3.2 秒"
+            ],
+            [
+              3308,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 3.3 秒"
+            ],
+            [
+              3411,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 3.4 秒"
+            ],
+            [
+              3510,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 3.5 秒"
+            ],
+            [
+              3610,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 3.6 秒"
+            ],
+            [
+              3710,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 3.7 秒"
+            ],
+            [
+              3810,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 3.8 秒"
+            ],
+            [
+              3910,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 3.9 秒"
+            ],
+            [
+              4010,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 4.0 秒"
+            ],
+            [
+              4110,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 4.1 秒"
+            ],
+            [
+              4210,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 4.2 秒"
+            ],
+            [
+              4310,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 4.3 秒"
+            ],
+            [
+              4411,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 4.4 秒"
+            ],
+            [
+              4510,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 4.5 秒"
+            ],
+            [
+              4610,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 4.6 秒"
+            ],
+            [
+              4710,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 4.7 秒"
+            ],
+            [
+              4810,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 4.8 秒"
+            ],
+            [
+              4910,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 4.9 秒"
+            ],
+            [
+              5010,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.0 秒"
+            ],
+            [
+              5111,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.1 秒"
+            ],
+            [
+              5210,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.2 秒"
+            ],
+            [
+              5251,
+              "solver.proof",
+              "检查求解证据",
+              "已用 5.2 秒"
+            ],
+            [
+              5258,
+              "solver.model",
+              "构建计算模型",
+              "已用 5.2 秒"
+            ],
+            [
+              5310,
+              "solver.model",
+              "构建计算模型",
+              "已用 5.3 秒"
+            ],
+            [
+              5357,
+              "solver.search",
+              "搜索可行方案",
+              "已用 5.3 秒"
+            ],
+            [
+              5361,
+              "solver.seed",
+              "生成初始方案",
+              "已用 5.3 秒"
+            ],
+            [
+              5410,
+              "solver.seed",
+              "生成初始方案",
+              "已用 5.4 秒"
+            ],
+            [
+              5510,
+              "solver.seed",
+              "生成初始方案",
+              "已用 5.5 秒"
+            ],
+            [
+              5610,
+              "solver.seed",
+              "生成初始方案",
+              "已用 5.6 秒"
+            ],
+            [
+              5710,
+              "solver.seed",
+              "生成初始方案",
+              "已用 5.7 秒"
+            ],
+            [
+              5810,
+              "solver.seed",
+              "生成初始方案",
+              "已用 5.8 秒"
+            ],
+            [
+              5910,
+              "solver.seed",
+              "生成初始方案",
+              "已用 5.9 秒"
+            ],
+            [
+              6011,
+              "solver.seed",
+              "生成初始方案",
+              "已用 6.0 秒"
+            ],
+            [
+              6109,
+              "solver.seed",
+              "生成初始方案",
+              "已用 6.1 秒"
+            ],
+            [
+              6211,
+              "solver.seed",
+              "生成初始方案",
+              "已用 6.2 秒"
+            ],
+            [
+              6255,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 6.2 秒"
+            ],
+            [
+              6310,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 6.3 秒"
+            ],
+            [
+              6411,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 6.4 秒"
+            ],
+            [
+              6511,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 6.5 秒"
+            ],
+            [
+              6610,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 6.6 秒"
+            ],
+            [
+              6709,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 6.7 秒"
+            ],
+            [
+              6810,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 6.8 秒"
+            ],
+            [
+              6910,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 6.9 秒"
+            ],
+            [
+              7009,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 7.0 秒"
+            ],
+            [
+              7110,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 7.1 秒"
+            ],
+            [
+              7210,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 7.2 秒"
+            ],
+            [
+              7308,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 7.3 秒"
+            ],
+            [
+              7410,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 7.4 秒"
+            ],
+            [
+              7511,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 7.5 秒"
+            ],
+            [
+              7550,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 7.5 秒"
+            ],
+            [
+              7610,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 7.6 秒"
+            ],
+            [
+              7710,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 7.7 秒"
+            ],
+            [
+              7810,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 7.8 秒"
+            ],
+            [
+              7910,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 7.9 秒"
+            ],
+            [
+              8011,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.0 秒"
+            ],
+            [
+              8110,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.1 秒"
+            ],
+            [
+              8210,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.2 秒"
+            ],
+            [
+              8310,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.3 秒"
+            ],
+            [
+              8408,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.4 秒"
+            ],
+            [
+              8510,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.5 秒"
+            ],
+            [
+              8610,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.6 秒"
+            ],
+            [
+              8710,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.7 秒"
+            ],
+            [
+              8810,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.8 秒"
+            ],
+            [
+              8910,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 8.9 秒"
+            ],
+            [
+              9010,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.0 秒"
+            ],
+            [
+              9110,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.1 秒"
+            ],
+            [
+              9210,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.2 秒"
+            ],
+            [
+              9310,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.3 秒"
+            ],
+            [
+              9410,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.4 秒"
+            ],
+            [
+              9510,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.5 秒"
+            ],
+            [
+              9550,
+              "solver.proof",
+              "检查求解证据",
+              "已用 9.5 秒"
+            ],
+            [
+              9556,
+              "canonical_result",
+              "整理物品连接关系",
+              "已用 9.5 秒"
+            ],
+            [
+              9589,
+              "revalidate",
+              "复验方案与价格",
+              "已用 9.5 秒"
+            ],
+            [
+              9610,
+              "revalidate",
+              "复验方案与价格",
+              "已用 9.6 秒"
+            ],
+            [
+              9710,
+              "revalidate",
+              "复验方案与价格",
+              "已用 9.7 秒"
+            ],
+            [
+              9808,
+              "revalidate",
+              "复验方案与价格",
+              "已用 9.8 秒"
+            ],
+            [
+              9809,
+              "complete",
+              "读取结果",
+              "已用 9.8 秒"
+            ],
+            [
+              9910,
+              "complete",
+              "读取结果",
+              "已用 9.9 秒"
+            ],
+            [
+              9924,
+              "complete",
+              null,
+              null
+            ]
+          ],
+          "elapsed": 9923,
+          "resource": [
+            [
+              737,
+              9913,
+              16809,
+              "http/1.1"
+            ]
+          ],
+          "polls": 4,
+          "icons": {
+            "visible": 13,
+            "loaded": 13,
+            "first": 1133,
+            "last": 1133,
+            "p50": 1133,
+            "p95": 1133,
+            "resources": 2,
+            "network": 2,
+            "bytes": 34518,
+            "protocol": [
+              "http/1.1"
+            ],
+            "ttfbMs": 349,
+            "lastNetwork": 1072
+          }
+        },
+        {
+          "case": "head",
+          "iteration": 1,
+          "readyMs": 758,
+          "visible": 30,
+          "loaded": 30,
+          "first": 418,
+          "last": 1052,
+          "p50": 433,
+          "p95": 1052,
+          "resources": 3,
+          "network": 3,
+          "bytes": 127368,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 347,
+          "lastNetwork": 1048
+        },
+        {
+          "case": "head",
+          "iteration": 2,
+          "readyMs": 1479,
+          "visible": 30,
+          "loaded": 30,
+          "first": 43,
+          "last": 44,
+          "p50": 43,
+          "p95": 44,
+          "resources": 3,
+          "network": 0,
+          "bytes": 0,
+          "protocol": [],
+          "ttfbMs": 0,
+          "lastNetwork": 0
+        },
+        {
+          "case": "preset",
+          "iteration": 1,
+          "readyMs": 1128,
+          "visible": 12,
+          "loaded": 12,
+          "first": 363,
+          "last": 1885,
+          "p50": 363,
+          "p95": 1885,
+          "resources": 2,
+          "network": 2,
+          "bytes": 17464,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 1087,
+          "lastNetwork": 1883
+        },
+        {
+          "case": "preset",
+          "iteration": 2,
+          "readyMs": 1496,
+          "visible": 12,
+          "loaded": 12,
+          "first": 20,
+          "last": 20,
+          "p50": 20,
+          "p95": 20,
+          "resources": 2,
+          "network": 0,
+          "bytes": 0,
+          "protocol": [],
+          "ttfbMs": 0,
+          "lastNetwork": 0
+        },
+        {
+          "case": "market",
+          "iteration": 1,
+          "readyMs": 731,
+          "visible": 17,
+          "loaded": 17,
+          "first": 399,
+          "last": 424,
+          "p50": 424,
+          "p95": 424,
+          "resources": 2,
+          "network": 2,
+          "bytes": 50106,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 353,
+          "lastNetwork": 420
+        },
+        {
+          "case": "market",
+          "iteration": 2,
+          "readyMs": 1421,
+          "visible": 17,
+          "loaded": 17,
+          "first": 49,
+          "last": 50,
+          "p50": 49,
+          "p95": 50,
+          "resources": 2,
+          "network": 0,
+          "bytes": 0,
+          "protocol": [],
+          "ttfbMs": 0,
+          "lastNetwork": 0
+        }
+      ],
+      "errors": []
+    },
+    "test-buffered": {
+      "runs": [
+        {
+          "case": "progress",
+          "iteration": 1,
+          "readyMs": 3929,
+          "status": "succeeded",
+          "error": null,
+          "events": 9,
+          "samples": [
+            [
+              2,
+              null,
+              null,
+              null
+            ],
+            [
+              10,
+              "running",
+              "正在启动计算",
+              "已用 0.0 秒"
+            ],
+            [
+              122,
+              "running",
+              "正在启动计算",
+              "已用 0.1 秒"
+            ],
+            [
+              216,
+              "running",
+              "正在启动计算",
+              "已用 0.2 秒"
+            ],
+            [
+              310,
+              "running",
+              "正在启动计算",
+              "已用 0.3 秒"
+            ],
+            [
+              411,
+              "running",
+              "正在启动计算",
+              "已用 0.4 秒"
+            ],
+            [
+              511,
+              "running",
+              "正在启动计算",
+              "已用 0.5 秒"
+            ],
+            [
+              610,
+              "running",
+              "正在启动计算",
+              "已用 0.6 秒"
+            ],
+            [
+              711,
+              "running",
+              "正在启动计算",
+              "已用 0.7 秒"
+            ],
+            [
+              811,
+              "running",
+              "正在启动计算",
+              "已用 0.8 秒"
+            ],
+            [
+              911,
+              "running",
+              "正在启动计算",
+              "已用 0.9 秒"
+            ],
+            [
+              1011,
+              "running",
+              "正在启动计算",
+              "已用 1.0 秒"
+            ],
+            [
+              1111,
+              "running",
+              "正在启动计算",
+              "已用 1.1 秒"
+            ],
+            [
+              1211,
+              "running",
+              "正在启动计算",
+              "已用 1.2 秒"
+            ],
+            [
+              1311,
+              "running",
+              "正在启动计算",
+              "已用 1.3 秒"
+            ],
+            [
+              1411,
+              "running",
+              "正在启动计算",
+              "已用 1.4 秒"
+            ],
+            [
+              1511,
+              "running",
+              "正在启动计算",
+              "已用 1.5 秒"
+            ],
+            [
+              1611,
+              "running",
+              "正在启动计算",
+              "已用 1.6 秒"
+            ],
+            [
+              1711,
+              "running",
+              "正在启动计算",
+              "已用 1.7 秒"
+            ],
+            [
+              1811,
+              "running",
+              "正在启动计算",
+              "已用 1.8 秒"
+            ],
+            [
+              1911,
+              "running",
+              "正在启动计算",
+              "已用 1.9 秒"
+            ],
+            [
+              2010,
+              "running",
+              "正在启动计算",
+              "已用 2.0 秒"
+            ],
+            [
+              2111,
+              "running",
+              "正在启动计算",
+              "已用 2.1 秒"
+            ],
+            [
+              2158,
+              "solver.seed",
+              "生成初始方案",
+              "已用 2.1 秒"
+            ],
+            [
+              2211,
+              "solver.seed",
+              "生成初始方案",
+              "已用 2.2 秒"
+            ],
+            [
+              2311,
+              "solver.seed",
+              "生成初始方案",
+              "已用 2.3 秒"
+            ],
+            [
+              2411,
+              "solver.seed",
+              "生成初始方案",
+              "已用 2.4 秒"
+            ],
+            [
+              2511,
+              "solver.seed",
+              "生成初始方案",
+              "已用 2.5 秒"
+            ],
+            [
+              2610,
+              "solver.seed",
+              "生成初始方案",
+              "已用 2.6 秒"
+            ],
+            [
+              2711,
+              "solver.seed",
+              "生成初始方案",
+              "已用 2.7 秒"
+            ],
+            [
+              2811,
+              "solver.seed",
+              "生成初始方案",
+              "已用 2.8 秒"
+            ],
+            [
+              2911,
+              "solver.seed",
+              "生成初始方案",
+              "已用 2.9 秒"
+            ],
+            [
+              3011,
+              "solver.seed",
+              "生成初始方案",
+              "已用 3.0 秒"
+            ],
+            [
+              3110,
+              "solver.seed",
+              "生成初始方案",
+              "已用 3.1 秒"
+            ],
+            [
+              3211,
+              "solver.seed",
+              "生成初始方案",
+              "已用 3.2 秒"
+            ],
+            [
+              3311,
+              "solver.seed",
+              "生成初始方案",
+              "已用 3.3 秒"
+            ],
+            [
+              3410,
+              "solver.seed",
+              "生成初始方案",
+              "已用 3.4 秒"
+            ],
+            [
+              3520,
+              "solver.seed",
+              "生成初始方案",
+              "已用 3.5 秒"
+            ],
+            [
+              3611,
+              "solver.seed",
+              "生成初始方案",
+              "已用 3.6 秒"
+            ],
+            [
+              3711,
+              "solver.seed",
+              "生成初始方案",
+              "已用 3.7 秒"
+            ],
+            [
+              3811,
+              "solver.seed",
+              "生成初始方案",
+              "已用 3.8 秒"
+            ],
+            [
+              3911,
+              "solver.seed",
+              "生成初始方案",
+              "已用 3.9 秒"
+            ],
+            [
+              3987,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 3.9 秒"
+            ],
+            [
+              4011,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 4.0 秒"
+            ],
+            [
+              4111,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 4.1 秒"
+            ],
+            [
+              4211,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 4.2 秒"
+            ],
+            [
+              4311,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 4.3 秒"
+            ],
+            [
+              4411,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 4.4 秒"
+            ],
+            [
+              4510,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 4.5 秒"
+            ],
+            [
+              4611,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 4.6 秒"
+            ],
+            [
+              4711,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 4.7 秒"
+            ],
+            [
+              4810,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 4.8 秒"
+            ],
+            [
+              4911,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 4.9 秒"
+            ],
+            [
+              5011,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 5.0 秒"
+            ],
+            [
+              5111,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 5.1 秒"
+            ],
+            [
+              5222,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 5.2 秒"
+            ],
+            [
+              5311,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 5.3 秒"
+            ],
+            [
+              5327,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.3 秒"
+            ],
+            [
+              5410,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.4 秒"
+            ],
+            [
+              5511,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.5 秒"
+            ],
+            [
+              5611,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.6 秒"
+            ],
+            [
+              5710,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.7 秒"
+            ],
+            [
+              5811,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.8 秒"
+            ],
+            [
+              5911,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 5.9 秒"
+            ],
+            [
+              6011,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 6.0 秒"
+            ],
+            [
+              6111,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 6.1 秒"
+            ],
+            [
+              6211,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 6.2 秒"
+            ],
+            [
+              6311,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 6.3 秒"
+            ],
+            [
+              6411,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 6.4 秒"
+            ],
+            [
+              6510,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 6.5 秒"
+            ],
+            [
+              6611,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 6.6 秒"
+            ],
+            [
+              6711,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 6.7 秒"
+            ],
+            [
+              6811,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 6.8 秒"
+            ],
+            [
+              6828,
+              "solver.seed",
+              "生成初始方案",
+              "已用 6.8 秒"
+            ],
+            [
+              6916,
+              "solver.seed",
+              "生成初始方案",
+              "已用 6.9 秒"
+            ],
+            [
+              7011,
+              "solver.seed",
+              "生成初始方案",
+              "已用 7.0 秒"
+            ],
+            [
+              7111,
+              "solver.seed",
+              "生成初始方案",
+              "已用 7.1 秒"
+            ],
+            [
+              7211,
+              "solver.seed",
+              "生成初始方案",
+              "已用 7.2 秒"
+            ],
+            [
+              7311,
+              "solver.seed",
+              "生成初始方案",
+              "已用 7.3 秒"
+            ],
+            [
+              7411,
+              "solver.seed",
+              "生成初始方案",
+              "已用 7.4 秒"
+            ],
+            [
+              7511,
+              "solver.seed",
+              "生成初始方案",
+              "已用 7.5 秒"
+            ],
+            [
+              7611,
+              "solver.seed",
+              "生成初始方案",
+              "已用 7.6 秒"
+            ],
+            [
+              7711,
+              "solver.seed",
+              "生成初始方案",
+              "已用 7.7 秒"
+            ],
+            [
+              7811,
+              "solver.seed",
+              "生成初始方案",
+              "已用 7.8 秒"
+            ],
+            [
+              7911,
+              "solver.seed",
+              "生成初始方案",
+              "已用 7.9 秒"
+            ],
+            [
+              8011,
+              "solver.seed",
+              "生成初始方案",
+              "已用 8.0 秒"
+            ],
+            [
+              8111,
+              "solver.seed",
+              "生成初始方案",
+              "已用 8.1 秒"
+            ],
+            [
+              8168,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 8.1 秒"
+            ],
+            [
+              8211,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 8.2 秒"
+            ],
+            [
+              8311,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 8.3 秒"
+            ],
+            [
+              8411,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 8.4 秒"
+            ],
+            [
+              8511,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 8.5 秒"
+            ],
+            [
+              8624,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 8.6 秒"
+            ],
+            [
+              8711,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 8.7 秒"
+            ],
+            [
+              8811,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 8.8 秒"
+            ],
+            [
+              8911,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 8.9 秒"
+            ],
+            [
+              9011,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 9.0 秒"
+            ],
+            [
+              9111,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 9.1 秒"
+            ],
+            [
+              9211,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 9.2 秒"
+            ],
+            [
+              9311,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 9.3 秒"
+            ],
+            [
+              9411,
+              "solver.score",
+              "比较方案评分，验证是否存在更优结果",
+              "已用 9.4 秒"
+            ],
+            [
+              9506,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.4 秒"
+            ],
+            [
+              9511,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.5 秒"
+            ],
+            [
+              9611,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.6 秒"
+            ],
+            [
+              9711,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.7 秒"
+            ],
+            [
+              9811,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.8 秒"
+            ],
+            [
+              9911,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 9.9 秒"
+            ],
+            [
+              10011,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 10.0 秒"
+            ],
+            [
+              10111,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 10.1 秒"
+            ],
+            [
+              10210,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 10.2 秒"
+            ],
+            [
+              10319,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 10.3 秒"
+            ],
+            [
+              10411,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 10.4 秒"
+            ],
+            [
+              10511,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 10.5 秒"
+            ],
+            [
+              10611,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 10.6 秒"
+            ],
+            [
+              10711,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 10.7 秒"
+            ],
+            [
+              10811,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 10.8 秒"
+            ],
+            [
+              10911,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 10.9 秒"
+            ],
+            [
+              11009,
+              "solver.cost",
+              "在同等条件下比较总支出",
+              "已用 11.0 秒"
+            ],
+            [
+              11027,
+              "revalidate",
+              "复验方案与价格",
+              "已用 11.0 秒"
+            ],
+            [
+              11111,
+              "revalidate",
+              "复验方案与价格",
+              "已用 11.1 秒"
+            ],
+            [
+              11156,
+              "complete",
+              "读取结果",
+              "已用 11.1 秒"
+            ],
+            [
+              11159,
+              "complete",
+              null,
+              null
+            ]
+          ],
+          "elapsed": 11156,
+          "resource": [
+            [
+              1773,
+              11143,
+              16803,
+              "http/1.1"
+            ]
+          ],
+          "polls": 7,
+          "icons": {
+            "visible": 13,
+            "loaded": 13,
+            "first": 1069,
+            "last": 1445,
+            "p50": 1069,
+            "p95": 1445,
+            "resources": 2,
+            "network": 2,
+            "bytes": 34518,
+            "protocol": [
+              "http/1.1"
+            ],
+            "ttfbMs": 1232,
+            "lastNetwork": 1443
+          }
+        },
+        {
+          "case": "head",
+          "iteration": 1,
+          "readyMs": 1127,
+          "visible": 30,
+          "loaded": 30,
+          "first": 736,
+          "last": 1067,
+          "p50": 742,
+          "p95": 1067,
+          "resources": 3,
+          "network": 3,
+          "bytes": 127368,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 669,
+          "lastNetwork": 1062
+        },
+        {
+          "case": "head",
+          "iteration": 2,
+          "readyMs": 1866,
+          "visible": 30,
+          "loaded": 30,
+          "first": 41,
+          "last": 43,
+          "p50": 42,
+          "p95": 43,
+          "resources": 3,
+          "network": 0,
+          "bytes": 0,
+          "protocol": [],
+          "ttfbMs": 0,
+          "lastNetwork": 0
+        },
+        {
+          "case": "preset",
+          "iteration": 1,
+          "readyMs": 3704,
+          "visible": 12,
+          "loaded": 12,
+          "first": 616,
+          "last": 1135,
+          "p50": 616,
+          "p95": 1135,
+          "resources": 2,
+          "network": 2,
+          "bytes": 17464,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 841,
+          "lastNetwork": 1134
+        },
+        {
+          "case": "preset",
+          "iteration": 2,
+          "readyMs": 1550,
+          "visible": 12,
+          "loaded": 12,
+          "first": 21,
+          "last": 22,
+          "p50": 22,
+          "p95": 22,
+          "resources": 2,
+          "network": 0,
+          "bytes": 0,
+          "protocol": [],
+          "ttfbMs": 0,
+          "lastNetwork": 0
+        },
+        {
+          "case": "market",
+          "iteration": 1,
+          "readyMs": 1567,
+          "visible": 17,
+          "loaded": 17,
+          "first": 1029,
+          "last": 1690,
+          "p50": 1029,
+          "p95": 1690,
+          "resources": 2,
+          "network": 2,
+          "bytes": 50106,
+          "protocol": [
+            "http/1.1"
+          ],
+          "ttfbMs": 1300,
+          "lastNetwork": 1687
+        },
+        {
+          "case": "market",
+          "iteration": 2,
+          "readyMs": 1142,
+          "visible": 17,
+          "loaded": 17,
+          "first": 45,
+          "last": 45,
+          "p50": 45,
+          "p95": 45,
+          "resources": 2,
+          "network": 0,
+          "bytes": 0,
+          "protocol": [],
+          "ttfbMs": 0,
+          "lastNetwork": 0
+        }
+      ],
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "GOLDEN-M4-MARKET-001",
+  "derivedFrom": [
+    "requirement-09-market-radar-and-price-gap"
+  ],
+  "method": "Hand-calculated fixture; expected values are not captured from implementation output.",
+  "cashPriceGap": {
+    "basePriceRUB": 1000,
+    "acquisitionUnitRUB": 1000,
+    "sellUnitRUB": 1500,
+    "quantity": 5,
+    "expected": {
+      "unitFeeRUB": 79,
+      "feeRUB": 395,
+      "acquisitionCostRUB": 5000
+    }
+  },
+  "barterPriceGap": {
+    "basePriceRUB": 1000,
+    "sellUnitRUB": 1000,
+    "outputPerBatch": 2,
+    "batchCount": 3,
+    "inputs": [
+      {
+        "itemId": "material-a",
+        "quantityPerBatch": 2,
+        "unitPriceRUB": 400
+      },
+      {
+        "itemId": "material-b",
+        "quantityPerBatch": 1,
+        "unitPriceRUB": 300
+      }
+    ],
+    "expected": {
+      "acquisitionCostRUB": 3300,
+      "unitFeeRUB": 60,
+      "feeRUB": 360
+    }
+  },
+  "missingMode": {
+    "pricesRUB": {
+      "pve": 100,
+      "pvp": 300,
+      "pvps": null
+    },
+    "pvpsReason": "fixture_mode_failed",
+    "expected": {
+      "absoluteSpreadRUB": 200,
+      "percentageSpread": "100.0000",
+      "priceRatio": "3.0000",
+      "pvpsPriceRUB": null
+    }
+  }
+}

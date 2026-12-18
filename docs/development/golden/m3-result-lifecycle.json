@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "fixture_id": "M3-RESULT-LIFECYCLE-001",
+  "oracle": "hand_authored_result_state_transitions",
+  "contexts": {
+    "original": {"mode": "PVE", "catalog_revision": 11, "economy_generation": 21, "profile_revision": 5},
+    "same": {"mode": "PVE", "catalog_revision": 11, "economy_generation": 21, "profile_revision": 5},
+    "new_generation": {"mode": "PVE", "catalog_revision": 11, "economy_generation": 22, "profile_revision": 5}
+  },
+  "expected": {
+    "save_same_context": {"status": "SAVED", "valid": true, "result_id": "result-original", "parent_result_id": null, "original_mutated": false},
+    "open_after_generation_change": {"status": "STALE_READ_ONLY", "may_claim_current_valid": false, "requires_revalidation": true, "original_mutated": false},
+    "fixed_structure_reprice": {"status": "SAVED", "structure_identity_unchanged": true, "result_id": "result-repriced", "parent_result_id": "result-original", "original_mutated": false, "economy_generation": 22},
+    "ordinary_optimize_over_budget": {"status": "INFEASIBLE", "published_result_count": 0},
+    "manual_tree_without_flag": {"status": "REJECTED", "reason": "allow_violation_save_required", "published_result_count": 0},
+    "manual_tree_with_flag": {"status": "SAVED", "valid": false, "violation_codes": ["budget_exceeded"], "budget_max_rub": 90000, "actual_cost_rub": 90001, "excess_rub": 1, "eligible_as_valid_optimizer_input": false},
+    "ordinary_cancel": {"status": "CANCELLED", "published_result_count": 0},
+    "sensitivity_cancel": {"status": "CANCELLED", "partial": true, "optimality": "not_proven", "retained_points": [
+      {"budget_rub": 200000, "status": "OPTIMAL", "independently_validated": true}
+    ], "discarded_points": [
+      {"budget_rub": 250000, "status": "FEASIBLE", "independently_validated": false},
+      {"budget_rub": 300000, "status": "UNKNOWN", "independently_validated": false}
+    ]}
+  }
+}

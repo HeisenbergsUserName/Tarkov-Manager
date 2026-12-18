@@ -1,0 +1,722 @@
+{
+  "date": "2026-12-18",
+  "timezone": "Asia/Shanghai",
+  "unit": "seconds",
+  "notes": "pattern 是 5 个同时执行的输入，m=M4A1，h=HK 416A5，a=AKM。queued 按先后顺序列出三个物品搜索请求。eta 为入队时估计，wait 是服务器记下的实际等待时间，delta 为估计减实际，last_delta 是最后一次更新的预测偏差，reject_s 为额外请求被拒用时。前两次候选使用 30 秒时限，后续为 40 秒。",
+  "runs": [
+    {
+      "name": "初始基线",
+      "meanAbsError": 0.761,
+      "maxAbsError": 2.097,
+      "batches": [
+        {
+          "pattern": "mmmmm",
+          "queued": [
+            {
+              "eta": 24.186,
+              "wait": 22.089,
+              "delta": 2.097,
+              "last_delta": 2.097,
+              "updates": 23
+            },
+            {
+              "eta": 24.187,
+              "wait": 22.44,
+              "delta": 1.747,
+              "last_delta": -0.019,
+              "updates": 24
+            },
+            {
+              "eta": 24.187,
+              "wait": 22.495,
+              "delta": 1.692,
+              "last_delta": 0.043,
+              "updates": 25
+            }
+          ],
+          "reject_s": 0.001,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 23.197
+        },
+        {
+          "pattern": "aaaaa",
+          "queued": [
+            {
+              "eta": 5.576,
+              "wait": 5.031,
+              "delta": 0.545,
+              "last_delta": 0.545,
+              "updates": 6
+            },
+            {
+              "eta": 5.578,
+              "wait": 5.326,
+              "delta": 0.252,
+              "last_delta": 0.05,
+              "updates": 7
+            },
+            {
+              "eta": 5.579,
+              "wait": 5.326,
+              "delta": 0.253,
+              "last_delta": 0.1,
+              "updates": 8
+            }
+          ],
+          "reject_s": 0.001,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 6.125
+        },
+        {
+          "pattern": "hhhhh",
+          "queued": [
+            {
+              "eta": 7.296,
+              "wait": 6.262,
+              "delta": 1.034,
+              "last_delta": 1.034,
+              "updates": 7
+            },
+            {
+              "eta": 7.3,
+              "wait": 6.582,
+              "delta": 0.718,
+              "last_delta": 0.042,
+              "updates": 8
+            },
+            {
+              "eta": 7.301,
+              "wait": 6.709,
+              "delta": 0.592,
+              "last_delta": -0.024,
+              "updates": 9
+            }
+          ],
+          "reject_s": 0.001,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 7.139
+        },
+        {
+          "pattern": "mmmma",
+          "queued": [
+            {
+              "eta": 6.078,
+              "wait": 6.016,
+              "delta": 0.062,
+              "last_delta": 0.062,
+              "updates": 6
+            },
+            {
+              "eta": 6.485,
+              "wait": 6.414,
+              "delta": 0.071,
+              "last_delta": 0.01,
+              "updates": 7
+            },
+            {
+              "eta": 6.892,
+              "wait": 6.821,
+              "delta": 0.071,
+              "last_delta": 0,
+              "updates": 8
+            }
+          ],
+          "reject_s": 0.001,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 19.769
+        }
+      ]
+    },
+    {
+      "name": "第一轮修正",
+      "meanAbsError": 0.504,
+      "maxAbsError": 0.873,
+      "batches": [
+        {
+          "pattern": "mmmmm",
+          "queued": [
+            {
+              "eta": 22.246,
+              "wait": 22.798,
+              "delta": -0.552,
+              "last_delta": -0.552,
+              "updates": 23
+            },
+            {
+              "eta": 22.251,
+              "wait": 23.098,
+              "delta": -0.847,
+              "last_delta": -0.194,
+              "updates": 24
+            },
+            {
+              "eta": 22.252,
+              "wait": 23.125,
+              "delta": -0.873,
+              "last_delta": 0.073,
+              "updates": 25
+            }
+          ],
+          "reject_s": 0.002,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 23.415
+        },
+        {
+          "pattern": "aaaaa",
+          "queued": [
+            {
+              "eta": 5.126,
+              "wait": 5.578,
+              "delta": -0.452,
+              "last_delta": -0.452,
+              "updates": 6
+            },
+            {
+              "eta": 5.131,
+              "wait": 5.855,
+              "delta": -0.724,
+              "last_delta": -0.178,
+              "updates": 7
+            },
+            {
+              "eta": 5.132,
+              "wait": 5.923,
+              "delta": -0.791,
+              "last_delta": 0.032,
+              "updates": 8
+            }
+          ],
+          "reject_s": 0.004,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 6.181
+        },
+        {
+          "pattern": "hhhhh",
+          "queued": [
+            {
+              "eta": 6.711,
+              "wait": 6.428,
+              "delta": 0.283,
+              "last_delta": 0.284,
+              "updates": 7
+            },
+            {
+              "eta": 6.716,
+              "wait": 6.84,
+              "delta": -0.124,
+              "last_delta": -0.124,
+              "updates": 8
+            },
+            {
+              "eta": 6.717,
+              "wait": 6.94,
+              "delta": -0.223,
+              "last_delta": 0,
+              "updates": 9
+            }
+          ],
+          "reject_s": 0.001,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 7.353
+        },
+        {
+          "pattern": "mmmma",
+          "queued": [
+            {
+              "eta": 5.939,
+              "wait": 6.445,
+              "delta": -0.506,
+              "last_delta": -0.321,
+              "updates": 7
+            },
+            {
+              "eta": 6.322,
+              "wait": 6.718,
+              "delta": -0.396,
+              "last_delta": 0.11,
+              "updates": 8
+            },
+            {
+              "eta": 6.705,
+              "wait": 6.986,
+              "delta": -0.281,
+              "last_delta": 0.115,
+              "updates": 9
+            }
+          ],
+          "reject_s": 0.001,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 20.166
+        }
+      ]
+    },
+    {
+      "name": "首次正式 HTTPS",
+      "meanAbsError": 0.811,
+      "maxAbsError": 0.836,
+      "batches": [
+        {
+          "pattern": "aaaaa",
+          "queued": [
+            {
+              "eta": 4.613,
+              "wait": 5.41,
+              "delta": -0.797,
+              "last_delta": -0.301,
+              "updates": 6
+            },
+            {
+              "eta": 4.681,
+              "wait": 5.481,
+              "delta": -0.8,
+              "last_delta": -0.031,
+              "updates": 7
+            },
+            {
+              "eta": 4.769,
+              "wait": 5.605,
+              "delta": -0.836,
+              "last_delta": -0.082,
+              "updates": 8
+            }
+          ],
+          "reject_s": 0.052,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 6.632
+        }
+      ]
+    },
+    {
+      "name": "修正短任务与超时延展，部分测试与其他计算重叠",
+      "meanAbsError": 2.153,
+      "maxAbsError": 8.217,
+      "batches": [
+        {
+          "pattern": "mmmmm",
+          "queued": [
+            {
+              "eta": 22.725,
+              "wait": 30.506,
+              "delta": -7.781,
+              "last_delta": 4.564,
+              "updates": 31
+            },
+            {
+              "eta": 22.733,
+              "wait": 30.764,
+              "delta": -8.031,
+              "last_delta": 0.074,
+              "updates": 32
+            },
+            {
+              "eta": 22.734,
+              "wait": 30.951,
+              "delta": -8.217,
+              "last_delta": -0.087,
+              "updates": 33
+            }
+          ],
+          "reject_s": 0.002,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 31.62
+        },
+        {
+          "pattern": "aaaaa",
+          "queued": [
+            {
+              "eta": 5.576,
+              "wait": 5.032,
+              "delta": 0.544,
+              "last_delta": 0.544,
+              "updates": 6
+            },
+            {
+              "eta": 5.577,
+              "wait": 5.306,
+              "delta": 0.271,
+              "last_delta": 0.049,
+              "updates": 7
+            },
+            {
+              "eta": 5.579,
+              "wait": 5.426,
+              "delta": 0.153,
+              "last_delta": 0.149,
+              "updates": 8
+            }
+          ],
+          "reject_s": 0.001,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 6.222
+        },
+        {
+          "pattern": "hhhhh",
+          "queued": [
+            {
+              "eta": 6.715,
+              "wait": 6.504,
+              "delta": 0.211,
+              "last_delta": 0.211,
+              "updates": 7
+            },
+            {
+              "eta": 6.716,
+              "wait": 6.632,
+              "delta": 0.084,
+              "last_delta": 0.082,
+              "updates": 8
+            },
+            {
+              "eta": 6.717,
+              "wait": 6.869,
+              "delta": -0.152,
+              "last_delta": -0.136,
+              "updates": 9
+            }
+          ],
+          "reject_s": 0.001,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 7.25
+        },
+        {
+          "pattern": "mmmma",
+          "queued": [
+            {
+              "eta": 6.23,
+              "wait": 6.384,
+              "delta": -0.154,
+              "last_delta": -0.154,
+              "updates": 7
+            },
+            {
+              "eta": 6.528,
+              "wait": 6.654,
+              "delta": -0.126,
+              "last_delta": 0.029,
+              "updates": 8
+            },
+            {
+              "eta": 6.827,
+              "wait": 6.936,
+              "delta": -0.109,
+              "last_delta": 0.017,
+              "updates": 9
+            }
+          ],
+          "reject_s": 0.001,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 19.928
+        }
+      ]
+    },
+    {
+      "name": "最终候选，满载加入 CPU 采样",
+      "meanAbsError": 0.216,
+      "maxAbsError": 0.525,
+      "batches": [
+        {
+          "pattern": "mmmmm",
+          "queued": [
+            {
+              "eta": 22.729,
+              "wait": 22.506,
+              "delta": 0.223,
+              "last_delta": 0.236,
+              "updates": 23
+            },
+            {
+              "eta": 22.735,
+              "wait": 22.589,
+              "delta": 0.146,
+              "last_delta": 0.152,
+              "updates": 24
+            },
+            {
+              "eta": 22.733,
+              "wait": 22.776,
+              "delta": -0.043,
+              "last_delta": -0.039,
+              "updates": 25
+            }
+          ],
+          "reject_s": 0.001,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 23.453
+        },
+        {
+          "pattern": "aaaaa",
+          "queued": [
+            {
+              "eta": 5.577,
+              "wait": 5.052,
+              "delta": 0.525,
+              "last_delta": 0.526,
+              "updates": 6
+            },
+            {
+              "eta": 5.578,
+              "wait": 5.332,
+              "delta": 0.246,
+              "last_delta": 0.011,
+              "updates": 7
+            },
+            {
+              "eta": 5.579,
+              "wait": 5.339,
+              "delta": 0.24,
+              "last_delta": 0.094,
+              "updates": 8
+            }
+          ],
+          "reject_s": 0.001,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 6.24
+        },
+        {
+          "pattern": "hhhhh",
+          "queued": [
+            {
+              "eta": 6.709,
+              "wait": 6.34,
+              "delta": 0.369,
+              "last_delta": 0.371,
+              "updates": 7
+            },
+            {
+              "eta": 6.715,
+              "wait": 6.622,
+              "delta": 0.093,
+              "last_delta": 0.001,
+              "updates": 8
+            },
+            {
+              "eta": 6.716,
+              "wait": 6.639,
+              "delta": 0.077,
+              "last_delta": 0.086,
+              "updates": 9
+            }
+          ],
+          "reject_s": 0.001,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 7.204
+        },
+        {
+          "pattern": "mmmma",
+          "queued": [
+            {
+              "eta": 6.224,
+              "wait": 5.952,
+              "delta": 0.272,
+              "last_delta": 0.273,
+              "updates": 6
+            },
+            {
+              "eta": 6.509,
+              "wait": 6.304,
+              "delta": 0.205,
+              "last_delta": -0.066,
+              "updates": 7
+            },
+            {
+              "eta": 6.795,
+              "wait": 6.637,
+              "delta": 0.158,
+              "last_delta": -0.046,
+              "updates": 8
+            }
+          ],
+          "reject_s": 0.001,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 20.45
+        }
+      ]
+    },
+    {
+      "name": "最终正式 HTTPS，13:00 行情更新和预热期间",
+      "meanAbsError": 3.359,
+      "maxAbsError": 3.449,
+      "batches": [
+        {
+          "pattern": "aaaaa",
+          "queued": [
+            {
+              "eta": 5.051,
+              "wait": 8.5,
+              "delta": -3.449,
+              "last_delta": -0.354,
+              "updates": 9
+            },
+            {
+              "eta": 5.148,
+              "wait": 8.515,
+              "delta": -3.367,
+              "last_delta": 0.026,
+              "updates": 10
+            },
+            {
+              "eta": 5.246,
+              "wait": 8.506,
+              "delta": -3.26,
+              "last_delta": 0.056,
+              "updates": 11
+            }
+          ],
+          "reject_s": 0.064,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 9.585
+        }
+      ]
+    },
+    {
+      "name": "最终正式 HTTPS，新快照切换后",
+      "meanAbsError": 0.352,
+      "maxAbsError": 0.473,
+      "batches": [
+        {
+          "pattern": "aaaaa",
+          "queued": [
+            {
+              "eta": 5.017,
+              "wait": 5.242,
+              "delta": -0.225,
+              "last_delta": -0.128,
+              "updates": 6
+            },
+            {
+              "eta": 5.148,
+              "wait": 5.621,
+              "delta": -0.473,
+              "last_delta": -0.338,
+              "updates": 7
+            },
+            {
+              "eta": 5.266,
+              "wait": 5.624,
+              "delta": -0.358,
+              "last_delta": 0.042,
+              "updates": 8
+            }
+          ],
+          "reject_s": 0.057,
+          "results": [
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL",
+            "OPTIMAL"
+          ],
+          "total": 7.134
+        }
+      ]
+    }
+  ]
+}

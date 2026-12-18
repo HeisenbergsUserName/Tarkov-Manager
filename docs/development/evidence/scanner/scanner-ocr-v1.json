@@ -1,0 +1,29 @@
+{
+  "id": "M6-SCANNER-OCR-001",
+  "resourceVersion": "ocr-name-bitmap-v1",
+  "origin": "independently_authored_clean_room_synthetic_text",
+  "oracle": "labels_and_candidate_states_hand_authored_before_execution",
+  "cases": [
+    {
+      "id": "clear_exact_name",
+      "renderedText": "AK 74",
+      "catalog": [["item-ak74", "AK 74"], ["item-m4", "M4A1"]],
+      "expectedCandidateIds": ["item-ak74"],
+      "expectedStatus": "accepted"
+    },
+    {
+      "id": "close_names_are_ambiguous",
+      "renderedText": "AK 74 RIFLE",
+      "catalog": [["item-ak74", "AK 74 RIFLE"], ["item-ak74m", "AK 74 RIFLEE"]],
+      "expectedCandidateIds": ["item-ak74", "item-ak74m"],
+      "expectedStatus": "ambiguous"
+    },
+    {
+      "id": "unknown_text",
+      "renderedText": "ZZZZ",
+      "catalog": [["item-ak74", "AK 74"], ["item-m4", "M4A1"]],
+      "expectedCandidateIds": [],
+      "expectedStatus": "not_found"
+    }
+  ]
+}

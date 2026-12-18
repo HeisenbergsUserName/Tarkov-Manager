@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the short-lived IP certificate every six hours
+
+[Timer]
+OnCalendar=*-*-* 00,06,12,18:15:00
+Persistent=true
+RandomizedDelaySec=900
+
+[Install]
+WantedBy=timers.target

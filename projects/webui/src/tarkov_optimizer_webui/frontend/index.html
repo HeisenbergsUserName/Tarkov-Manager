@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TARKOV / LAB · 塔科夫配装与市场工作台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%276%27%20fill%3D%27%23252422%27%2F%3E%3Cpath%20d%3D%27M8%209h16v3.5h-6v11.5h-4V12.5H8V9z%27%20fill%3D%27%23f4f3ef%27%2F%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="head.css">
+  <link rel="stylesheet" href="head-audio.css">
+  <link rel="stylesheet" href="head-protection.css">
+  <link rel="stylesheet" href="market.css">
+</head>
+<body class="paper-dark">
+  <div class="wrapper">
+    <aside class="sidebar" aria-label="主导航">
+      <div class="logo">
+        <a href="#/home" class="logo-normal" data-nav="home">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span>TARKOV <span class="brand-light">/ LAB</span></span>
+        </a>
+      </div>
+
+      <div class="sidebar-wrapper">
+        <div class="sidebar-caption">工作区导航</div>
+        <nav aria-label="页面列表">
+          <ul class="nav" id="sidebar-nav">
+            <li>
+              <a href="#/home" data-route="home">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span>工作台</span>
+              </a>
+            </li>
+            <li>
+              <a href="#/items" data-route="items">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+                <span>物品查询</span>
+              </a>
+            </li>
+            <li>
+              <a href="#/loadouts" data-route="loadouts">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>枪械配装</span>
+              </a>
+            </li>
+            <li>
+              <a href="#/head" data-route="head">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2H3Zm2 0v5l5 2v-7m8 0v3h-5M12 3v4"/></svg>
+                <span>头部兼容</span>
+              </a>
+            </li>
+            <li>
+              <a href="#/market" data-route="market">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>
+                <span>跳蚤分析</span>
+              </a>
+            </li>
+            <li data-local-only>
+              <a href="#/results" data-route="results">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                <span>已保存结果</span>
+              </a>
+            </li>
+            <li data-local-only>
+              <a href="#/data" data-route="data">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                <span>数据与档案</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-foot" data-local-only>
+          <div class="sidebar-foot-row">
+            <span class="sidebar-foot-status"><span class="sidebar-foot-dot" id="sidebar-health-dot"></span><span id="sidebar-health-text">本机离线服务</span></span>
+            <span class="sidebar-foot-meta" id="sidebar-mode-badge">PVE</span>
+          </div>
+          <div class="sidebar-foot-actions" data-local-only>
+            <button type="button" class="btn btn-ghost btn-xs" id="btn-shutdown-server" title="安全停止本机 WebUI 服务">结束本机服务</button>
+          </div>
+        </div>
+      </div>
+
+      <span class="sidebar-notch" id="sidebar-notch" aria-hidden="true" hidden>
+        <svg width="19" height="60" viewBox="0 0 19 60" fill="none" aria-hidden="true">
+          <path d="M19 0 H18.5 V1 C18.5 13 9.5 22 1.5 30 C9.5 38 18.5 47 18.5 59 V60 H19 Z" fill="var(--paper-page)"/>
+          <path d="M18.5 0 V1 C18.5 13 9.5 22 1.5 30 C9.5 38 18.5 47 18.5 59 V60" stroke="#50504c" stroke-width="1"/>
+        </svg>
+      </span>
+    </aside>
+
+    <div class="main-panel" id="top">
+      <header class="navbar" aria-label="顶栏">
+        <div class="navbar-inner">
+          <div class="navbar-left">
+            <a href="#/home" class="navbar-home-link">TARKOV / LAB</a>
+            <span class="nav-separator">/</span>
+            <span class="navbar-brand" id="topbar-page-title">工作台</span>
+          </div>
+          <div class="navbar-right">
+            <div class="topbar-control-group" role="group" aria-label="全局游戏模式">
+              <span class="topbar-label">游戏模式</span>
+              <div class="mode-switch compact" id="global-mode-switch">
+                <button type="button" class="btn btn-sm" data-global-mode="pve" aria-pressed="true">PVE</button>
+                <button type="button" class="btn btn-sm" data-global-mode="pvp" aria-pressed="false">PVP</button>
+                <button type="button" class="btn btn-sm" data-global-mode="pvps" aria-pressed="false">PVPS 赛季</button>
+              </div>
+            </div>
+            <div class="topbar-control-group">
+              <label for="global-locale-select" class="topbar-label">物品语言</label>
+              <select id="global-locale-select" class="form-control form-control-sm compact-select" aria-label="物品语言">
+                <option value="zh-CN" selected>中文 (zh-CN)</option>
+                <option value="en">English (en)</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-copy-link" title="复制当前页面深链接">复制链接</button>
+            <span class="nav-edition" id="topbar-db-pill" data-local-only><span class="edition-dot"></span><span id="topbar-db-text">检查状态中</span></span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="app-content" tabindex="-1">
+        <div class="card">
+          <div class="card-body">
+            <p class="muted-text">正在初始化工作台...</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="js/format.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/server-mode.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/schema.js"></script>
+  <script defer src="js/views/home.js"></script>
+  <script defer src="js/views/items.js"></script>
+  <script defer src="js/build.js"></script>
+  <script defer src="js/build-details.js"></script>
+  <script defer src="js/equivalents.js"></script>
+  <script defer src="js/views/loadouts.js"></script>
+  <script defer src="js/head-audio.js"></script>
+  <script defer src="js/head-protection.js"></script>
+  <script defer src="js/views/head.js"></script>
+  <script defer src="js/views/market.js"></script>
+  <script defer src="js/views/results.js"></script>
+  <script defer src="js/views/data.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1309 @@
+{
+  "date": "2026-12-15",
+  "local_only": true,
+  "description": "One run per variant and mode, 100s shared deadline. Elapsed ms on an inherited point excludes independent materialization and revalidation.",
+  "scope": {
+    "roots": 163,
+    "global": 2498,
+    "allowed_required": 2493,
+    "categories": 53,
+    "advanced_categories": 50,
+    "structural_pairs": 45990,
+    "proven_pairs": 45823,
+    "unsupported_pairs": 167,
+    "affected_roots": 49,
+    "unsupported_by_filter_stage": [
+      103,
+      40,
+      24
+    ],
+    "category_pairs": 4478,
+    "proven_category_pairs": 4477,
+    "blocked_aware_pairs": 45953,
+    "blocked_aware_legal": 45786
+  },
+  "labels": {
+    "base": "production budget 1",
+    "compact": "experimental aggregate cost budget 1",
+    "compact9": "experimental aggregate cost budget 6",
+    "reuse9": "aggregate + bounded proof inheritance budget 6",
+    "combined": "reuse9 + weight axis",
+    "combined_once": "combined + one request-scoped frozen preset input + shared reference for matching weight"
+  },
+  "runs": {
+    "base": {
+      "pve": {
+        "seconds": 96.5,
+        "approved": 3,
+        "points": 4,
+        "status": "FEASIBLE",
+        "batch_subsets_prior_to_cp": 4094,
+        "routes": 22915,
+        "variables": 31128,
+        "constraints_first": 29004,
+        "reused": 0,
+        "actual_model_builds": 4,
+        "breakdown_s": {
+          "joint": 0.125,
+          "model": 1.422,
+          "seed": 3.922,
+          "cp": 85.922,
+          "canonical": 1.437,
+          "revalidate": 1.406
+        },
+        "proofs": 3,
+        "revalidation_calls": 3,
+        "unique_reads_in_instrumented_variant": null,
+        "point_summary": [
+          {
+            "label": "150000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 38548
+          },
+          {
+            "label": "450000",
+            "status": "UNKNOWN",
+            "independently_revalidated": false,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 9484
+          },
+          {
+            "label": "cheapest_feasible",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 13938
+          },
+          {
+            "label": "unbounded_performance",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 29530
+          }
+        ]
+      },
+      "pvp": {
+        "seconds": 98.266,
+        "approved": 2,
+        "points": 4,
+        "status": "FEASIBLE",
+        "batch_subsets_prior_to_cp": 4094,
+        "routes": 22893,
+        "variables": 31106,
+        "constraints_first": 28975,
+        "reused": 0,
+        "actual_model_builds": 4,
+        "breakdown_s": {
+          "joint": 0.109,
+          "model": 1.313,
+          "seed": 2.0,
+          "cp": 90.703,
+          "canonical": 0.907,
+          "revalidate": 1.0
+        },
+        "proofs": 1,
+        "revalidation_calls": 2,
+        "unique_reads_in_instrumented_variant": null,
+        "point_summary": [
+          {
+            "label": "150000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 28889
+          },
+          {
+            "label": "450000",
+            "status": "UNKNOWN",
+            "independently_revalidated": false,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 345
+          },
+          {
+            "label": "cheapest_feasible",
+            "status": "FEASIBLE",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 64562
+          },
+          {
+            "label": "unbounded_performance",
+            "status": "UNKNOWN",
+            "independently_revalidated": false,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 358
+          }
+        ]
+      },
+      "pvps": {
+        "seconds": 12.859,
+        "approved": 4,
+        "points": 4,
+        "status": "OPTIMAL",
+        "batch_subsets_prior_to_cp": 2,
+        "routes": 409,
+        "variables": 4552,
+        "constraints_first": 2137,
+        "reused": 0,
+        "actual_model_builds": 4,
+        "breakdown_s": {
+          "joint": 0.094,
+          "model": 0.202,
+          "seed": 1.547,
+          "cp": 5.078,
+          "canonical": 1.857,
+          "revalidate": 1.892
+        },
+        "proofs": 4,
+        "revalidation_calls": 4,
+        "unique_reads_in_instrumented_variant": null,
+        "point_summary": [
+          {
+            "label": "150000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2204
+          },
+          {
+            "label": "450000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2250
+          },
+          {
+            "label": "cheapest_feasible",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 329
+          },
+          {
+            "label": "unbounded_performance",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2250
+          }
+        ]
+      }
+    },
+    "compact": {
+      "pve": {
+        "seconds": 13.766,
+        "approved": 4,
+        "points": 4,
+        "status": "OPTIMAL",
+        "batch_subsets_prior_to_cp": 4094,
+        "routes": 398,
+        "variables": 4540,
+        "constraints_first": 2439,
+        "reused": 0,
+        "actual_model_builds": 4,
+        "breakdown_s": {
+          "joint": 0.125,
+          "model": 0.407,
+          "seed": 2.483,
+          "cp": 4.611,
+          "canonical": 1.922,
+          "revalidate": 1.984
+        },
+        "proofs": 4,
+        "revalidation_calls": 4,
+        "unique_reads_in_instrumented_variant": null,
+        "point_summary": [
+          {
+            "label": "150000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2734
+          },
+          {
+            "label": "450000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2500
+          },
+          {
+            "label": "cheapest_feasible",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 422
+          },
+          {
+            "label": "unbounded_performance",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2033
+          }
+        ]
+      },
+      "pvp": {
+        "seconds": 12.875,
+        "approved": 4,
+        "points": 4,
+        "status": "OPTIMAL",
+        "batch_subsets_prior_to_cp": 4094,
+        "routes": 398,
+        "variables": 4540,
+        "constraints_first": 2411,
+        "reused": 0,
+        "actual_model_builds": 4,
+        "breakdown_s": {
+          "joint": 0.094,
+          "model": 0.422,
+          "seed": 1.656,
+          "cp": 4.484,
+          "canonical": 2.016,
+          "revalidate": 1.983
+        },
+        "proofs": 4,
+        "revalidation_calls": 4,
+        "unique_reads_in_instrumented_variant": null,
+        "point_summary": [
+          {
+            "label": "150000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2031
+          },
+          {
+            "label": "450000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2203
+          },
+          {
+            "label": "cheapest_feasible",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 438
+          },
+          {
+            "label": "unbounded_performance",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2000
+          }
+        ]
+      }
+    },
+    "compact9": {
+      "pve": {
+        "seconds": 28.094,
+        "approved": 9,
+        "points": 9,
+        "status": "OPTIMAL",
+        "batch_subsets_prior_to_cp": 4094,
+        "routes": 398,
+        "variables": 4540,
+        "constraints_first": 2439,
+        "reused": 0,
+        "actual_model_builds": 9,
+        "breakdown_s": {
+          "joint": 0.125,
+          "model": 0.984,
+          "seed": 4.061,
+          "cp": 11.643,
+          "canonical": 4.469,
+          "revalidate": 4.375
+        },
+        "proofs": 9,
+        "revalidation_calls": 9,
+        "unique_reads_in_instrumented_variant": null,
+        "point_summary": [
+          {
+            "label": "150000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1750
+          },
+          {
+            "label": "200000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2079
+          },
+          {
+            "label": "250000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2250
+          },
+          {
+            "label": "300000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2000
+          },
+          {
+            "label": "350000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2233
+          },
+          {
+            "label": "400000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1969
+          },
+          {
+            "label": "450000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2312
+          },
+          {
+            "label": "cheapest_feasible",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 437
+          },
+          {
+            "label": "unbounded_performance",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2079
+          }
+        ]
+      },
+      "pvp": {
+        "seconds": 27.672,
+        "approved": 9,
+        "points": 9,
+        "status": "OPTIMAL",
+        "batch_subsets_prior_to_cp": 4094,
+        "routes": 398,
+        "variables": 4540,
+        "constraints_first": 2411,
+        "reused": 0,
+        "actual_model_builds": 9,
+        "breakdown_s": {
+          "joint": 0.093,
+          "model": 0.955,
+          "seed": 4.169,
+          "cp": 11.467,
+          "canonical": 4.376,
+          "revalidate": 4.155
+        },
+        "proofs": 9,
+        "revalidation_calls": 9,
+        "unique_reads_in_instrumented_variant": null,
+        "point_summary": [
+          {
+            "label": "150000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2656
+          },
+          {
+            "label": "200000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1671
+          },
+          {
+            "label": "250000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2125
+          },
+          {
+            "label": "300000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1969
+          },
+          {
+            "label": "350000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2157
+          },
+          {
+            "label": "400000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2016
+          },
+          {
+            "label": "450000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1969
+          },
+          {
+            "label": "cheapest_feasible",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 407
+          },
+          {
+            "label": "unbounded_performance",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1985
+          }
+        ]
+      }
+    },
+    "reuse9": {
+      "pve": {
+        "seconds": 18.828,
+        "approved": 9,
+        "points": 9,
+        "status": "OPTIMAL",
+        "batch_subsets_prior_to_cp": 4094,
+        "routes": 398,
+        "variables": 4540,
+        "constraints_first": 2439,
+        "reused": 5,
+        "actual_model_builds": 4,
+        "breakdown_s": {
+          "joint": 0.125,
+          "model": 0.39,
+          "seed": 2.359,
+          "cp": 4.359,
+          "canonical": 4.782,
+          "revalidate": 4.531
+        },
+        "proofs": 9,
+        "revalidation_calls": 9,
+        "unique_reads_in_instrumented_variant": null,
+        "point_summary": [
+          {
+            "label": "150000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2671
+          },
+          {
+            "label": "200000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2156
+          },
+          {
+            "label": "250000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "300000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "350000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "400000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "450000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "cheapest_feasible",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 423
+          },
+          {
+            "label": "unbounded_performance",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2063
+          }
+        ]
+      },
+      "pvp": {
+        "seconds": 15.313,
+        "approved": 9,
+        "points": 9,
+        "status": "OPTIMAL",
+        "batch_subsets_prior_to_cp": 4094,
+        "routes": 398,
+        "variables": 4540,
+        "constraints_first": 2411,
+        "reused": 6,
+        "actual_model_builds": 3,
+        "breakdown_s": {
+          "joint": 0.109,
+          "model": 0.328,
+          "seed": 0.937,
+          "cp": 3.001,
+          "canonical": 4.421,
+          "revalidate": 4.376
+        },
+        "proofs": 9,
+        "revalidation_calls": 9,
+        "unique_reads_in_instrumented_variant": null,
+        "point_summary": [
+          {
+            "label": "150000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1938
+          },
+          {
+            "label": "200000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "250000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "300000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "350000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "400000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "450000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "cheapest_feasible",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 407
+          },
+          {
+            "label": "unbounded_performance",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1983
+          }
+        ]
+      }
+    },
+    "combined": {
+      "pve": {
+        "seconds": 97.297,
+        "approved": 35,
+        "points": 36,
+        "status": "FEASIBLE",
+        "batch_subsets_prior_to_cp": 4094,
+        "routes": 398,
+        "variables": 4540,
+        "constraints_first": 2439,
+        "reused": 5,
+        "actual_model_builds": 31,
+        "breakdown_s": {
+          "joint": 0.125,
+          "model": 3.363,
+          "seed": 11.759,
+          "cp": 43.662,
+          "canonical": 17.777,
+          "revalidate": 17.235
+        },
+        "proofs": 35,
+        "revalidation_calls": 35,
+        "unique_reads_in_instrumented_variant": null,
+        "point_summary": [
+          {
+            "label": "budget:150000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1798
+          },
+          {
+            "label": "budget:200000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2110
+          },
+          {
+            "label": "budget:250000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "budget:300000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "budget:350000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "budget:400000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "budget:450000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "recoil_weight:-10",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2048
+          },
+          {
+            "label": "recoil_weight:-5",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2030
+          },
+          {
+            "label": "recoil_weight:-2.4",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1984
+          },
+          {
+            "label": "recoil_weight:-2.2",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1813
+          },
+          {
+            "label": "recoil_weight:-2",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2359
+          },
+          {
+            "label": "recoil_weight:-1.8",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2032
+          },
+          {
+            "label": "recoil_weight:-1.6",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1859
+          },
+          {
+            "label": "recoil_weight:-1.4",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1938
+          },
+          {
+            "label": "recoil_weight:-1.2",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2000
+          },
+          {
+            "label": "recoil_weight:-1",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2063
+          },
+          {
+            "label": "recoil_weight:0",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2047
+          },
+          {
+            "label": "recoil_weight:0.8",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2140
+          },
+          {
+            "label": "recoil_weight:1",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2047
+          },
+          {
+            "label": "recoil_weight:1.2",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1969
+          },
+          {
+            "label": "recoil_weight:1.4",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2125
+          },
+          {
+            "label": "recoil_weight:1.6",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1688
+          },
+          {
+            "label": "recoil_weight:1.8",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2187
+          },
+          {
+            "label": "recoil_weight:2",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2578
+          },
+          {
+            "label": "recoil_weight:2.2",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2095
+          },
+          {
+            "label": "recoil_weight:2.6",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1891
+          },
+          {
+            "label": "recoil_weight:3",
+            "status": "UNKNOWN",
+            "independently_revalidated": false,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 125
+          },
+          {
+            "label": "recoil_weight:3.4",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1813
+          },
+          {
+            "label": "recoil_weight:4",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2391
+          },
+          {
+            "label": "recoil_weight:5",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2093
+          },
+          {
+            "label": "recoil_weight:5.6",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2093
+          },
+          {
+            "label": "recoil_weight:6",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2046
+          },
+          {
+            "label": "recoil_weight:10",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2093
+          },
+          {
+            "label": "budget:cheapest_feasible",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 437
+          },
+          {
+            "label": "budget:unbounded_performance",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2063
+          }
+        ]
+      }
+    },
+    "combined_once": {
+      "pve": {
+        "seconds": 92.61,
+        "approved": 49,
+        "points": 49,
+        "status": "OPTIMAL",
+        "batch_subsets_prior_to_cp": 4094,
+        "routes": 398,
+        "variables": 4540,
+        "constraints_first": 2439,
+        "reused": 6,
+        "actual_model_builds": 43,
+        "breakdown_s": {
+          "joint": 0.141,
+          "model": 4.293,
+          "seed": 18.209,
+          "cp": 63.205,
+          "canonical": 1.291,
+          "revalidate": 1.443
+        },
+        "proofs": 49,
+        "revalidation_calls": 49,
+        "unique_reads_in_instrumented_variant": 1,
+        "point_summary": [
+          {
+            "label": "budget:150000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2781
+          },
+          {
+            "label": "budget:200000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2125
+          },
+          {
+            "label": "budget:250000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "budget:300000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "budget:350000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "budget:400000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "budget:450000",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "recoil_weight:-10",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1671
+          },
+          {
+            "label": "recoil_weight:-5",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2016
+          },
+          {
+            "label": "recoil_weight:-2.4",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1875
+          },
+          {
+            "label": "recoil_weight:-2.2",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2125
+          },
+          {
+            "label": "recoil_weight:-2",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2265
+          },
+          {
+            "label": "recoil_weight:-1.8",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2094
+          },
+          {
+            "label": "recoil_weight:-1.6",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2063
+          },
+          {
+            "label": "recoil_weight:-1.4",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2235
+          },
+          {
+            "label": "recoil_weight:-1.2",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1860
+          },
+          {
+            "label": "recoil_weight:-1",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2047
+          },
+          {
+            "label": "recoil_weight:0",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 0
+          },
+          {
+            "label": "recoil_weight:0.8",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1968
+          },
+          {
+            "label": "recoil_weight:1",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2000
+          },
+          {
+            "label": "recoil_weight:1.2",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1985
+          },
+          {
+            "label": "recoil_weight:1.4",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2032
+          },
+          {
+            "label": "recoil_weight:1.6",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1890
+          },
+          {
+            "label": "recoil_weight:1.8",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2188
+          },
+          {
+            "label": "recoil_weight:2",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2500
+          },
+          {
+            "label": "recoil_weight:2.2",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2250
+          },
+          {
+            "label": "recoil_weight:2.4",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2391
+          },
+          {
+            "label": "recoil_weight:2.6",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1797
+          },
+          {
+            "label": "recoil_weight:3",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1766
+          },
+          {
+            "label": "recoil_weight:3.4",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2328
+          },
+          {
+            "label": "recoil_weight:4",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2188
+          },
+          {
+            "label": "recoil_weight:4.4",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2047
+          },
+          {
+            "label": "recoil_weight:4.6",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1797
+          },
+          {
+            "label": "recoil_weight:4.8",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1875
+          },
+          {
+            "label": "recoil_weight:5",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2063
+          },
+          {
+            "label": "recoil_weight:5.4",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2204
+          },
+          {
+            "label": "recoil_weight:5.6",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2062
+          },
+          {
+            "label": "recoil_weight:6",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2047
+          },
+          {
+            "label": "recoil_weight:6.2",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2345
+          },
+          {
+            "label": "recoil_weight:6.6",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2125
+          },
+          {
+            "label": "recoil_weight:6.8",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2266
+          },
+          {
+            "label": "recoil_weight:7.4",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2047
+          },
+          {
+            "label": "recoil_weight:7.6",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2250
+          },
+          {
+            "label": "recoil_weight:7.8",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1672
+          },
+          {
+            "label": "recoil_weight:8",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2094
+          },
+          {
+            "label": "recoil_weight:8.4",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2063
+          },
+          {
+            "label": "recoil_weight:10",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 1984
+          },
+          {
+            "label": "budget:cheapest_feasible",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 406
+          },
+          {
+            "label": "budget:unbounded_performance",
+            "status": "OPTIMAL",
+            "independently_revalidated": true,
+            "procurement_proof": true,
+            "solver_elapsed_ms": 2047
+          }
+        ]
+      }
+    }
+  }
+}

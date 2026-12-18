@@ -1,0 +1,19 @@
+{
+  "id": "GOLDEN-R6-THRESHOLD-001",
+  "requirements": ["R6-FR-001", "R6-FR-002", "C-03"],
+  "description": "Automatic bonus is disabled. Values one unit below and exactly at the user-supplied target must not be rounded into the same tier.",
+  "input": {
+    "automatic_bonus_enabled": false,
+    "user_supplied_target": 350001,
+    "plans": [
+      {"id": "below", "base_value": 350000},
+      {"id": "exact", "base_value": 350001}
+    ]
+  },
+  "expected": {
+    "below_meets_target": false,
+    "exact_meets_target": true,
+    "rounding_applied": false,
+    "formula_version": "manual-threshold-v1"
+  }
+}

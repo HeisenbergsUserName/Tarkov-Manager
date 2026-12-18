@@ -1,0 +1,186 @@
+{
+  "id": "GOLDEN-M2-SALE-EVIDENCE-001",
+  "requirements": ["R1-FR-006", "R7-FR-002", "R7-FR-005"],
+  "description": "Hand-calculated sale evidence contract for the default flea view, highest legal trader recovery, missing values, and result identity.",
+  "context": {
+    "mode": "pve",
+    "catalogRevisionId": "cat-sale-001",
+    "economyGenerationId": "eco-sale-pve-001",
+    "itemId": "sale-item",
+    "quantity": 1,
+    "priceMode": "smart",
+    "offerPriceMode": "per_item",
+    "intelligenceCenterLevel3": false,
+    "fleaFeeFormulaVersion": 1
+  },
+  "publishedEvidence": {
+    "basePriceRUB": 100,
+    "defaultFleaSellPriceRUB": 200,
+    "apiFeeEvidence": {
+      "feeId": "sale-item-api-fee",
+      "itemId": "sale-item",
+      "count": 1,
+      "requireAll": false,
+      "basePriceRUB": 100,
+      "sellPriceRUB": 200,
+      "feeRUB": 11,
+      "missingReason": null,
+      "formulaVersion": 1
+    },
+    "traderSellOffers": [
+      {
+        "offerId": "therapist-sale-item",
+        "itemId": "sale-item",
+        "traderId": "therapist",
+        "priceRUB": 150,
+        "originalPrice": 150,
+        "currency": "RUB",
+        "legal": true,
+        "unavailableReason": null,
+        "missingReason": null
+      },
+      {
+        "offerId": "ragman-sale-item",
+        "itemId": "sale-item",
+        "traderId": "ragman",
+        "priceRUB": 175,
+        "originalPrice": 175,
+        "currency": "RUB",
+        "legal": true,
+        "unavailableReason": null,
+        "missingReason": null
+      },
+      {
+        "offerId": "blocked-sale-item",
+        "itemId": "sale-item",
+        "traderId": "blocked-trader",
+        "priceRUB": 500,
+        "originalPrice": 500,
+        "currency": "RUB",
+        "legal": false,
+        "unavailableReason": "buy_prohibited",
+        "missingReason": null
+      }
+    ]
+  },
+  "acquisitionCostRUB": 100,
+  "expected": {
+    "flea": {
+      "grossRUB": 200,
+      "feeRUB": 11,
+      "netRUB": 189,
+      "profitRUB": 89,
+      "profitRate": "0.89",
+      "available": true
+    },
+    "trader": {
+      "selectedOfferId": "ragman-sale-item",
+      "selectedTraderId": "ragman",
+      "unitPriceRUB": 175,
+      "grossRUB": 175,
+      "profitRUB": 75,
+      "profitRate": "0.75",
+      "available": true
+    },
+    "illegalHighOfferSelected": false,
+    "predictedVolume": null
+  },
+  "missingCases": [
+    {
+      "name": "missing_base_price",
+      "input": {
+        "basePriceRUB": null,
+        "defaultFleaSellPriceRUB": 200,
+        "acquisitionCostRUB": 100
+      },
+      "expected": {
+        "fleaGrossRUB": 200,
+        "fleaFeeRUB": null,
+        "fleaNetRUB": null,
+        "fleaProfitRUB": null,
+        "available": false,
+        "missing": [
+          {"field": "base_price_rub", "reason": "missing"},
+          {"field": "fee_rub", "reason": "fee_inputs_unavailable"}
+        ]
+      }
+    },
+    {
+      "name": "missing_acquisition_cost",
+      "input": {
+        "basePriceRUB": 100,
+        "defaultFleaSellPriceRUB": 200,
+        "acquisitionCostRUB": null
+      },
+      "expected": {
+        "fleaFeeRUB": 11,
+        "fleaNetRUB": 189,
+        "fleaProfitRUB": null,
+        "fleaProfitRate": null,
+        "traderGrossRUB": 175,
+        "traderProfitRUB": null,
+        "traderProfitRate": null,
+        "missing": [{"field": "acquisition_cost_rub", "reason": "missing"}]
+      }
+    },
+    {
+      "name": "no_legal_trader",
+      "input": {
+        "traderSellOffers": [
+          {
+            "offerId": "blocked-sale-item",
+            "itemId": "sale-item",
+            "traderId": "blocked-trader",
+            "priceRUB": 500,
+            "originalPrice": 500,
+            "currency": "RUB",
+            "legal": false,
+            "unavailableReason": "buy_prohibited",
+            "missingReason": null
+          }
+        ],
+        "acquisitionCostRUB": 100
+      },
+      "expected": {
+        "selectedOfferId": null,
+        "grossRUB": null,
+        "profitRUB": null,
+        "profitRate": null,
+        "available": false,
+        "missing": [{"field": "trader_sell_price_rub", "reason": "no_legal_price"}]
+      }
+    }
+  ],
+  "formulaResponsibility": {
+    "authoritativeLocalCalculation": "fleaFeeFormulaVersion=1",
+    "publishedApiFeeRole": "comparison_evidence_only",
+    "unsupportedFormulaVersion": "fail_closed",
+    "implicitNetworkValidationAllowed": false
+  },
+  "identityContract": {
+    "required": [
+      "schemaVersion",
+      "mode",
+      "catalogRevisionId",
+      "economyGenerationId",
+      "profileRevisionId",
+      "rulesVersion",
+      "itemId",
+      "quantity",
+      "priceMode",
+      "offerPriceMode",
+      "intelligenceCenterLevel3",
+      "fleaFeeFormulaVersion",
+      "sourcePolicy",
+      "availabilityMode",
+      "maxDepth",
+      "overrideFingerprint"
+    ],
+    "overrideFingerprintIncludes": [
+      "customFleaSellPriceRUB",
+      "customBasePriceRUB",
+      "canonicalExplicitTraderOffers"
+    ],
+    "excluded": ["locale", "terminalFormat", "localizedTraderName"]
+  }
+}

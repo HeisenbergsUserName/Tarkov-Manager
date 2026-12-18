@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "fixture_id": "M3-HEAD-SUBSTITUTE-001",
+  "oracle": "hand_validated_full_tree_substitutes_and_head_closure",
+  "substitute": {
+    "target_path": "root/optic",
+    "unchanged_tree": [{"path": "root/muzzle", "item_id": "muzzle-brake"}],
+    "candidates": [
+      {"item_id": "optic-balanced", "local_score_delta": 3, "parent_slot_allowed": true, "accepted": true, "reason_codes": [], "conflict_paths": []},
+      {"item_id": "optic-local-best", "local_score_delta": 8, "parent_slot_allowed": true, "accepted": false, "reason_codes": ["item_conflict"], "conflict_paths": ["root/optic", "root/muzzle"]},
+      {"item_id": "optic-wrong-mount", "local_score_delta": 10, "parent_slot_allowed": false, "accepted": false, "reason_codes": ["parent_slot_not_allowed"], "conflict_paths": ["root/optic"]}
+    ],
+    "expected_stable_order": ["optic-balanced", "optic-local-best", "optic-wrong-mount"]
+  },
+  "head": {
+    "allowed_recursive_chain": [
+      {"parent": "helmet-alpha", "slot": "face_shield", "child": "face-shield-alpha"},
+      {"parent": "face-shield-alpha", "slot": "shield_attachment", "child": "shield-insert-alpha"}
+    ],
+    "candidates": [
+      {"candidate_id": "head-accepted-chain", "items": ["helmet-alpha", "face-shield-alpha", "shield-insert-alpha"], "accepted": true, "reason_codes": [], "conflict_paths": []},
+      {"candidate_id": "head-ear-blocked", "items": ["helmet-alpha", "headset-pro"], "accepted": false, "reason_codes": ["headset_blocked"], "conflict_paths": ["head/helmet", "head/ears"]},
+      {"candidate_id": "head-eye-covered", "items": ["helmet-alpha", "face-shield-alpha", "glasses-pro"], "accepted": false, "reason_codes": ["eye_coverage_conflict"], "conflict_paths": ["head/helmet/face_shield", "head/eyes"]},
+      {"candidate_id": "head-orphan-attachment", "items": ["helmet-alpha", "shield-insert-alpha"], "accepted": false, "reason_codes": ["recursive_parent_missing"], "conflict_paths": ["head/helmet/face_shield/shield_attachment"]}
+    ],
+    "expected_stable_order": ["head-accepted-chain", "head-ear-blocked", "head-eye-covered", "head-orphan-attachment"],
+    "separate_from_weapon_tree": true
+  }
+}

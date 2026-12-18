@@ -1,0 +1,15 @@
+.venv/
+.uv-cache/
+.pytest_cache/
+.pytest-tmp/
+.pytest-*/
+.audit*-pytest-tmp/
+.final-audit-tmp/
+.test-runs/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+var/
+__pycache__/
+*.py[cod]

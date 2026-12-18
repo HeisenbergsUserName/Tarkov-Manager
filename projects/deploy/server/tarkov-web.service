@@ -1,0 +1,43 @@
+[Unit]
+Description=Tarkov Manager read-only WebUI
+After=network.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+WorkingDirectory=/opt/tarkov-manager/live
+DynamicUser=yes
+SupplementaryGroups=tarkov-feed
+Environment=PYTHONPATH=/opt/tarkov-manager/live/src PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+Environment=PUBLIC_STATE=/var/lib/tarkov-feed PUBLIC_ICONS=/opt/tarkov-manager/live/icons PORT=18766
+EnvironmentFile=/etc/tarkov-manager/public.env
+ExecStart=/opt/tarkov-manager/runtime/bin/python -B -u -m tarkov_server.server
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=130
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost
+ReadOnlyPaths=/var/lib/tarkov-feed
+InaccessiblePaths=-/var/lib/linux-traffic -/var/lib/gunbuild-usage
+LimitCORE=0
+UMask=0077
+LimitNOFILE=1024
+TasksMax=64
+CPUQuota=180%
+MemoryMax=1750M
+MemorySwapMax=0
+StandardOutput=journal
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target

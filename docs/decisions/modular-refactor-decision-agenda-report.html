@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>Tarkov Optimizer — 模块化重构决策议题报告</title>
+  <style>
+    :root {
+      --paper: #f5f2ea;
+      --paper-deep: #ebe5d8;
+      --ink: #17232c;
+      --muted: #66727a;
+      --navy: #173c5a;
+      --navy-2: #245b7d;
+      --rust: #b84d2d;
+      --amber: #d18b32;
+      --green: #2d7568;
+      --purple: #66557a;
+      --line: #d8d1c3;
+      --white: #fffdf9;
+      --sidebar: 320px;
+      --radius: 16px;
+      --shadow: 0 18px 50px rgba(23, 35, 44, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 18px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(23,60,90,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23,60,90,.035) 1px, transparent 1px),
+        var(--paper);
+      background-size: 30px 30px;
+      font: 17px/1.72 "Microsoft YaHei UI", "PingFang SC", "Segoe UI", sans-serif;
+    }
+    button, input, select, textarea { font: inherit; }
+    button, select, input { min-height: 38px; }
+    a { color: var(--navy-2); text-underline-offset: 3px; }
+    a:hover { color: var(--rust); }
+    :focus-visible { outline: 3px solid rgba(36,91,125,.28); outline-offset: 2px; }
+    .reading-progress {
+      position: fixed; left: 0; top: 0; z-index: 100; height: 4px; width: 0;
+      background: linear-gradient(90deg, var(--green), var(--amber), var(--rust));
+    }
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; z-index: 20;
+      width: var(--sidebar); overflow: auto; padding: 26px 20px;
+      color: #f3f7f8; background: var(--navy);
+      border-right: 1px solid rgba(255,255,255,.15);
+    }
+    .brand {
+      padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,.18);
+    }
+    .brand .kicker, .mono, .eyebrow, .section-kicker, .tag {
+      font-family: "Cascadia Mono", Consolas, monospace;
+      letter-spacing: .095em; text-transform: uppercase;
+    }
+    .brand .kicker { color: #90d0c7; font-size: 12px; }
+    .brand h1 {
+      margin: 8px 0 12px; font: 750 27px/1.04 "Bahnschrift SemiCondensed", "Arial Narrow", sans-serif;
+      letter-spacing: .015em;
+    }
+    .brand p { margin: 0; color: #b9cbd6; font-size: 14px; }
+    .review-meter {
+      margin: 20px 0; padding: 15px; background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.15); border-radius: 12px;
+    }
+    .review-meter-head { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+    .review-meter strong { color: #fff; }
+    .meter-track { height: 7px; margin-top: 10px; overflow: hidden; background: rgba(255,255,255,.13); border-radius: 999px; }
+    .meter-track i { display: block; width: 0; height: 100%; background: #90d0c7; transition: width .2s ease; }
+    .side-title { margin: 18px 8px 7px; color: #90d0c7; font: 700 12px "Cascadia Mono", monospace; letter-spacing: .12em; }
+    .side-nav { display: grid; gap: 2px; }
+    .side-nav a {
+      display: flex; justify-content: space-between; gap: 8px;
+      padding: 7px 9px; color: rgba(255,255,255,.76); border-radius: 7px;
+      text-decoration: none; font-size: 14px;
+    }
+    .side-nav a:hover { color: #fff; background: rgba(255,255,255,.1); }
+    .side-nav b { color: #91c4dd; font: 12px "Cascadia Mono", monospace; }
+    .side-actions {
+      position: sticky; bottom: -26px; display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
+      margin: 20px -20px -26px; padding: 18px 20px 24px;
+      background: linear-gradient(transparent, var(--navy) 22%);
+    }
+    .side-actions button {
+      color: #fff; background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.22); border-radius: 8px; cursor: pointer;
+    }
+    .side-actions button:hover { background: rgba(255,255,255,.15); }
+    main { margin-left: var(--sidebar); min-width: 0; }
+    .shell { width: min(1240px, calc(100% - 54px)); margin: 0 auto; padding: 34px 0 90px; }
+    .hero {
+      position: relative; overflow: hidden; padding: clamp(34px, 6vw, 68px);
+      color: #fff; background: var(--navy); border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero::before {
+      content: ""; position: absolute; right: -90px; top: -150px; width: 420px; height: 420px;
+      border: 1px solid rgba(255,255,255,.17); border-radius: 50%;
+      box-shadow: 0 0 0 48px rgba(255,255,255,.035), 0 0 0 96px rgba(255,255,255,.025);
+    }
+    .eyebrow { position: relative; z-index: 1; color: #90d0c7; font-size: 13px; }
+    .hero h2 {
+      position: relative; z-index: 1; max-width: 900px; margin: 12px 0 18px;
+      font: 780 clamp(42px, 7vw, 76px)/.98 "Bahnschrift SemiCondensed", "Arial Narrow", sans-serif;
+      letter-spacing: -.025em;
+    }
+    .hero p { position: relative; z-index: 1; max-width: 900px; margin: 0; color: #d7e4eb; font-size: 19px; }
+    .hero-meta {
+      position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px 22px;
+      margin-top: 26px; color: #aac0cd; font: 13px "Cascadia Mono", monospace;
+    }
+    .hero-meta strong { color: #fff; }
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      margin: -22px 26px 44px; position: relative; z-index: 2;
+    }
+    .metric {
+      padding: 20px; background: var(--white); border: 1px solid var(--line);
+      border-radius: 13px; box-shadow: 0 10px 26px rgba(23,35,44,.07);
+    }
+    .metric strong { color: var(--navy); font: 760 34px/1 "Bahnschrift SemiCondensed", sans-serif; }
+    .metric span { display: block; margin-top: 6px; color: var(--muted); font: 12px "Cascadia Mono", monospace; letter-spacing: .1em; }
+    .section { margin-top: 52px; }
+    .section-head { display: grid; grid-template-columns: minmax(260px, .85fr) minmax(320px, 1.15fr); gap: 28px; align-items: end; margin-bottom: 20px; }
+    .section-kicker { color: var(--rust); font-size: 12px; }
+    .section h2 {
+      margin: 6px 0 0; color: var(--navy);
+      font: 760 clamp(30px, 4.5vw, 48px)/1.02 "Bahnschrift SemiCondensed", sans-serif;
+    }
+    .section-intro { margin: 0; color: var(--muted); }
+    .baseline {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    .baseline article {
+      padding: 22px; background: var(--white); border: 1px solid var(--line);
+      border-top: 4px solid var(--green); border-radius: 13px;
+    }
+    .baseline article:nth-child(2) { border-top-color: var(--navy-2); }
+    .baseline article:nth-child(3) { border-top-color: var(--amber); }
+    .baseline h3 { margin: 0 0 9px; font-size: 19px; }
+    .baseline ul { margin: 0; padding-left: 21px; color: var(--muted); font-size: 15px; }
+    .baseline li + li { margin-top: 5px; }
+    .table-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--line); border-radius: 14px; }
+    table { width: 100%; min-width: 980px; border-collapse: collapse; font-size: 14px; }
+    th { padding: 12px 14px; color: #fff; background: var(--navy); text-align: left; }
+    td { padding: 13px 14px; border-bottom: 1px solid #e5dfd4; vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) td { background: #faf8f3; }
+    td code { color: #7b3c26; font: 13px "Cascadia Mono", monospace; overflow-wrap: anywhere; }
+    .callout {
+      margin-top: 14px; padding: 16px 18px; color: #4e493f; background: #fff7e8;
+      border-left: 4px solid var(--amber); border-radius: 0 10px 10px 0;
+    }
+    .workflow {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-items: stretch;
+    }
+    .workflow div {
+      position: relative; padding: 17px 14px; color: #fff; background: var(--navy);
+      border-radius: 10px; text-align: center; font-size: 14px;
+    }
+    .workflow div:not(:last-child)::after {
+      content: "→"; position: absolute; z-index: 2; right: -12px; top: 50%; transform: translateY(-50%);
+      display: grid; place-items: center; width: 16px; height: 20px; color: var(--rust); background: var(--paper);
+      font-weight: 800;
+    }
+    .workflow small { display: block; margin-top: 6px; color: #b9d0dc; font-size: 13px; }
+    .reader-guide {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    .guide-card {
+      padding: 20px; background: var(--white); border: 1px solid var(--line);
+      border-radius: 13px;
+    }
+    .guide-card strong { display: block; margin-bottom: 7px; color: var(--navy); font-size: 18px; }
+    .guide-card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .guide-card .step {
+      display: inline-grid; place-items: center; width: 28px; height: 28px; margin-bottom: 12px;
+      color: #fff; background: var(--rust); border-radius: 50%; font: 700 13px "Cascadia Mono", monospace;
+    }
+    .plain-language-note {
+      margin-top: 14px; padding: 16px 18px; color: #27444f; background: #e9f3f5;
+      border-left: 4px solid var(--navy-2); border-radius: 0 10px 10px 0;
+    }
+    .plain-language-note strong { color: var(--navy); }
+    .glossary-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    }
+    .glossary-item {
+      padding: 14px; background: var(--white); border: 1px solid var(--line); border-radius: 10px;
+    }
+    .glossary-item dt { color: var(--navy); font-weight: 750; }
+    .glossary-item dd { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .controls {
+      position: sticky; top: 0; z-index: 15; margin: 38px 0 20px; padding: 16px;
+      background: rgba(245,242,234,.94); border: 1px solid var(--line); border-radius: 13px;
+      backdrop-filter: blur(12px); box-shadow: 0 8px 28px rgba(23,35,44,.08);
+    }
+    .controls-grid {
+      display: grid; grid-template-columns: minmax(220px, 2fr) repeat(4, minmax(118px, 1fr)); gap: 8px;
+    }
+    .controls input, .controls select {
+      width: 100%; padding: 8px 10px; color: var(--ink); background: var(--white);
+      border: 1px solid #cfc7b9; border-radius: 8px;
+    }
+    .control-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .control-actions button {
+      padding: 7px 12px; color: var(--navy); background: var(--white);
+      border: 1px solid #cfc7b9; border-radius: 8px; cursor: pointer;
+    }
+    .control-actions button:hover { border-color: var(--navy-2); }
+    .visible-count { margin-left: auto; align-self: center; color: var(--muted); font: 13px "Cascadia Mono", monospace; }
+    .issues { display: grid; gap: 12px; }
+    details.issue {
+      background: var(--white); border: 1px solid var(--line); border-radius: 13px;
+      box-shadow: 0 5px 18px rgba(23,35,44,.035);
+    }
+    details.issue[open] { border-color: #b7c7d2; box-shadow: 0 12px 34px rgba(23,35,44,.075); }
+    details.issue.hidden { display: none; }
+    summary {
+      list-style: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 13px; align-items: center; padding: 17px 18px; cursor: pointer;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .issue-id {
+      min-width: 58px; padding: 6px 8px; color: #fff; background: var(--navy);
+      border-radius: 7px; text-align: center; font: 700 13px "Cascadia Mono", monospace;
+    }
+    .issue-title { min-width: 0; }
+    .issue-title strong { display: block; color: var(--navy); font-size: 18px; }
+    .issue-title .technical-title { margin-top: 3px; color: var(--muted); font-size: 13px; font-weight: 400; }
+    .summary-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .tag {
+      padding: 3px 7px; color: var(--muted); background: #f0ece4;
+      border-radius: 999px; font-size: 11px;
+    }
+    .tag.blocker { color: #8a2e18; background: #fbe4da; }
+    .tag.important { color: #7b541e; background: #f9edcf; }
+    .tag.decided { color: #1f6257; background: #dcefe9; }
+    .issue-caret { color: var(--rust); font-size: 20px; transition: transform .18s ease; }
+    details[open] .issue-caret { transform: rotate(90deg); }
+    .issue-body { padding: 0 18px 20px; border-top: 1px solid #e7e1d6; }
+    .plain-summary {
+      margin: 17px 0 12px; padding: 16px 18px; color: #29424e; background: #edf5f7;
+      border-left: 4px solid var(--navy-2); border-radius: 0 10px 10px 0; font-size: 16px;
+    }
+    .plain-summary strong { display: block; margin-bottom: 5px; color: var(--navy); }
+    .term-strip {
+      margin: 10px 0 16px; padding: 13px 15px; background: #fff9ea;
+      border: 1px solid #eadab4; border-radius: 9px;
+    }
+    .term-strip > strong { display: block; margin-bottom: 7px; color: #704a16; font-size: 14px; }
+    .term-strip dl { display: grid; grid-template-columns: max-content 1fr; gap: 5px 10px; margin: 0; }
+    .term-strip dt { color: #704a16; font-weight: 750; }
+    .term-strip dd { margin: 0; color: #665d4d; font-size: 14px; }
+    .technical-details {
+      margin: 14px 0; border: 1px solid #ddd6ca; border-radius: 10px; background: #fbfaf7;
+    }
+    .technical-details > summary {
+      display: flex; gap: 8px; padding: 12px 14px; color: var(--navy); font-weight: 750;
+    }
+    .technical-details > summary::after { content: "展开"; margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 400; }
+    .technical-details[open] > summary::after { content: "收起"; }
+    .technical-details-content { padding: 0 14px 14px; }
+    .context-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 17px 0;
+    }
+    .context {
+      padding: 15px; background: #f8f6f1; border: 1px solid #e5dfd4; border-radius: 10px;
+    }
+    .context h4, .decision-panel h4, .notes h4 { margin: 0 0 7px; color: var(--navy); font-size: 15px; }
+    .context p { margin: 0; color: #4f5b62; font-size: 15px; }
+    .flowline {
+      margin: 12px 0; padding: 12px 14px; color: #eaf3f6; background: #203746;
+      border-radius: 9px; font: 13px/1.65 "Cascadia Mono", monospace;
+    }
+    .question {
+      margin: 14px 0; padding: 15px 17px; color: #64321e; background: #fff1e8;
+      border-left: 4px solid var(--rust); border-radius: 0 9px 9px 0;
+    }
+    .question strong { display: block; margin-bottom: 4px; }
+    .options { display: grid; gap: 8px; }
+    .option {
+      display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 9px;
+      padding: 12px 13px; border: 1px solid #ddd6ca; border-radius: 9px; cursor: pointer;
+    }
+    .option:hover { border-color: #9fb4c2; background: #f7fafb; }
+    .option:has(input:checked) { border-color: var(--green); background: #eef7f4; }
+    .option.default-option { border-left: 4px solid var(--green); }
+    .option input { min-height: auto; width: 16px; height: 16px; margin: 3px 0 0; accent-color: var(--green); }
+    .option b { display: block; margin-bottom: 2px; font-size: 15px; }
+    .option span { color: var(--muted); font-size: 14px; }
+    .option-number { display: block; margin-bottom: 2px; color: var(--rust); font: 700 11px "Cascadia Mono", monospace; letter-spacing: .08em; }
+    .recommend {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center;
+      margin-top: 12px; padding: 15px 16px; color: #24564e; background: #eaf5f1;
+      border: 1px solid #c6e0d8; border-radius: 9px; font-size: 14px;
+    }
+    .recommend-copy strong { display: block; margin-bottom: 4px; color: #194c43; font-size: 16px; }
+    .recommend-copy span { display: block; }
+    .apply-default {
+      padding: 8px 12px; color: #fff; background: var(--green); border: 1px solid var(--green);
+      border-radius: 8px; cursor: pointer; white-space: nowrap;
+    }
+    .apply-default:hover { background: #225e54; }
+    .apply-default:disabled { color: #48665f; background: #d8e8e3; border-color: #c6dcd5; cursor: default; }
+    .evidence {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;
+    }
+    .evidence div { padding: 12px; background: #f8f6f1; border-radius: 8px; color: var(--muted); font-size: 13px; }
+    .evidence b { display: block; margin-bottom: 3px; color: var(--ink); }
+    .review-box {
+      display: grid; grid-template-columns: 180px 1fr; gap: 12px; margin-top: 15px;
+      padding-top: 15px; border-top: 1px dashed #d6cfc1;
+    }
+    .status-wrap label, .notes label { display: block; margin-bottom: 6px; color: var(--navy); font-weight: 700; font-size: 14px; }
+    .status-wrap select, .notes textarea {
+      width: 100%; color: var(--ink); background: #fff;
+      border: 1px solid #cfc7b9; border-radius: 8px;
+    }
+    .status-wrap select { padding: 8px 9px; }
+    .notes textarea { min-height: 116px; padding: 10px; resize: vertical; line-height: 1.55; }
+    .saved-at { display: block; margin-top: 5px; color: #8b8b83; font: 12px "Cascadia Mono", monospace; }
+    .print-notes { display: none; white-space: pre-wrap; }
+    .empty {
+      display: none; padding: 42px; color: var(--muted); text-align: center;
+      background: var(--white); border: 1px dashed #beb5a6; border-radius: 13px;
+    }
+    .sources {
+      padding: 22px; background: var(--white); border: 1px solid var(--line); border-radius: 13px;
+    }
+    .sources ul { margin: 0; padding-left: 20px; }
+    .sources li + li { margin-top: 7px; }
+    footer { margin-top: 38px; color: var(--muted); text-align: center; font-size: 13px; }
+    @media (max-width: 1080px) {
+      .sidebar { position: relative; width: 100%; padding: 20px; }
+      .side-nav { grid-template-columns: repeat(3, 1fr); }
+      .side-actions { position: static; margin: 14px 0 0; padding: 0; background: none; max-width: 420px; }
+      main { margin-left: 0; }
+      .shell { width: min(100% - 28px, 980px); padding-top: 16px; }
+      .controls { top: 0; }
+      .controls-grid { grid-template-columns: repeat(2, 1fr); }
+      .controls-grid input { grid-column: 1 / -1; }
+    }
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 18px, 680px); }
+      .hero { padding: 36px 22px; border-radius: 16px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); margin-inline: 8px; }
+      .section-head, .context-grid, .evidence, .review-box, .recommend { grid-template-columns: 1fr; }
+      .baseline { grid-template-columns: 1fr; }
+      .reader-guide, .glossary-grid { grid-template-columns: 1fr; }
+      .workflow { grid-template-columns: 1fr; }
+      .workflow div:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -14px; transform: translateX(-50%); }
+      .side-nav { grid-template-columns: repeat(2, 1fr); }
+      .controls-grid { grid-template-columns: 1fr; }
+      .controls-grid input { grid-column: auto; }
+      .visible-count { width: 100%; margin-left: 0; }
+      summary { grid-template-columns: auto minmax(0,1fr); }
+      .issue-caret { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; color: #111; font-size: 9pt; }
+      .reading-progress, .sidebar, .controls, .metrics, .side-actions, footer { display: none !important; }
+      main { margin: 0; }
+      .shell { width: 100%; padding: 0; }
+      .hero { padding: 16mm 12mm; border-radius: 0; box-shadow: none; }
+      .section { margin-top: 10mm; }
+      details.issue { break-inside: avoid; box-shadow: none; }
+      details.issue.hidden { display: none; }
+      .option input, .status-wrap select { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .notes textarea { display: none; }
+      .print-notes { display: block; min-height: 22mm; padding: 8px; border: 1px solid #aaa; border-radius: 6px; }
+      .review-box { grid-template-columns: 42mm 1fr; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress"></div>
+  <aside class="sidebar" aria-label="报告导航">
+    <div class="brand">
+      <div class="kicker">Tarkov Optimizer · Refactor Review</div>
+      <h1>Decision<br>Agenda Ledger</h1>
+      <p>用普通开发者能理解的方式，逐项决定新版应该怎样工作</p>
+    </div>
+    <div class="review-meter">
+      <div class="review-meter-head"><span>已定稿</span><strong id="side-decided">0 / 100</strong></div>
+      <div class="meter-track"><i id="side-meter"></i></div>
+    </div>
+    <div class="side-title">SECTIONS</div>
+    <nav class="side-nav">
+      <a href="#beginner-guide">怎么读这份报告 <b>01</b></a>
+      <a href="#baseline">已经确定的底线 <b>02</b></a>
+      <a href="#legacy-map">旧功能搬到哪里 <b>03</b></a>
+      <a href="#review-method">怎样填写决定 <b>04</b></a>
+      <a href="#glossary">常用术语表 <b>05</b></a>
+      <a href="#decision-agenda">100 项议题 <b>06</b></a>
+      <a href="#evidence-sources">依据与限制 <b>07</b></a>
+    </nav>
+    <div class="side-title">CATEGORIES</div>
+    <nav class="side-nav" id="category-nav"></nav>
+    <div class="side-actions">
+      <button type="button" id="export-json">导出 JSON</button>
+      <button type="button" id="export-md">导出 Markdown</button>
+      <button type="button" id="print-report">打印 / PDF</button>
+      <button type="button" id="jump-unresolved">下个未决</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="shell">
+      <header class="hero">
+        <div class="eyebrow">给独立开发者准备的重构决策清单</div>
+        <h2>先说人话，<br>再谈技术。</h2>
+        <p>你不需要有大型项目经验。这里只需要逐项决定：你希望功能怎样表现、数据怎样保存、出错时怎样处理。每个议题先给通俗说明，再提供可选方案；专业实现细节放在可展开区域中。</p>
+        <div class="hero-meta">
+          <span>取证日期 <strong>2026-09-19</strong></span>
+          <span>代码基线 <strong>main@04b3a494…</strong></span>
+          <span>报告状态 <strong>待逐项评审</strong></span>
+          <span>存储 <strong>仅浏览器本地</strong></span>
+        </div>
+      </header>
+
+      <section class="metrics" aria-label="报告摘要">
+        <div class="metric"><strong id="metric-total">100</strong><span>需要决定的议题</span></div>
+        <div class="metric"><strong id="metric-blockers">0</strong><span>需要优先决定</span></div>
+        <div class="metric"><strong>9</strong><span>功能类别</span></div>
+        <div class="metric"><strong id="metric-decided">0</strong><span>已经定稿</span></div>
+      </section>
+
+      <section class="section" id="beginner-guide">
+        <div class="section-head">
+          <div><div class="section-kicker">01 · HOW TO READ</div><h2>不用先学大型项目术语</h2></div>
+          <p class="section-intro">把每个议题当成一个产品选择题。先决定你想要的实际效果；至于代码具体怎样实现，可以在方向确定后再设计。</p>
+        </div>
+        <div class="reader-guide">
+          <article class="guide-card"><span class="step">1</span><strong>先读通俗说明</strong><p>它会说明这个问题会影响哪个用户操作，以及为什么现在必须作出选择。</p></article>
+          <article class="guide-card"><span class="step">2</span><strong>比较选择后的结果</strong><p>重点看每个选项带来的便利、限制和风险，不需要先理解内部代码名称。</p></article>
+          <article class="guide-card"><span class="step">3</span><strong>记录倾向和疑问</strong><p>可以先标为“暂定方向”，在备注中写条件。选择不会自动修改项目代码。</p></article>
+        </div>
+        <div class="plain-language-note"><strong>标签怎样看：</strong>“先决定”表示不确定它就很难安全开始后续开发；“重要”表示可以先推进别处，但实现前仍要定稿；“阶段”表示这项决定最迟应在哪一步完成。</div>
+      </section>
+
+      <section class="section" id="baseline">
+        <div class="section-head">
+          <div><div class="section-kicker">02 · ALREADY DECIDED</div><h2>这些规则先保持不变</h2></div>
+          <p class="section-intro">重构只是重新整理代码和数据，不应该悄悄改变已经验证过的计算结果。下面这些规则不需要你在本报告中重新选择。</p>
+        </div>
+        <div class="baseline">
+          <article>
+            <h3>数据与身份不变量</h3>
+            <ul>
+              <li>PVE、PVP、PVPS 严格隔离，不跨模式回退或补零。</li>
+              <li>缺失值不等于 0；generation 改变后旧结果不能伪装为当前结果。</li>
+              <li>中英文只改变展示，不改变稳定实体 ID 和数值 hash。</li>
+            </ul>
+          </article>
+          <article>
+            <h3>执行与权限不变量</h3>
+            <ul>
+              <li>联网刷新、批量分析和文件导出必须由用户显式触发。</li>
+              <li>首版只有 CLI；未来新增 WebUI 时必须调用同一业务服务，不得另写一套公式。</li>
+              <li>Scanner 不读内存、不注入、不模拟交易或库存操作。</li>
+            </ul>
+          </article>
+          <article>
+            <h3>既有计算不变量</h3>
+            <ul>
+              <li>需求 1–4 的成本、增量预设、敏感性和三模式比较合同继续有效。</li>
+              <li>offerCount 是报价深度，不是成交量。</li>
+              <li>易货批次向上取整，多余产出不跨路线复用。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="legacy-map">
+        <div class="section-head">
+          <div><div class="section-kicker">03 · OLD TO NEW</div><h2>旧功能以后放在哪里</h2></div>
+          <p class="section-intro">现在有些功能在多个文件中各做一部分，导致同一规则可能被重复实现。下表说明每组旧功能未来由哪个模块主要负责；看“旧版能力”和“目标唯一归属”两列就能先掌握大意。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>旧版能力/入口</th><th>当前主要实现</th><th>当前逻辑与耦合</th><th>目标唯一归属</th><th>迁移边界</th></tr></thead>
+            <tbody>
+              <tr><td>数据更新、Items 搜索、禁用项</td><td><code>data_update.py</code><br><code>app_logic.py</code><br><code>disabled_items.py</code></td><td>逐物品 JSON、搜索与全局禁用列表分开持久化。</td><td>Data Hub + Catalog + Settings</td><td>先只读导入和双读对照，再切换策略写入。</td></tr>
+              <tr><td>递归获得成本与利润</td><td><code>acquisition_*.py</code><br><code>budget.py</code></td><td>合同已成熟，但快照、价格桥和不同消费者仍有多种表现形式。</td><td>共享 Economy Service</td><td>公式不变；统一证据、身份和消费策略。</td></tr>
+              <tr><td>从零武器优化</td><td><code>optimizer.py</code><br><code>graph.py</code><br><code>conflicts.py</code></td><td>CP-SAT 拥有结构、冲突、属性、预算与联合采购约束。</td><td>Loadout Workbench</td><td>保持求解合同，只更换端口、DTO 和持久化。</td></tr>
+              <tr><td>默认预设增量改装</td><td><code>preset_*.py</code><br><code>incremental_*.py</code></td><td>基线实例树、路径锁、回收报价和 generation 身份构成独立流程。</td><td>Loadout Workbench</td><td>作为独立聚合保留，不简化成普通优化开关。</td></tr>
+              <tr><td>敏感性分析</td><td><code>sensitivity_*.py</code></td><td>拥有独立后台 registry、部分结果、取消和方案回载。</td><td>Loadout + Job Service</td><td>领域算法留在 Loadout，生命周期迁入统一作业。</td></tr>
+              <tr><td>头部兼容</td><td><code>head_compatibility.py</code></td><td>页面与查询独立，但复用物品槽位、冲突和类别事实。</td><td>Loadout Workbench</td><td>合并一级入口，不强行重写为武器求解器。</td></tr>
+              <tr><td>单模式 Market Radar</td><td><code>flea_market.py</code><br><code>flea_market_api.py</code></td><td>拥有自己的缓存、历史、评分、作业和模式/语言隔离。</td><td>Market Intelligence</td><td>历史解释归 Market；当前价格事实归 Economy。</td></tr>
+              <tr><td>三模式比较</td><td><code>market_comparison_*.py</code></td><td>冻结三模式快照、对齐历史、按需路线、独立 build 成本与导出。</td><td>Market Intelligence + Job/Export</td><td>保持三模式缺失不补零及独立成本合同。</td></tr>
+              <tr><td>差价速查</td><td><code>price_gap_*.py</code></td><td>独立双出口公式、筛选排序、作业 token 和 CLI/WebUI 投影。</td><td>Market Intelligence + Economy</td><td>排名投影归 Market；手续费/路线/回收事实归 Economy。</td></tr>
+              <tr><td>全局状态和 HTTP 编排</td><td><code>web_service.py</code>（2617 行）<br><code>webui.py</code></td><td>WebState 同时持有偏好、快照、四类以上作业、结果重验和展示投影。</td><td>Application API + module services</td><td>按用例拆 handler；不建立一个换名字的新 WebState。</td></tr>
+              <tr><td>渲染、保存与专用导出</td><td><code>rendering.py</code><br><code>serialization.py</code><br>各模块 exporter</td><td>文件安全和业务 renderer 混在不同层次。</td><td>共享 Export 基础设施 + 模块 renderer</td><td>共享层只负责原子写、hash、路径和 schema，不理解业务字段。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">简单原则：所有模块可以使用同一个 SQLite 数据库文件，但同一类数据只能由一个明确的模块负责修改。其他模块通过约定好的输入和输出取得数据，避免大家同时改同一份内容。</div>
+      </section>
+
+      <section class="section" id="review-method">
+        <div class="section-head">
+          <div><div class="section-kicker">04 · HOW TO DECIDE</div><h2>可以先暂定，不必一次答对</h2></div>
+          <p class="section-intro">每项都已给出一个“默认建议”，它是我依据旧项目实际逻辑、纯 CLI 首版范围和常见开发原则选出的起点。默认建议不会自动覆盖你的选择；你可以一键采用为“暂定方向”，也可以选择其他方案并在备注中写原因。选项、状态和备注只保存在本机浏览器中；需要换浏览器或留档时，请使用导出按钮。</p>
+        </div>
+        <div class="workflow">
+          <div>理解实际问题<small>它影响哪个功能</small></div>
+          <div>看懂不同结果<small>每个选项会带来什么</small></div>
+          <div>选择当前倾向<small>不确定时可先暂定</small></div>
+          <div>写下条件和疑问<small>放在议题备注框</small></div>
+          <div>以后落实到设计<small>再补代码与测试细节</small></div>
+        </div>
+      </section>
+
+      <section class="section" id="glossary">
+        <div class="section-head">
+          <div><div class="section-kicker">05 · PLAIN GLOSSARY</div><h2>常用术语，用普通话解释</h2></div>
+          <p class="section-intro">每张议题卡也会自动列出该项实际用到的术语。这里是完整词典；你不需要背下来。</p>
+        </div>
+        <dl class="glossary-grid" id="glossary-grid"></dl>
+      </section>
+
+      <section class="section" id="decision-agenda">
+        <div class="section-head">
+          <div><div class="section-kicker">06 · DECISION AGENDA</div><h2>100 项需要你决定的问题</h2></div>
+          <p class="section-intro">建议先看标为“先决定”的项目。筛选不会删除内容；打印时只打印当前筛选结果，导出会包含全部议题和你的选择。</p>
+        </div>
+        <div class="controls">
+          <div class="controls-grid">
+            <input id="search" type="search" placeholder="搜索议题、旧模块、功能流程、选项…" aria-label="搜索议题">
+            <select id="filter-category" aria-label="按类别筛选"><option value="">全部类别</option></select>
+            <select id="filter-priority" aria-label="按优先级筛选"><option value="">全部优先级</option></select>
+            <select id="filter-phase" aria-label="按阶段筛选"><option value="">全部阶段</option></select>
+            <select id="filter-status" aria-label="按状态筛选">
+              <option value="">全部状态</option>
+              <option value="undecided">待决策</option>
+              <option value="provisional">暂定方向</option>
+              <option value="decided">已确定</option>
+              <option value="deferred">延期处理</option>
+            </select>
+          </div>
+          <div class="control-actions">
+            <button type="button" id="expand-visible">展开筛选结果</button>
+            <button type="button" id="collapse-all">全部折叠</button>
+            <button type="button" id="only-blockers">只看阻塞项</button>
+            <button type="button" id="reset-filters">清除筛选</button>
+            <span class="visible-count" id="visible-count">显示 100 / 100</span>
+          </div>
+        </div>
+        <div class="issues" id="issues"></div>
+        <div class="empty" id="empty">没有匹配当前筛选条件的议题。</div>
+      </section>
+
+      <section class="section" id="evidence-sources">
+        <div class="section-head">
+          <div><div class="section-kicker">07 · SOURCES</div><h2>这些判断依据什么</h2></div>
+          <p class="section-intro">旧版功能说明来自当前项目代码和已有需求文档；外部项目只用于参考功能做法。游戏规则和相关政策可能变化，真正开始实现前仍要重新确认。</p>
+        </div>
+        <div class="sources">
+          <ul>
+            <li>本地：<code>docs/architecture/</code>、<code>docs/requirements/</code>、<code>projects/legacy/docs/</code> 与 <code>projects/legacy/src/tarkov_optimizer/</code> 的冻结实现。</li>
+            <li>当前规模证据：<code>web_service.py</code> 2617 行、<code>market_comparison_service.py</code> 1608 行、<code>optimizer.py</code> 1198 行、<code>flea_market.py</code> 1145 行、<code>cli.py</code> 1098 行。</li>
+            <li>外部行为参考：<a href="https://github.com/RatScanner/RatScanner" target="_blank" rel="noopener noreferrer">RatScanner</a> 的外部截图识别、名称/图标扫描及覆盖层公开说明。</li>
+            <li>外部行为参考：<a href="https://cultistcircle.com/" target="_blank" rel="noopener noreferrer">Cultist Circle</a> 与 <a href="https://github.com/Wilsman/cultist-circle" target="_blank" rel="noopener noreferrer">公开仓库</a> 的阈值、自动选品、价格覆盖、固定物品和配方入口。</li>
+            <li>本轮未启动旧版 WebUI或刷新真实 Tarkov 数据；目录拆分前后均以 434 项旧版测试、mypy 与 Ruff 复核冻结基线。本报告本身仍是设计审阅工件，不代表新版功能已经实现。</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>这是一份离线单文件报告。除非主动导出，否则你的选择和备注只保存在当前浏览器中。</footer>
+    </div>
+  </main>
+
+  <script type="application/json" id="issue-data">[{"id":"A-01","cat":"架构边界","priority":"阻塞","phase":"Phase 0","title":"一级模块边界以代码依赖还是团队约定执行","modules":["平台","全部模块"],"legacy":"当前 web_service.py 的 WebState 直接持有并协调搜索、价格快照、市场、配装、敏感性和保存流程；模块边界主要靠文件命名维持。","flow":"展示入口 → Application API → 目标模块 application service → 共享 Catalog/Economy/Jobs 端口 → repository。","ambiguity":"必须决定如何阻止重构后模块重新互相导入内部实现；否则目录虽然分开，耦合仍会回到 WebState 式中心。","options":[{"label":"自动依赖门禁","desc":"在 CI 中检查允许的 import 方向；边界违规直接失败，约束最强但需要维护规则。"},{"label":"仅代码评审约定","desc":"靠文档和评审保持边界；初期简单，但长期最容易漂移。"},{"label":"独立 Python 包","desc":"每个一级模块成为子包并只公开 ports；隔离最强，但打包和测试成本最高。"}],"recommendation":"建议采用“子包公开端口 + CI import 门禁”，不必拆成多个发行包。","acceptance":"构造一个故意从 Market 导入 Loadout 内部类的测试提交，门禁必须拒绝；公开 DTO 导入必须允许。","deps":"决定代码目录、测试门禁和兼容适配器位置。"},{"id":"A-02","cat":"架构边界","priority":"阻塞","phase":"Phase 2","title":"跨模块协作采用同步端口还是领域事件","modules":["平台","全部模块"],"legacy":"旧版由 WebState 顺序调用多个服务并在内存中拼装结果，调用关系和失败边界隐含在方法体中。","flow":"例如 Scanner 识别 item id → 查询 Catalog/Economy/Progression → 生成 ScannerInsight；Cultist 固定祭品 → Economy 报价 → 求解方案。","ambiguity":"读取型协作可以同步完成，但刷新完成、generation 发布、作业到期等状态变化是否通过事件传播尚未精确。","options":[{"label":"同步查询 + 少量事件","desc":"业务查询走明确端口；只为 generation_published、job_expired 等发布本地事件，易调试。"},{"label":"全部同步调用","desc":"没有事件总线；逻辑直观，但缓存失效和状态传播会重新集中到协调器。"},{"label":"广泛事件驱动","desc":"大多数模块通过事件协作；解耦强，但单机应用的追踪与一致性成本明显增加。"}],"recommendation":"建议同步查询为主，仅为少数跨模块状态变化定义事务后事件。","acceptance":"刷新发布后，所有依赖旧 generation 的缓存可被确定性失效；事件失败不得造成 active generation 回滚。","deps":"依赖 DataContext、缓存策略、Job Service 和事务边界。"},{"id":"A-03","cat":"架构边界","priority":"阻塞","phase":"Phase 1","title":"DataContext 在哪些请求中必须完整携带","modules":["平台","数据中心","配装工作台","市场情报","物品识别","仪式规划"],"legacy":"现有功能分别使用 mode、contentId、generationId、locale 和各自 revision，字段组合不完全一致。","flow":"入口请求 → 解析 DataContext → 读取同一 catalog/economy/rules/profile revision → 计算 → 响应回显。","ambiguity":"设计稿定义完整 DataContext，但搜索、设置、健康查询等非计算请求是否也必须带齐仍不明确。","options":[{"label":"计算严格、查询按需","desc":"所有产生数值结论的命令必须完整；纯搜索/健康只带需要的身份。"},{"label":"所有 API 都完整","desc":"一致性最强，但会让无关查询频繁因 economy generation 缺失而失败。"},{"label":"服务端隐式补全","desc":"客户端只传 mode，服务端取 active identity；调用简单，但重放和并发时更难证明。"}],"recommendation":"建议“计算严格、非计算按需”，并在响应始终回显实际使用的身份。","acceptance":"并发刷新期间，同一个计算响应内不得混用新旧 generation；搜索仍可在经济数据缺失时工作。","deps":"依赖 API DTO、active generation 指针和结果重放政策。"},{"id":"A-04","cat":"架构边界","priority":"阻塞","phase":"Phase 2","title":"旧结果失效后的允许操作","modules":["平台","配装工作台","市场情报","仪式规划"],"legacy":"当前结果会按 generation、mode 和快照身份重验；部分入口允许重新计算价格，部分只能报错。","flow":"保存/打开旧结果 → 比较 DataContext → 查看冻结证据、重价或完整重算 → 产生新结果版本。","ambiguity":"需要统一“旧结果只能看”“可用当前价格重价”“可直接继续编辑”三者的边界。","options":[{"label":"冻结查看 + 显式派生","desc":"旧结果永远可查看；重价或编辑会创建带新 DataContext 的派生版本，审计最清晰。"},{"label":"自动升级到当前数据","desc":"打开时自动重价；便利，但历史金额和用户判断会悄然改变。"},{"label":"完全锁死","desc":"身份过期后只允许导出；最安全但妨碍方案迭代。"}],"recommendation":"建议冻结原结果，任何重价/重算都创建新版本并保留来源链接。","acceptance":"同一旧结果重价后，旧金额仍可访问；新结果清楚标注新 generation 和差异。","deps":"依赖结果表设计、导入导出和版本链。"},{"id":"A-05","cat":"架构边界","priority":"重要","phase":"Phase 3","title":"Application API 的命令粒度","modules":["平台","全部模块"],"legacy":"当前 HTTP 路由直接映射 WebState 方法，部分路由既校验、刷新、计算又保存临时状态。","flow":"UI/CLI → command/query DTO → application handler → domain service → result DTO。","ambiguity":"若命令过粗会形成新 WebState；过细则一次用户动作需要大量跨端调用并产生中间不一致。","options":[{"label":"按用户用例建命令","desc":"如 StartPriceGapScan、OptimizeCultistPlan；一个命令对应可验收流程。"},{"label":"按领域方法暴露","desc":"每个小函数一个端点；复用灵活但编排回到 UI。"},{"label":"按页面建端点","desc":"实现最快，但页面调整会再次塑造领域边界。"}],"recommendation":"建议按用户用例设计命令，内部复用领域服务；查询可更细。","acceptance":"CLI 与 WebUI 对同一用例生成相同 command DTO，并获得相同业务 JSON。","deps":"依赖入口等价性和 API 版本策略。"},{"id":"A-06","cat":"架构边界","priority":"阻塞","phase":"Phase 3","title":"主服务与 Windows 伴随进程的进程拓扑","modules":["平台","物品识别"],"legacy":"当前 WebUI 是本地 HTTP 服务；未来 Scanner 需要全局热键、捕获、覆盖层和可能的后台通知。","flow":"伴随进程捕获 → 调主服务识别编排 → 返回 insight → 伴随进程显示覆盖层。","ambiguity":"伴随进程与主服务谁启动谁、服务退出后如何处理、是否允许单独运行仍未确定。","options":[{"label":"主服务托管伴随进程","desc":"WebUI/CLI 启动服务后按需拉起；版本一致，生命周期简单。"},{"label":"伴随进程托管主服务","desc":"开机后台常驻最自然，但增加自启动、升级与静默资源占用。"},{"label":"两个独立可选组件","desc":"部署最灵活，但连接发现、版本兼容和故障诊断最复杂。"}],"recommendation":"建议 v1 由主服务按需启动可选伴随进程，不设置开机自启。","acceptance":"关闭主服务后伴随进程在限定时间内退出且不残留热键；崩溃可独立诊断。","deps":"依赖安装包、通知方式、端口认证和后台运行决策。"},{"id":"A-07","cat":"架构边界","priority":"阻塞","phase":"Phase 1","title":"玩家资料与全局设置的唯一所有者","modules":["数据中心","平台","配装工作台","市场情报","物品识别","仪式规划"],"legacy":"玩家等级、商人等级、未完成任务、情报中心折扣、模式和语言目前分散在 WebState/preferences 及请求 payload。","flow":"用户编辑资料 → 验证并生成 profile revision → Economy/Progression/各模块只读使用。","ambiguity":"Data Hub、Settings 平台层和业务模块之间，谁拥有资料写入与版本号尚未明确。","options":[{"label":"Data Hub 拥有资料","desc":"资料属于本地数据与健康的一部分；入口集中，但 Data Hub 责任较宽。"},{"label":"独立 Settings/Profile 平台","desc":"边界最清晰，所有模块只消费端口；增加一个共享平台组件。"},{"label":"各模块保存自己的资料","desc":"可定制，但等级和解锁很快产生互相矛盾的副本。"}],"recommendation":"建议由共享 Settings/Profile 组件拥有，Data Hub 提供管理界面。","acceptance":"修改商人等级只产生一个新 profile revision，所有消费者读取同一版本。","deps":"依赖 preferences schema、DataContext 和外部进度适配器。"},{"id":"A-08","cat":"架构边界","priority":"重要","phase":"Phase 3","title":"模块间传递 item 的方式","modules":["配装工作台","市场情报","物品识别","仪式规划"],"legacy":"旧版页面通过 item id、整棵结果 JSON 或 WebState 内存对象传递上下文。","flow":"Scanner/Market 选择 item → 发出 AddToCultistPlan 或 OpenLoadoutContext 命令 → 目标模块验证并建立自己的草稿。","ambiguity":"需要决定只传稳定 id，还是允许传价格、标签、整份结果快照。","options":[{"label":"只传稳定 id + 来源引用","desc":"目标模块自行按 DataContext 查询；最不易污染，但需要再次查询。"},{"label":"传版本化快照 DTO","desc":"保留用户看到的证据；更可追溯，但 DTO 更大且需严格重验。"},{"label":"共享数据库行引用","desc":"性能好，但泄露存储模型并加剧耦合。"}],"recommendation":"建议传 item id、来源模块、source result id 和 DataContext；不传数据库实体。","acceptance":"跨模块添加后，目标草稿能说明来源且不能使用不兼容 mode/generation 的价格。","deps":"依赖命令 DTO、结果版本和审计字段。"},{"id":"D-01","cat":"数据与数据中心","priority":"阻塞","phase":"Phase 1","title":"数据库路径与多资料库支持","modules":["数据中心","平台"],"legacy":"当前数据分布在 items、config 和 output；目标建议 data/tarkov_optimizer.db。","flow":"启动 → 定位数据库 → 校验 schema → 打开 profile → 各 repository 共享连接策略。","ambiguity":"未来是否只允许一个本地资料库，还是允许便携模式、多个玩家资料或自定义路径尚未决定。","options":[{"label":"单数据库固定路径","desc":"最容易支持和备份；多玩家通过 profile 表区分。"},{"label":"可选便携路径","desc":"方便 U 盘/多副本，但路径权限、并发打开和支持成本上升。"},{"label":"每个玩家独立数据库","desc":"隔离强，但 catalog/economy 重复、切换和迁移成本高。"}],"recommendation":"建议单数据库固定路径，多玩家用 profile_id 隔离；先不开放任意路径。","acceptance":"同机两个 profile 不复制 catalog；备份恢复能同时恢复共享事实和用户状态。","deps":"依赖安装目录、备份策略和 player_profile 设计。"},{"id":"D-02","cat":"数据与数据中心","priority":"阻塞","phase":"Phase 1","title":"SQLite 单写者与连接管理","modules":["数据中心","平台","物品识别"],"legacy":"新版首发是多个短生命周期 CLI 进程，不存在一直运行的主服务，但多个终端仍可能同时尝试写数据库。","flow":"CLI 写命令 → 同目录跨进程排他锁 → 短事务 → SQLite WAL；只读命令只读取已发布版本。","ambiguity":"需要决定多个 CLI 进程怎样避免同时迁移、导入或保存，且不能假设有后台服务替它们排队。","options":[{"label":"跨进程写锁 + 短事务","desc":"所有写命令先取得同一个排他锁，5 秒未取得就安全失败；符合纯 CLI 进程模型。"},{"label":"专用数据库写线程","desc":"只能处理同一进程内的并发，不能阻止另一个 CLI 进程同时写入。"},{"label":"多进程直接 WAL 写","desc":"组件自治，但锁冲突、迁移和恢复风险最高。"}],"recommendation":"建议跨进程排他锁、SQLite WAL、5 秒 busy timeout 与短事务配合；只读命令不取写锁。","acceptance":"两个 CLI 同时写时只有一个进入事务，另一个等待后成功或稳定返回 database_busy；崩溃不留下半发布数据。","deps":"依赖数据库路径、锁恢复和迁移入口。"},{"id":"D-03","cat":"数据与数据中心","priority":"阻塞","phase":"Phase 1","title":"迁移前备份的时机、格式与保留数","modules":["数据中心","平台"],"legacy":"设计只规定 migration 前可恢复备份，原十项决策未定义保留数量和恢复入口。","flow":"启动发现旧 schema → 预检空间 → 备份 → migration → 校验 → 切换；失败回滚。","ambiguity":"每次启动、每个版本还是仅破坏性迁移前备份，以及保留多少份需要确定。","options":[{"label":"每次 schema 变更备份，保留 3 份","desc":"恢复能力和空间较平衡。"},{"label":"只在破坏性迁移前备份","desc":"占用小，但分类错误会失去保护。"},{"label":"用户手动备份","desc":"控制明确，但无人值守升级可能无保护。"}],"recommendation":"建议任何 schema version 变化前自动备份，默认保留最近 3 份并显示恢复入口。","acceptance":"模拟迁移中断后可从最近备份恢复；磁盘不足时迁移不得开始。","deps":"依赖升级 UX、数据库路径和旧存储退役。"},{"id":"D-04","cat":"数据与数据中心","priority":"阻塞","phase":"Phase 1","title":"旧 JSON 导入的权威性与重复执行","modules":["数据中心","平台"],"legacy":"items、optimizer_prices、acquisition generation、市场缓存和 disabled_items 可能包含重叠但时间不同的数据。","flow":"扫描旧路径 → 计算 hash → 解析为 staging → 冲突判定 → 导入记录 → 发布或报告。","ambiguity":"同一实体冲突时按来源优先、时间优先还是拒绝；导入器再次运行时如何避免重复尚未定义。","options":[{"label":"固定来源优先级 + hash 幂等","desc":"规则可预测，冲突进入报告；适合自动迁移。"},{"label":"最新时间戳获胜","desc":"直观，但旧文件时间可能是复制时间而非来源时间。"},{"label":"任何冲突阻塞导入","desc":"最安全，但用户可能无法完成迁移。"}],"recommendation":"建议按数据域设固定来源优先级，hash 幂等；数值冲突超过阈值时阻塞发布。","acceptance":"同一目录导入两次不增加业务行；所有被覆盖字段能追溯来源和原因。","deps":"依赖导入清单、异常阈值和回退策略。"},{"id":"D-05","cat":"数据与数据中心","priority":"阻塞","phase":"Phase 1","title":"一次 active generation 的强制资源集合","modules":["数据中心","经济服务"],"legacy":"需求 1 刷新 items/traders/barters/tasks；市场功能还使用历史、深度与翻译。","flow":"拉取资源 → staging → schema/引用/数量校验 → 单事务发布 active generation。","ambiguity":"catalog 与 economy 各自发布时，哪些资源缺失必须阻塞，哪些允许沿用上一版本尚未逐域列明。","options":[{"label":"域级强制清单","desc":"Catalog、Economy、Progression 各有明确 required/optional 清单；最可审计。"},{"label":"所有资源一次发布","desc":"一致性最强，但任一非关键翻译失败也会阻塞。"},{"label":"尽量发布可用部分","desc":"可用性高，但消费者很难判断组合是否完整。"}],"recommendation":"建议域级强制清单；翻译可降级，数值和关系资源不可混代。","acceptance":"删除每种资源分别测试发布结果；active 指针永远只指向通过对应清单的版本。","deps":"依赖 refresh 分组、DataContext 和健康状态。"},{"id":"D-06","cat":"数据与数据中心","priority":"阻塞","phase":"Phase 1","title":"Catalog revision 与 Economy generation 的刷新耦合","modules":["数据中心","经济服务","全部业务模块"],"legacy":"当前 acquisition snapshot 同时裁剪物品结构与价格；目标拆分 catalog_revision 和 economy_generation。","flow":"用户触发 catalog 或 mode economy 刷新 → 新身份发布 → 现有结果按关联身份失效。","ambiguity":"上游 items 同时含结构和价格字段时，是一次请求拆成两个发布，还是始终联动更新尚未精确。","options":[{"label":"一次抓取、两个原子发布单元","desc":"减少网络请求，身份可独立；需要协调同时成功/部分成功。"},{"label":"Catalog 与 Economy 独立抓取","desc":"边界清晰，但重复请求且可能时间不一致。"},{"label":"始终绑定为联合 generation","desc":"实现简单，却失去设计中两个身份独立演进的价值。"}],"recommendation":"建议一次抓取进入 staging，再分别按域校验并以同一 ingestion_run 关联两个发布。","acceptance":"仅翻译变化只改变 catalog label projection；价格刷新不改变结构 revision。","deps":"依赖上游适配器、内容哈希和 active 指针。"},{"id":"D-07","cat":"数据与数据中心","priority":"重要","phase":"Phase 1","title":"各类数据的 stale 阈值","modules":["数据中心","经济服务","市场情报","物品识别","仪式规划"],"legacy":"现有 acquisition snapshot 72 小时后需确认；市场比较也按 72 小时降置信。","flow":"查询/计算 → 读取 source_time → 按资源策略标 stale → 警告、确认或阻止。","ambiguity":"价格、catalog、仪式规则、识别模型和配方证据显然不应共用同一个 72 小时阈值。","options":[{"label":"按资源类型配置","desc":"价格可短、catalog 较长、规则按证据日期；表达最准确。"},{"label":"统一 72 小时","desc":"规则简单，但会把稳定结构误报过期，也会让价格过宽。"},{"label":"只显示时间不设阈值","desc":"避免错误阈值，但无法统一阻止高风险计算。"}],"recommendation":"建议按资源类型定义 stale/warn/block 三档，并把值版本化。","acceptance":"将系统时钟推进到各边界，UI/CLI 产生一致警告；规则过期与价格过期代码不同。","deps":"依赖健康 API、错误合同和离线政策。"},{"id":"D-08","cat":"数据与数据中心","priority":"重要","phase":"Phase 1","title":"generation、作业结果与历史价格的保留策略","modules":["数据中心","平台","市场情报"],"legacy":"旧版 acquisition generations、市场缓存和 output 文件分别清理或无限累积。","flow":"新 generation 发布 → 标记旧版本 → 保留引用中的版本 → 压缩/清理未引用版本。","ambiguity":"保留按数量、按时间还是按引用；历史价格是否与可重放 generation 同寿命尚未确定。","options":[{"label":"引用保护 + 时间/数量上限","desc":"被计划/结果引用的永不自动删，其他按策略清理。"},{"label":"固定最近 N 个","desc":"简单，但可能删掉历史结果所需证据。"},{"label":"永不自动清理","desc":"审计最强，磁盘会持续增长。"}],"recommendation":"建议引用保护；未引用 generation 默认每模式保留最近 5 个或 30 天，以先到者更宽。","acceptance":"清理后所有仍可查看的结果要么证据完整，要么明确显示证据已归档而非静默重价。","deps":"依赖结果冻结、备份和用户清理入口。"},{"id":"D-09","cat":"数据与数据中心","priority":"重要","phase":"Phase 1","title":"名称、别名与 OCR 别名冲突处理","modules":["数据中心","物品识别"],"legacy":"现有搜索主要按本地化名称；目标 item_aliases 还要承载 OCR 规范化和来源。","flow":"上游翻译/用户别名/识别反馈 → alias normalization → 搜索或候选匹配 → item id。","ambiguity":"同一规范化别名映射多个 item、用户纠正与官方翻译冲突时的优先级未定义。","options":[{"label":"保留多映射并返回歧义","desc":"不丢信息，Scanner 结合上下文排序；交互略多。"},{"label":"来源优先级强制唯一","desc":"查询快，但错误优先级会静默选错。"},{"label":"每模块独立别名库","desc":"可针对 OCR 优化，但搜索与识别会漂移。"}],"recommendation":"建议统一别名表保留多映射，记录 source/confidence；不强制唯一。","acceptance":"构造同名钥匙与用户别名冲突，搜索和 Scanner 都返回可解释候选而非随机首项。","deps":"依赖 Scanner 置信度和 Catalog 搜索排序。"},{"id":"D-10","cat":"数据与数据中心","priority":"一般","phase":"Phase 1","title":"FTS5 不可用时的搜索降级","modules":["数据中心","平台"],"legacy":"设计建议 FTS5，但部分 Python/SQLite 运行环境可能未编译该扩展。","flow":"启动能力探测 → 建 FTS 或 fallback 索引 → Catalog search 返回同一 DTO。","ambiguity":"是不支持该环境、自动退化 LIKE/内存索引，还是捆绑固定 SQLite 尚未确定。","options":[{"label":"自动退化并标能力","desc":"功能可用但大型目录性能较低。"},{"label":"强制捆绑支持 FTS5 的运行时","desc":"行为一致，打包体积和维护增加。"},{"label":"无 FTS 即阻止启动","desc":"实现最简单，用户体验最差。"}],"recommendation":"建议自动退化并在健康状态标注 searchBackend。","acceptance":"无 FTS fixture 下中英文/id 搜索结果语义一致，并有明确性能上限。","deps":"依赖支持矩阵和性能门槛。"},{"id":"D-11","cat":"数据与数据中心","priority":"阻塞","phase":"Phase 1","title":"全局禁用、模块排除、收藏和固定项的优先级","modules":["数据中心","配装工作台","市场情报","仪式规划"],"legacy":"当前 disabled_items 是全局列表；目标 item_policies 引入 namespace，Cultist 又允许 pinned 覆盖普通排除。","flow":"候选生成 → 应用全局强策略 → 应用模块策略 → 应用本次请求固定项/临时排除 → 返回诊断。","ambiguity":"哪些策略能被本次固定项覆盖、全局禁用是否绝对禁止仍需统一。","options":[{"label":"全局禁用不可覆盖","desc":"安全且一致；固定项命中时请求失败并说明。"},{"label":"固定项可显式覆盖并警告","desc":"更灵活，但全局禁用不再是强策略。"},{"label":"各模块自行决定","desc":"最灵活，也最容易产生相反结果。"}],"recommendation":"建议全局禁用不可绕过；模块排除可被本次 pinned 显式覆盖并警告。","acceptance":"同一 item 在四层策略组合下有确定结果和排除原因链。","deps":"依赖 preferences/policies schema 与候选诊断。"},{"id":"E-01","cat":"共享经济服务","priority":"阻塞","phase":"Phase 2","title":"各消费者允许选择的价格策略","modules":["经济服务","配装工作台","市场情报","物品识别","仪式规划"],"legacy":"需求 1 已确认 smart/composite/avg24h/last_low 与 mixed/flea/trader；新模块又提出 manual_override 和机会成本。","flow":"业务请求声明 useCase + pricePolicy + sourcePolicy → Economy 验证允许组合 → quote/route。","ambiguity":"是所有消费者开放全部策略，还是按用例限制；默认值也不能由各 UI 自行决定。","options":[{"label":"按用例白名单","desc":"保留共享公式，同时防止 Scanner 使用不合适的复杂策略。"},{"label":"所有策略全开放","desc":"灵活，但相同字段在不同模块含义容易混乱。"},{"label":"每模块复制枚举","desc":"短期简单，长期必然漂移。"}],"recommendation":"建议 Economy 定义统一枚举和 use-case 白名单；默认值由应用命令明确提供。","acceptance":"非法组合返回稳定错误；合法组合在 CLI/WebUI/Scanner 得到同一证据字段。","deps":"依赖 API DTO 和设置作用域。"},{"id":"E-02","cat":"共享经济服务","priority":"阻塞","phase":"Phase 2","title":"partial 路线可被哪些功能消费","modules":["经济服务","配装工作台","市场情报","仪式规划"],"legacy":"需求 1 允许高级“允许无价物品”进入优化，但只能声明已知成本，optimality=not_proven。","flow":"Economy 返回 complete/partial → 消费者决定展示、筛选或参与求解 → 结果标注最优性。","ambiguity":"Cultist 最低成本、市场排名和 Scanner 即时情报对 partial 的容忍度不同，需要逐用例定稿。","options":[{"label":"最低成本类只接受 complete","desc":"Cultist/市场排名不让 partial 竞争；Scanner 可展示部分证据。"},{"label":"所有模块可显式开启 partial","desc":"探索性强，但“最低成本”含义容易被误读。"},{"label":"完全禁用 partial","desc":"语义简单，却丢失现有高级优化能力。"}],"recommendation":"建议保留配装高级 partial；Cultist 精确优化和市场排名只用 complete，Scanner 可显示 partial。","acceptance":"每个用例对同一缺价图产生预期不同但可解释的结果，不出现 partial 被标为 proven。","deps":"依赖错误/最优性合同和各模块 UI。"},{"id":"E-03","cat":"共享经济服务","priority":"阻塞","phase":"Phase 2","title":"静态 buyLimit 容量的共享范围","modules":["经济服务","配装工作台","仪式规划","市场情报"],"legacy":"现有完整 build 内共享静态 buyLimit，但独立功能之间不会跟踪用户本周期已购数量。","flow":"一个命令生成多物品计划 → 联合容量约束；多个独立命令之间是否共享“已计划容量”尚未定义。","ambiguity":"数据库化后容易误把静态 buyLimit 变成真实库存或跨计划预留，需要明确禁止或设计。","options":[{"label":"只在单次计算内共享","desc":"保持现有合同，不声称知道用户已购；最稳妥。"},{"label":"允许用户手工登记已用限额","desc":"更真实，但引入周期重置、资料维护和过期。"},{"label":"跨未完成计划自动预留","desc":"看似智能，实际无法证明用户执行了计划。"}],"recommendation":"建议 Phase 2 保持单次计算内共享；手工限额另立未来需求。","acceptance":"同时运行两个计划互不扣减；每个计划内部不重复消费同一容量。","deps":"依赖 player profile 范围和 future inventory 决策。"},{"id":"E-04","cat":"共享经济服务","priority":"重要","phase":"Phase 2","title":"报价与路线结果是否持久化","modules":["经济服务","平台"],"legacy":"当前快照落盘，递归结果主要缓存于内存或嵌入业务结果。","flow":"请求 → 从 generation 计算 quote/route → 返回并可能被多个模块重复使用。","ambiguity":"是只缓存内存、写数据库 quote cache，还是仅把最终证据嵌入业务结果未确定。","options":[{"label":"内存缓存 + 结果嵌证据","desc":"避免数据库膨胀，重启后重算。"},{"label":"持久化标准 quote cache","desc":"重启复用快，但失效键复杂且迁移量大。"},{"label":"只持久化路线引用","desc":"体积小，但引用目标必须长期保留。"}],"recommendation":"建议 v1 使用有界内存缓存，业务结果保存必要证据和 route hash，不建通用持久化 cache。","acceptance":"重启后重算金额一致；缓存失效不改变结果合同。","deps":"依赖 generation 保留和性能 SLO。"},{"id":"E-05","cat":"共享经济服务","priority":"阻塞","phase":"Phase 2","title":"手续费公式的来源与版本发布","modules":["经济服务","市场情报","仪式规划"],"legacy":"现有 flea fee 公式已被市场和差价使用，能力与 calculationId 会绑定版本。","flow":"规则更新 → 创建 fee ruleset/version → 新 calculationId → 历史结果保留旧版本。","ambiguity":"公式是随应用发布、通过签名规则包更新，还是来自上游字段，需要决定。","options":[{"label":"随应用审阅发布","desc":"最可控、离线可靠，但规则变化需发版。"},{"label":"签名规则包","desc":"更新快，需要签名、回滚和来源治理。"},{"label":"运行时抓社区公式","desc":"最快但不可审计，不适合金额结论。"}],"recommendation":"建议先随应用发布；规则包机制与 Cultist 规则更新统一后再引入。","acceptance":"同一输入切换 fee version 会改变 calculationId；旧结果仍能解释原费用。","deps":"依赖规则包安全和版本合同。"},{"id":"E-06","cat":"共享经济服务","priority":"重要","phase":"Phase 2","title":"卖出估值的默认出口与并列规则","modules":["经济服务","市场情报","仪式规划"],"legacy":"差价速查已有跳蚤净收入与最高商人回收双出口，并列按稳定 trader id；Cultist 奖励估值尚未指定。","flow":"物品/奖励 → 计算 flea net 与 trader offers → 选择估值政策 → 汇总 ROI。","ambiguity":"Cultist 历史是用最高可实现净收入、跳蚤原价，还是同时展示两种估值需决定。","options":[{"label":"默认最高可实现净收入","desc":"贴近经济价值，需明确手续费与可上架条件。"},{"label":"固定跳蚤净收入","desc":"跨记录一致，但 noFlea 物品无法估值。"},{"label":"双口径并列保存","desc":"信息最完整，统计和界面更复杂。"}],"recommendation":"建议保存双口径，默认 ROI 用最高完整净收入并明确出口。","acceptance":"noFlea 奖励可用商人估值；两出口缺一不伪造 0；并列稳定。","deps":"依赖 Cultist 统计与 fee ruleset。"},{"id":"E-07","cat":"共享经济服务","priority":"阻塞","phase":"Phase 2","title":"一次 economy generation 内允许的时间偏差","modules":["数据中心","经济服务","市场情报"],"legacy":"上游多资源请求不是同一瞬间完成；三模式比较还要求共同 UTC 窗口。","flow":"ingestion run 拉取 items/traders/barters → 记录各 source_time → 校验 skew → 发布。","ambiguity":"资源间或三模式间最大时间差多少可接受，超过后阻止还是降置信尚未定义。","options":[{"label":"硬阈值 + 软阈值","desc":"较小偏差正常，超过软阈值降置信，超过硬阈值阻止联合分析。"},{"label":"只记录不阻止","desc":"可用性高，但“同一快照”可能名不副实。"},{"label":"必须完全同时间戳","desc":"现实上游很难满足。"}],"recommendation":"建议按用例设软/硬 skew：单模式宽松，三模式比较更严格。","acceptance":"构造边界时间 fixture，健康、比较与普通报价的行为分别可预测。","deps":"依赖 ingestion metadata 与市场比较合同。"},{"id":"E-08","cat":"共享经济服务","priority":"重要","phase":"Phase 2","title":"历史价格与当前 generation 的连接方式","modules":["经济服务","市场情报"],"legacy":"现有历史按需请求，不进入 acquisition snapshot；目标 SQLite 会同时保存 price_history_points。","flow":"当前 quote → 选择历史窗口 → 对齐 item/mode/time → 计算趋势/稳定性。","ambiguity":"历史点是按 current generation 截止时间冻结，还是打开详情时取最新历史，会影响结果可重放性。","options":[{"label":"分析创建时冻结窗口","desc":"结果可重放；需要记录窗口和点 hash。"},{"label":"查看时始终更新历史","desc":"信息最新，但同一结果会变化。"},{"label":"两层模型","desc":"计算摘要冻结，详情可另显最新曲线；最清楚但字段更多。"}],"recommendation":"建议两层模型：排名依据冻结，最新曲线标为实时视图且不改原排名。","acceptance":"重开旧分析排名不变；用户可主动刷新生成新分析。","deps":"依赖市场历史 retention 和结果版本。"},{"id":"E-09","cat":"共享经济服务","priority":"一般","phase":"Phase 2","title":"路线树展开与返回上限","modules":["经济服务","配装工作台","市场情报"],"legacy":"需求 1 规定默认备选 8、每节点路线 12、节点 128，UI 按需展开。","flow":"初次 quote 返回摘要 → 用户展开节点 → 按 route token 获取子树。","ambiguity":"统一服务是否返回整棵树、分页 token，或将当前限制固定为全局配置需要定稿。","options":[{"label":"摘要 + 按需展开标识","desc":"首次只给有界摘要；用户用持久结果 id 和节点 id 展开，不需要 HTTP 临时 token。"},{"label":"总是返回完整树","desc":"一次得到全部细节，但大路线树会拖慢终端和 JSON。"},{"label":"只返回最佳总价","desc":"最精简，但失去可解释性和审计证据。"}],"recommendation":"建议 CLI 首次输出有界摘要，再用结果 id 与节点 id 显式展开；不创建 HTTP 临时 token。","acceptance":"大易货图首响应有界；展开后 hash 与原摘要一致，token 过期错误稳定。","deps":"依赖 Job/result TTL 和 API 分页。"},{"id":"E-10","cat":"共享经济服务","priority":"阻塞","phase":"Phase 2","title":"玩家资料缺省值在新模块中的含义","modules":["经济服务","市场情报","仪式规划","物品识别"],"legacy":"需求 1 已确认空资料按最松约束；Scanner 的任务剩余量则不得猜测。","flow":"请求无 profile → Economy 评估路线可用性；Progression 评估个人剩余需求。","ambiguity":"“最松约束”是否只适用于购买路线，还是也让仪式/市场显示为当前玩家可用，需要清楚区分。","options":[{"label":"购买路线最松，个人进度未知","desc":"保留既有 Economy 合同；Progression 明确 unknown。"},{"label":"全部按最松资料","desc":"界面信息多，但会把任务已完成等猜测成事实。"},{"label":"无资料即只显示理论结果","desc":"更保守，但改变既有路线默认行为。"}],"recommendation":"建议购买路线沿用最松约束并标“理论可用”；个人进度始终 unknown。","acceptance":"无 profile 时路线仍可算但标签为 theoretical；Scanner 不显示剩余数量。","deps":"依赖 Profile Service 和文案合同。"},{"id":"L-01","cat":"配装工作台","priority":"阻塞","phase":"Phase 4","title":"武器配装与头部装备是否使用同一聚合模型","modules":["配装工作台"],"legacy":"旧版 optimizer 使用武器根节点和插槽图；head_compatibility.py 是独立查询与页面。","flow":"选择装备类型 → 构建结构/冲突约束 → 求解或兼容检查 → 保存 LoadoutResult。","ambiguity":"“合并为配装工作台”是仅导航合并，还是共享一个可组合的全身 loadout aggregate 尚未决定。","options":[{"label":"同模块、两个聚合","desc":"WeaponBuild 与 HeadLoadout 共用 Catalog/约束基础设施但不强行组合，风险较低。"},{"label":"统一全身 Loadout","desc":"未来扩展自然，但会扩大当前求解器和结果 schema。"},{"label":"保持完全独立模块","desc":"迁移简单，却违背减少一级业务域的目标。"}],"recommendation":"建议同模块两个聚合，先统一端口与规则原语，不在本轮做全身求解。","acceptance":"武器与头部用例有同一入口/错误风格，但各自 golden 结果不变。","deps":"依赖目标 DTO 和未来护甲范围。"},{"id":"L-02","cat":"配装工作台","priority":"重要","phase":"Phase 4","title":"从零优化时武器本体的拥有/采购默认","modules":["配装工作台","经济服务"],"legacy":"现有 budget_include_root=false 表示根武器已拥有，附件仍需采购；该语义容易被新 UI 重命名时改变。","flow":"用户选武器 → 指定 root ownership → Economy/求解器计算总预算与附件预算。","ambiguity":"新工作台默认“已拥有武器”还是“整套重购”，以及是否按用例记忆设置需确认。","options":[{"label":"默认已拥有根武器","desc":"保持现有习惯和 budget_include_root=false 语义。"},{"label":"默认整套重购","desc":"总成本更直观，但会改变既有默认结果。"},{"label":"首次明确选择","desc":"最不含糊，但增加每次新建流程步骤。"}],"recommendation":"建议保留现有默认并在界面明确显示“武器本体不计入预算”，允许切换。","acceptance":"迁移前后默认 fixture 金额一致；响应回显 rootCostPolicy。","deps":"依赖 preference 作用域和 DTO 命名。"},{"id":"L-03","cat":"配装工作台","priority":"阻塞","phase":"Phase 4","title":"保存方案的不可变性与重价方式","modules":["配装工作台","经济服务","导出服务"],"legacy":"当前显式保存 JSON/Markdown，重新计算价格与应用 alternatives 会做 generation 重验。","flow":"保存结果 → 冻结结构和证据 → 日后打开 → 查看、重价或克隆编辑。","ambiguity":"保存对象是不可变 result、可编辑 plan，还是两者都要有，尚未在数据库表中分开。","options":[{"label":"Plan 可编辑、Result 不可变","desc":"结构清晰；一次求解生成 result，修改 plan 再生成新 result。"},{"label":"保存单一可变对象","desc":"实现简单，但历史证据会被覆盖。"},{"label":"只保存不可变结果","desc":"审计好，但用户无法继续方案。"}],"recommendation":"建议区分 LoadoutPlan 与 LoadoutResult，并用 parent_result_id 追踪派生。","acceptance":"编辑旧结果不会改变原 hash；重价生成新 result 并显示差异。","deps":"依赖数据库表、跨模块传递和导入导出。"},{"id":"L-04","cat":"配装工作台","priority":"阻塞","phase":"Phase 4","title":"官方默认预设跨 catalog revision 的处理","modules":["配装工作台","数据中心"],"legacy":"增量模式按 current snapshot 的 defaultPreset 及 flat containsItems 确定性重建实例树。","flow":"打开旧增量 plan → 比较 structural baseline identity → 重新水合或锁定旧结构。","ambiguity":"新 catalog 改了预设内容时，是拒绝、自动迁移路径，还是让用户选择旧/新基线需要确定。","options":[{"label":"拒绝并要求创建新版本","desc":"最安全，旧计划只读。"},{"label":"自动映射可识别路径","desc":"体验好，但映射错误会改变锁定语义。"},{"label":"显示差异后用户确认迁移","desc":"折中，需要差异 UI 和映射规则。"}],"recommendation":"建议只读保留旧结果；对可映射 plan 提供差异预览后显式迁移。","acceptance":"预设增加/删除重复配件时不会静默锁错实例；迁移记录旧/新 identity。","deps":"依赖实例路径合同和 result versioning。"},{"id":"L-05","cat":"配装工作台","priority":"阻塞","phase":"Phase 4","title":"增量锁定的语义层级","modules":["配装工作台"],"legacy":"当前锁定以实例 path/subtree 为硬约束，同时要求 item id 唯一。","flow":"用户锁定节点 → 求解器固定该实例、路径或整棵子树 → 其余部分优化。","ambiguity":"未来 UI 中“锁定配件”可能表示保留该 item、保留在该槽位、或保留整个子树，必须拆开。","options":[{"label":"提供三种显式锁","desc":"item、slot-instance、subtree 分开，能力最完整但 UI 较复杂。"},{"label":"只保留现有 subtree/path 锁","desc":"合同稳定，用户可能无法表达仅保留 item。"},{"label":"统一为 item id 锁","desc":"简单，但重复实例和槽位路径会失真。"}],"recommendation":"建议 v1 继续现有 path/subtree 硬锁并清楚命名；item-only 作为后续新需求。","acceptance":"重复 item fixture 下锁定目标实例不影响其他实例，错误路径明确失败。","deps":"依赖 UI 文案和 preset identity。"},{"id":"L-06","cat":"配装工作台","priority":"阻塞","phase":"Phase 4","title":"拆件回收的估值与冻结时点","modules":["配装工作台","经济服务"],"legacy":"现有增量净成本为采购减 removed-part recovery，recovery quote set 与 baseline/generation 绑定。","flow":"准备回收报价 → 用户确认 → 求解 → 移除件按冻结报价抵扣。","ambiguity":"回收默认使用跳蚤净收入、最高商人回收还是现有组合策略；重价时是否重算已移除件需要统一。","options":[{"label":"冻结双出口并用最高完整净收入","desc":"经济意义强，与市场双出口复用。"},{"label":"只用最高商人回收","desc":"可实现性稳定，但可能低估。"},{"label":"用户逐件选择出口","desc":"最精确，交互和求解维度增加。"}],"recommendation":"建议冻结双出口，默认最高完整净收入；结果逐件显示实际采用出口。","acceptance":"同 generation 重算金额稳定；generation 变化必须重新准备 quote set。","deps":"依赖 Economy 卖出估值和保存方案模型。"},{"id":"L-07","cat":"配装工作台","priority":"阻塞","phase":"Phase 4","title":"必选项、全局禁用、临时排除和结构冲突的优先级","modules":["配装工作台","数据中心"],"legacy":"当前 required item、disabled item、transient exclusion、slot/conflict 都会影响模型，部分冲突在请求前警告。","flow":"规范化 options → 策略过滤 → required diagnostics → CP-SAT 硬约束 → 失败解释。","ambiguity":"必选项命中禁用或临时排除时，是 required 覆盖、请求失败，还是自动取消排除需定稿。","options":[{"label":"强策略冲突即失败","desc":"不静默放宽，解释最清楚。"},{"label":"required 覆盖模块排除","desc":"更容易得到解，但用户可能忘记覆盖。"},{"label":"按优先级自动调整","desc":"操作流畅，但难以审计。"}],"recommendation":"建议全局禁用冲突失败；临时/模块排除可由用户显式确认 required 覆盖。","acceptance":"每种冲突返回独立错误码和参与项，不以通用 infeasible 代替。","deps":"依赖 D-11 策略优先级和错误合同。"},{"id":"L-08","cat":"配装工作台","priority":"重要","phase":"Phase 3","title":"敏感性分析结果是否可恢复与续跑","modules":["配装工作台","作业服务"],"legacy":"当前 sensitivity job 在内存中运行，有全局时限、部分边界、取消和方案选择。","flow":"启动分析 → 多点求解 → partial/succeeded → 选择点或保存。","ambiguity":"应用重启后是丢弃、恢复只读 partial，还是从 checkpoint 续跑尚未决定。","options":[{"label":"只保存最终/部分结果，不续跑","desc":"实现可靠，重启后可看但需重新开始。"},{"label":"持久化 checkpoint 续跑","desc":"长任务体验好，但求解器状态和版本兼容复杂。"},{"label":"所有作业纯临时","desc":"最简单，但数据库化结果与统一 Job Service 价值降低。"}],"recommendation":"建议保存已完成点和摘要，不保存求解器内部状态；重启可从未完成点创建新 job。","acceptance":"中途终止后已证明点仍可查看；续跑是新 job 且复用条件明确。","deps":"依赖 Job artifact 和 solver version。"},{"id":"L-09","cat":"配装工作台","priority":"重要","phase":"Phase 4","title":"配装与敏感性性能时限的产品合同","modules":["配装工作台","作业服务"],"legacy":"现有敏感性默认全局时限 120 秒；普通优化和复杂采购也有各自上限。","flow":"请求 → 资源预估 → 同步快速求解或后台 job → timeout/partial。","ambiguity":"哪些用例同步、何时转后台、桌面可接受时限和 partial 展示尚未统一。","options":[{"label":"按用例固定 SLO","desc":"普通优化例如数秒，敏感性 120 秒；超时语义稳定。"},{"label":"完全用户可配置","desc":"高级灵活，但支持和可复现性差。"},{"label":"全部后台无硬时限","desc":"不阻塞 UI，但可能长期占用 CPU。"}],"recommendation":"建议定义默认/最大时限并允许高级设置在安全范围内调整；响应回显 effective limit。","acceptance":"边界机型 fixture 下超时返回结构化 partial，不冻结界面或泄漏 worker。","deps":"依赖统一作业与性能基线。"},{"id":"L-10","cat":"配装工作台","priority":"一般","phase":"Phase 4","title":"备选方案数量、差异去重与稳定排序","modules":["配装工作台"],"legacy":"当前 alternatives 会按属性/价格重验并支持选择，但目标文档未定义数据库化后的数量与同构去重。","flow":"最优解 → 枚举备选 → 结构签名去重 → 稳定排序 → 用户应用。","ambiguity":"是保留固定 N、按成本差阈值，还是按结构差异覆盖；排序中性能与成本的权重需沿用何种合同。","options":[{"label":"固定 N + 结构签名去重","desc":"可预测，继续使用既有目标排序。"},{"label":"成本/性能阈值内全部","desc":"信息多但规模不可控。"},{"label":"按用户指定差异维度","desc":"能力强，增加复杂设置。"}],"recommendation":"建议固定有界 N，按结构 solution_id 去重；不在重构中改变目标函数。","acceptance":"相同输入备选 id 和顺序稳定，本地化变化不影响排序。","deps":"依赖现有 alternatives 合同和 result schema。"},{"id":"M-01","cat":"市场情报","priority":"阻塞","phase":"Phase 4","title":"Market Radar、三模式比较与差价速查是否共享一次刷新","modules":["市场情报","数据中心","经济服务"],"legacy":"旧版 flea_market、market_comparison_service 和 price_gap_service 分别触发/缓存数据，入口和 generation 合同不同。","flow":"用户显式刷新某模式或三模式 → Data Hub 发布 generation → 三个用例从同一事实计算各自投影。","ambiguity":"一次刷新能否同时供三个用例使用，还是每个分析必须发起新的 ingestion_run，需要明确。","options":[{"label":"共享已发布 generation","desc":"刷新与分析分离；可避免重复联网，用户仍可明确点刷新。"},{"label":"每个分析都强制刷新","desc":"数据最新但重复联网、难以对照。"},{"label":"用例自行决定","desc":"保留现状，身份和缓存继续分裂。"}],"recommendation":"建议共享已发布 generation；每个分析提供“使用当前数据”与“先刷新”两个显式动作。","acceptance":"同一 generation 下三个功能引用相同 quote hash；被动进入页面不联网。","deps":"依赖 Data Hub 发布和 stale 政策。"},{"id":"M-02","cat":"市场情报","priority":"重要","phase":"Phase 2","title":"历史价格的采样、降采样与保留期","modules":["市场情报","数据中心"],"legacy":"当前历史按需缓存，窗口支持 1/7/30 天；目标表 price_history_points 未定义长期体量控制。","flow":"上游历史点 → 去重/时间桶 → 入库 → 查询窗口 → 趋势与稳定性计算。","ambiguity":"原始点保留多久、何时降采样、缺口如何标记会影响统计可重复性。","options":[{"label":"分层保留","desc":"短期保留原始点，长期按小时/日聚合并记录覆盖率。"},{"label":"只保留上游窗口","desc":"实现简单，旧分析可能无法重放。"},{"label":"永久保留所有点","desc":"审计强但磁盘持续增长。"}],"recommendation":"建议原始 30 天、小时聚合 180 天、日聚合长期；具体数值需容量基准后确认。","acceptance":"同一冻结分析使用的点 hash 可追溯；降采样不伪造缺失区间。","deps":"依赖 E-08 冻结窗口和数据库清理。"},{"id":"M-03","cat":"市场情报","priority":"阻塞","phase":"Phase 4","title":"三模式中某一模式缺失时的产品行为","modules":["市场情报","数据中心"],"legacy":"需求 4 已经规定每个模式独立成功或失败，缺失不能补零，也不能偷偷改用另一个模式的数据。","flow":"固定检查 PVE/PVP/PVPS → 每个模式独立绑定 generation → 对齐 item → 输出固定三列比较。","ambiguity":"这里需要把需求 4 的部分成功语义落实为统一展示和退出状态，避免实现时又变成整体失败。","options":[{"label":"固定三列，允许逐模式部分成功","desc":"总是显示 PVE/PVP/PVPS；失败列写清原因，其余列继续给出结果。"},{"label":"自动退化为可用模式","desc":"方便但会悄然改变比较口径。"},{"label":"永远完整失败","desc":"实现简单，但违反需求 4 已确认的逐模式部分成功合同。"}],"recommendation":"建议固定三列并允许逐模式部分成功；失败模式不得出现 0 或跨模式回退，总状态明确标记 partial。","acceptance":"缺一模式时另外两列仍可核对；失败列包含 generation 和原因；相同输入稳定产生相同 partial 状态。","deps":"依赖需求 4、ComparisonContext 和 JSON 输出合同。"},{"id":"M-04","cat":"市场情报","priority":"阻塞","phase":"Phase 2","title":"三模式共同 UTC 窗口的允许偏差","modules":["市场情报","经济服务"],"legacy":"现有比较要求共同 UTC 窗口，但目标设计未写精确分钟数。","flow":"三模式刷新 → 比较 source_time/skew → 接受、降置信或拒绝 → 对齐排名。","ambiguity":"价格快速波动时，窗口差异会直接改变价差；必须给出软硬阈值。","options":[{"label":"软硬双阈值","desc":"小偏差正常，中等降置信，过大拒绝。"},{"label":"只取最旧共同截止点","desc":"可比性强，但可能丢弃最新数据。"},{"label":"不设阈值只显示时间","desc":"最灵活，比较结论容易误导。"}],"recommendation":"建议软硬阈值并由受控数据测得；报告当前无法替你猜具体分钟数。","acceptance":"边界前后 confidence 和错误可手算，三个模式时间均展示。","deps":"依赖 E-07 ingestion skew。"},{"id":"M-05","cat":"市场情报","priority":"一般","phase":"Phase 4","title":"筛选与分类选择的持久化范围","modules":["市场情报","设置服务"],"legacy":"差价速查当前分类选择只在会话内、三模式共享；其他市场功能有自己的筛选。","flow":"用户调整筛选 → 保存为 session、mode 或命名预设 → 下次打开恢复。","ambiguity":"重构后继续会话临时，还是跨重启保存，并且是否跨模式共享需要决定。","options":[{"label":"命名筛选预设","desc":"默认保持当前临时行为，用户可显式保存；最不意外。"},{"label":"自动持久化最后状态","desc":"方便但可能让用户忘记隐藏条件。"},{"label":"永不持久化","desc":"可预测，但复杂筛选反复设置。"}],"recommendation":"建议默认临时，提供显式命名预设；每次结果顶部显示有效筛选摘要。","acceptance":"重启后未保存筛选回到默认；保存预设带 schema/version 并可删除。","deps":"依赖 preferences schema 和导入导出。"},{"id":"M-06","cat":"市场情报","priority":"重要","phase":"Phase 4","title":"市场排名公式允许多大程度配置","modules":["市场情报"],"legacy":"单模式雷达、三模式比较、差价各有现有固定评分/排序；重构不应静默合并成一个分数。","flow":"事实指标 → 用例专属 projection → 排名/筛选 → 解释字段。","ambiguity":"是否允许用户自定义权重、只提供排序字段，或固定公式需确定。","options":[{"label":"保留用例固定公式 + 多排序字段","desc":"可解释且保护既有合同。"},{"label":"开放权重编辑器","desc":"灵活，但难以验收并可能制造伪精确。"},{"label":"统一一个市场机会分数","desc":"界面简单，却丢失三个用例的语义差异。"}],"recommendation":"建议保留各用例公式，只开放明确的排序/筛选，不在重构中发明统一分数。","acceptance":"重构前后 golden fixture 的默认顺序一致，响应回显公式版本。","deps":"依赖 capability/version 和结果 schema。"},{"id":"M-07","cat":"市场情报","priority":"阻塞","phase":"Phase 2","title":"情报中心手续费折扣的资料来源与作用域","modules":["市场情报","设置服务","经济服务"],"legacy":"差价速查已有 intelligenceCenter3 开关；目标 player profile/Progression 尚未规定此字段归属。","flow":"用户资料/手动开关 → fee ruleset → 计算单件费用与结果 id。","ambiguity":"折扣是全局 profile 属性、每次分析选项，还是由 hideout progression 自动推导需决定。","options":[{"label":"资料默认 + 请求可覆盖","desc":"profile 提供默认，本次分析可显式覆盖并记录。"},{"label":"只由 Progression 推导","desc":"一致但需要可靠个人进度。"},{"label":"各市场页面独立开关","desc":"实现快，状态会漂移。"}],"recommendation":"建议 profile 默认值 + 每次请求显式回显；自动进度接入后也只更新 profile revision。","acceptance":"切换折扣必改变 calculationId，且所有市场用例使用同一 fee version。","deps":"依赖 Profile Service 和外部进度适配器。"},{"id":"M-08","cat":"市场情报","priority":"阻塞","phase":"Phase 4","title":"固定配装跨模式比较的允许输入","modules":["市场情报","配装工作台"],"legacy":"既有决定只支持当前优化结果、需求 3 已选方案和兼容的 output JSON；第三方 build import 已取消。","flow":"选择 build source → 验证结构/identity → 在三模式分别调用 Economy → 输出独立成本。","ambiguity":"数据库化后是否允许任意已保存 LoadoutPlan，以及旧 output JSON 支持多久需定稿。","options":[{"label":"已保存 plan/result + 迁移期旧 JSON","desc":"扩展自然且保留兼容；不接受第三方未知结构。"},{"label":"只接受当前会话结果","desc":"最安全但复用性差。"},{"label":"开放通用第三方导入","desc":"用户方便，但超出既有取消决定并需全新安全设计。"}],"recommendation":"建议支持本项目数据库对象和迁移期旧 JSON；第三方导入保持不在范围。","acceptance":"递归、深度、节点数和 item id 都重验；任何模式独立缺价不污染其他模式。","deps":"依赖 Loadout 保存模型和兼容期限。"},{"id":"M-09","cat":"市场情报","priority":"重要","phase":"Phase 4","title":"旧市场分析的重新打开与刷新行为","modules":["市场情报"],"legacy":"旧版 job result 有 token/TTL，导出结果可长期保存；目标 analysis_artifacts 会持久化摘要。","flow":"打开历史分析 → 展示冻结排名 → 可查看证据或基于当前 generation 重新运行。","ambiguity":"是长期保存完整行、仅保存摘要与筛选，还是结果过期即不可查看未定。","options":[{"label":"保存摘要、筛选和前 N 行","desc":"兼顾审计与体量；完整结果可按需导出。"},{"label":"保存完整结果","desc":"可重放但数据库大。"},{"label":"只保存请求，不保存结果","desc":"体量小，旧结论无法核对。"}],"recommendation":"建议保存摘要、身份、筛选、诊断和前 N 行；显式导出承担完整留档。","acceptance":"历史分析打开不自动刷新；重新运行创建新 artifact 并可比较。","deps":"依赖 job TTL、export 和 retention。"},{"id":"P-01","cat":"平台与接口","priority":"阻塞","phase":"Phase 3","title":"统一 Job Service 的并发配额","modules":["平台","配装工作台","市场情报","物品识别"],"legacy":"当前 sensitivity、market comparison、price gap 各有 registry、锁和 epoch；刷新还有独立 worker。","flow":"提交 job → 检查 module/mode/resource 配额 → queued/running → terminal state。","ambiguity":"全局只能一个重任务、每模块一个、还是按 CPU/网络资源分类并发尚未定义。","options":[{"label":"资源类别配额","desc":"CPU 求解、网络刷新、轻量识别分别限流；能力最准确。"},{"label":"全局单任务","desc":"简单稳定，但扫描可能被长敏感性阻塞。"},{"label":"每模块一个","desc":"实现容易，多个 CPU 模块可能同时拖垮系统。"}],"recommendation":"建议按资源类别设保守配额，并允许 Scanner 轻量查询优先。","acceptance":"同时提交受控 job，排队顺序、资源占用和取消均可预测。","deps":"依赖性能 SLO 和优先级策略。"},{"id":"P-02","cat":"平台与接口","priority":"阻塞","phase":"Phase 3","title":"同类新作业对旧作业的 supersede 规则","modules":["平台","市场情报","配装工作台"],"legacy":"现有 registries 用 revision/epoch 防止旧 worker 覆盖，但是取消、保留结果还是直接过期不一致。","flow":"同 scope 新 job 启动 → 旧 job 标 superseded/cancel_requested → 回调被拒绝 → 旧结果处理。","ambiguity":"scope 是 module、operation、mode 还是用户会话；旧结果是否仍可读取需统一。","options":[{"label":"按 module+operation+mode supersede","desc":"同一分析不会互相覆盖，其他模式可并行。"},{"label":"允许多个同类 job","desc":"历史丰富，但资源和 UI 选择复杂。"},{"label":"模块级全部取消","desc":"实现简单，会误伤无关操作。"}],"recommendation":"建议按 operation + mode + profile/scope key；旧 job 标 expired/superseded，已完成 artifact 可保留。","acceptance":"旧回调永不覆盖新 revision；客户端能区分 cancelled 与 superseded。","deps":"依赖 Job key、artifact retention 和错误码。"},{"id":"P-03","cat":"平台与接口","priority":"阻塞","phase":"Phase 3","title":"取消或超时后的部分结果是否可用","modules":["平台","配装工作台","市场情报"],"legacy":"敏感性明确 partial；其他作业取消后多为不可读或失败。","flow":"运行 job → 产生阶段性成果 → 用户取消/timeout → 冻结 partial 或丢弃。","ambiguity":"哪些 operation 的中间结果语义完整到可展示，需要逐类定义。","options":[{"label":"操作声明 supportsPartial","desc":"只有敏感性/批量扫描等明确支持，其他取消即无结果。"},{"label":"所有作业尽量返回 partial","desc":"信息多，但半成品可能被误当完成。"},{"label":"取消一律丢弃","desc":"简单却回归敏感性能力。"}],"recommendation":"建议 operation 元数据显式声明 supportsPartial，终态和 optimality 分开。","acceptance":"不支持 partial 的作业不会暴露半成品；支持者列出完成范围和缺失范围。","deps":"依赖统一状态机和结果 DTO。"},{"id":"P-04","cat":"平台与接口","priority":"重要","phase":"Phase 3","title":"Job、result token 与 artifact 的 TTL","modules":["平台"],"legacy":"现有 job registries 各自清理、token 过期；目标表只有 expires 字段建议。","flow":"job terminal → 内存结果/token 过期 → 可选持久化 artifact 保留。","ambiguity":"轮询状态、临时结果和用户显式保存结果应有不同寿命，但具体值未定。","options":[{"label":"分层 TTL","desc":"运行记录短期、临时结果中期、显式保存长期。"},{"label":"统一固定 TTL","desc":"实现简单，不符合不同用途。"},{"label":"永不自动过期","desc":"数据库与内存持续增长。"}],"recommendation":"建议分层并由 operation 配置；显式保存从临时 job 转为独立 artifact。","acceptance":"时间推进测试覆盖 token 410、artifact 仍可读和清理审计。","deps":"依赖 retention 和导出记录。"},{"id":"P-05","cat":"平台与接口","priority":"重要","phase":"Phase 3","title":"统一进度与事件合同","modules":["平台","全部模块"],"legacy":"现有各 job progress 字段、phase 文案和轮询频率不同。","flow":"worker 发 progress event → Job Service 持久/合并 → WebUI/CLI/伴随进程显示。","ambiguity":"进度是 0–100、已处理/总数、阶段名还是不可估算状态；事件保留多少需要定义。","options":[{"label":"结构化阶段 + 可选数值","desc":"phaseCode 稳定，completed/total 可选，percent 仅可计算时提供。"},{"label":"统一百分比","desc":"界面简单，但求解类百分比常是伪造。"},{"label":"仅文本消息","desc":"灵活但难本地化和测试。"}],"recommendation":"建议稳定 phaseCode + 参数 + 可选数量，不强求所有任务有百分比。","acceptance":"CLI/WebUI 使用同一事件生成不同展示；未知总量不显示假百分比。","deps":"依赖错误本地化和 event retention。"},{"id":"P-06","cat":"平台与接口","priority":"阻塞","phase":"Phase 3","title":"错误 details 的公开程度与本地化位置","modules":["平台","全部模块"],"legacy":"当前 ValueError/KeyError 字符串被 HTTP 层映射，目标提出 code/message/retryable/details/correlationId。","flow":"领域错误 → application error code + params → presentation 本地化 → 日志关联。","ambiguity":"message 是服务端本地化还是客户端；details 是否可包含路径、上游响应和堆栈需规定。","options":[{"label":"服务端稳定 code+params，入口本地化","desc":"CLI/WebUI 共享词典需同步，但日志与 API 最干净。"},{"label":"服务端返回本地化 message","desc":"单一翻译源，但 locale 进入错误生成。"},{"label":"直接暴露异常文本","desc":"开发快，安全与兼容性差。"}],"recommendation":"建议 code + safe params 为合同，服务端可提供 fallback message；绝不返回堆栈和绝对路径。","acceptance":"同一错误在中英文入口结构相同；日志有 correlationId，响应无敏感路径。","deps":"依赖 i18n 架构和日志政策。"},{"id":"P-07","cat":"平台与接口","priority":"阻塞","phase":"Phase 3","title":"旧 /api 路由的兼容期限","modules":["平台","全部模块"],"legacy":"目标新增 /api/v2，旧前端依赖大量 /api/* 和 optimizerCapabilities。","flow":"新服务上线 → 旧路由适配 command → 发 deprecation 元数据 → 最终移除。","ambiguity":"兼容按一个发布周期、固定日期还是使用量决定；旧 WebUI 与新后端组合如何处理需定稿。","options":[{"label":"至少一个稳定发布周期","desc":"可回退且时间可控；移除需单独版本说明。"},{"label":"长期永久适配","desc":"兼容最好，但双合同维护成本高。"},{"label":"Phase 3 立即切换","desc":"开发快，回滚和旧启动器风险大。"}],"recommendation":"建议至少一个发布周期并设置 capability deprecation 字段；Phase 7 才考虑移除。","acceptance":"旧前端在适配期完整通过现有合同测试；过期版本失败关闭而非字段猜测。","deps":"依赖发布策略和 feature flag。"},{"id":"P-08","cat":"平台与接口","priority":"重要","phase":"Phase 3","title":"写命令的幂等键与重试","modules":["平台","数据中心","仪式规划","导出服务"],"legacy":"本地 HTTP 断开或双击可能重复启动刷新、保存仪式或导出；当前各路由处理不一致。","flow":"客户端生成 idempotency key → application 检查同 key/same payload → 返回原结果或冲突。","ambiguity":"哪些命令必须幂等、key 保存多久、payload 不同如何报错需要定义。","options":[{"label":"所有产生持久副作用的命令幂等","desc":"最安全，增加 key 表和清理。"},{"label":"仅刷新/导出幂等","desc":"覆盖大操作，仪式等仍可能重复。"},{"label":"依赖 UI 禁用按钮","desc":"不能防网络重试或 CLI 重复。"}],"recommendation":"建议所有持久化 command 支持短期幂等；纯查询无需。","acceptance":"重复提交同 key 只写一次；同 key 不同 payload 返回明确冲突。","deps":"依赖数据库表和 Job start。"},{"id":"P-09","cat":"平台与接口","priority":"阻塞","phase":"Phase 3","title":"localhost HTTP 的认证与跨站请求防护","modules":["平台","物品识别"],"legacy":"当前服务监听本地端口并有 shutdown/heartbeat 等写端点；伴随进程将成为另一个客户端。","flow":"启动生成本地 session secret → WebUI/CLI/companion 携带 → 检查 Origin/Host/令牌 → 执行命令。","ambiguity":"继续无认证、仅 Origin 检查，还是本地 bearer/session token 必须明确。","options":[{"label":"随机会话令牌 + Origin/Host 校验","desc":"能阻止普通网页驱动本地服务；客户端连接稍复杂。"},{"label":"只绑定 127.0.0.1","desc":"不足以防浏览器跨站请求。"},{"label":"OS IPC 取代 HTTP","desc":"安全边界强，但跨入口与调试成本高。"}],"recommendation":"建议保留 HTTP，加入每次启动随机令牌、严格 Host/Origin 和非简单 content-type。","acceptance":"恶意网页式无令牌 POST 被拒绝；官方静态页、CLI、companion 正常。","deps":"依赖进程发现、启动器和 companion 握手。"},{"id":"P-10","cat":"平台与接口","priority":"重要","phase":"Phase 3","title":"日志、关联 ID 与隐私保留","modules":["平台","物品识别","数据中心"],"legacy":"当前 output/tarkov_optimizer.log 轮转；未来可能记录扫描候选、外部适配器错误和数据库迁移。","flow":"请求/作业 → correlationId → 结构化日志 → 轮转/诊断导出。","ambiguity":"日志保留大小/天数，item id、屏幕坐标、文件路径、令牌和备注哪些可记录需决定。","options":[{"label":"结构化最小日志 + 明确脱敏","desc":"记录 ids/阶段/错误码，不记截图、令牌、备注正文。"},{"label":"详细调试默认开启","desc":"诊断方便，隐私和体量风险高。"},{"label":"几乎不记录","desc":"隐私强，复杂迁移和识别问题难排查。"}],"recommendation":"建议默认最小结构化日志；用户临时启用 debug 时显示范围和自动到期。","acceptance":"敏感模式扫描日志无 token、原图、完整本机路径或用户备注；轮转可测试。","deps":"依赖 Scanner debug bundle 和错误合同。"},{"id":"P-11","cat":"平台与接口","priority":"重要","phase":"Phase 3","title":"导出目录、覆盖与记录策略","modules":["平台","导出服务","全部业务模块"],"legacy":"当前 output 下用时间戳写 JSON/Markdown；目标 Export Service 提到路径白名单和 hash。","flow":"用户显式导出 → 选择格式/目录 → 临时文件 → 原子 rename → export_records。","ambiguity":"是否只能 output、允许任意用户目录；同名覆盖、失败临时文件和导出记录保留需定稿。","options":[{"label":"默认 output，可显式选择目录，不覆盖","desc":"安全且灵活；需路径校验。"},{"label":"只允许 output","desc":"支持简单，但用户整理不便。"},{"label":"任意路径并允许覆盖","desc":"方便但风险最高。"}],"recommendation":"建议默认 output、可显式选目录、永不静默覆盖；记录 hash 不记录不必要内容。","acceptance":"路径穿越/保留名/磁盘满/同名均有测试，失败不留下伪完整文件。","deps":"依赖桌面文件选择能力和权限策略。"},{"id":"S-01","cat":"物品识别","priority":"阻塞","phase":"Phase 6","title":"v1 的主识别路线","modules":["物品识别","目录服务"],"legacy":"RatScanner 公开行为包括名称扫描和图标扫描；本项目不得复制其模型或资源。","flow":"捕获 ROI → provider 识别 → 候选 → Catalog alias/template 匹配 → insight。","ambiguity":"首版做 OCR-only、图标模板、还是混合并行会决定资源、验收和工期。","options":[{"label":"OCR-first","desc":"资源最少、可独立实现；图标场景能力受限。"},{"label":"图标模板-first","desc":"物品栏体验好，但自建模板和分辨率覆盖成本高。"},{"label":"混合并行","desc":"覆盖最好，第一版风险与延迟最高。"}],"recommendation":"建议 Phase 6 首个里程碑 OCR-first，provider 接口预留图标但不伪装已支持。","acceptance":"离线截图集达到事先确定的语言/分辨率准确率；未支持图标返回 unsupported。","deps":"依赖语言范围、资源生成和性能 SLO。"},{"id":"S-02","cat":"物品识别","priority":"阻塞","phase":"Phase 6","title":"v1 OCR 语言范围","modules":["物品识别","目录服务"],"legacy":"目标支持中英文别名；外部参考主要按游戏可见名称识别。","flow":"检测游戏 UI 文本 → 选择 OCR language/model → normalize → item_aliases。","ambiguity":"只英文、中文+英文，还是自动检测多语言未定。","options":[{"label":"英文优先","desc":"数据和 OCR 更容易稳定；中文用户需游戏英文或搜索 fallback。"},{"label":"中英双语","desc":"符合产品双语，但测试集、字体与别名维护翻倍。"},{"label":"自动多语言","desc":"体验最好，误判与模型体积最高。"}],"recommendation":"建议先用真实截图基准比较后决定；若无足够中文样本，v1 英文并明确限制。","acceptance":"每种声明支持的语言都有独立 precision/recall 和 not_found 基准。","deps":"依赖截图语料授权和模型打包。"},{"id":"S-03","cat":"物品识别","priority":"阻塞","phase":"Phase 6","title":"独立识别资源的生成与更新","modules":["物品识别","数据中心"],"legacy":"不得导入 RatScanner 图标缓存、模型或 UI 资源；目标表 recognition_models/templates 需自有来源。","flow":"官方/合法图像引用 → 标准化生成模板/训练集 → hash/version → 签名或随应用发布。","ambiguity":"资源从上游图片自动生成、人工审阅模板，还是训练独立模型需确定。","options":[{"label":"上游图像自动生成 + 抽样审阅","desc":"可重复、版权链清晰度需核对，图标变更可更新。"},{"label":"人工维护模板包","desc":"质量可控，覆盖和更新成本高。"},{"label":"独立训练模型","desc":"鲁棒性潜力高，需要大规模合法语料与评测。"}],"recommendation":"建议先做可重复模板/OCR 资源生成管线并保存来源 hash；模型训练另立阶段。","acceptance":"空环境可从允许来源重建同 hash；任何外部项目资源扫描为 0。","deps":"依赖数据许可复核、规则包更新和构建流程。"},{"id":"S-04","cat":"物品识别","priority":"阻塞","phase":"Phase 6","title":"捕获触发手势与误触防护","modules":["物品识别"],"legacy":"参考工具使用点击放大镜或修饰键+点击；本项目原则上不模拟输入，只监听/捕获。","flow":"全局热键/鼠标手势 → 验证前台窗口/ROI → 捕获一次 → 显示结果。","ambiguity":"是纯键盘热键、修饰键+鼠标，还是自动监听点击位置；是否限定游戏前台需决定。","options":[{"label":"显式键盘热键","desc":"最少误触和输入监听；定位可用当前鼠标。"},{"label":"修饰键+点击","desc":"自然，但全局鼠标钩子与冲突更多。"},{"label":"两者可配置","desc":"覆盖最好，测试矩阵扩大。"}],"recommendation":"建议 v1 采用可重绑显式热键，读取鼠标坐标但不拦截点击。","acceptance":"非游戏窗口触发按设置拒绝或仅诊断；不发送任何键鼠事件。","deps":"依赖热键冲突、前台窗口识别和隐私政策。"},{"id":"S-05","cat":"物品识别","priority":"阻塞","phase":"Phase 6","title":"截图与候选几何的坐标合同","modules":["物品识别","平台"],"legacy":"概念 ScannerInsight 使用 rect 数组，但设计已指出必须改为带空间标识的整数像素。","flow":"物理屏幕/逻辑 DPI/窗口客户区 → CaptureRect → OCR box → overlay placement。","ambiguity":"统一物理像素、DPI 逻辑坐标还是归一化坐标；跨显示器转换由谁负责需确定。","options":[{"label":"物理虚拟桌面像素为核心","desc":"Windows 捕获和覆盖层最直接，DTO 附 monitorId/dpiScale。"},{"label":"DPI 逻辑坐标","desc":"UI 易用，但捕获时必须可靠转换。"},{"label":"归一化坐标","desc":"跨分辨率好，像素裁剪与负坐标表达较绕。"}],"recommendation":"建议内部与 DTO 使用带 space=virtual_physical_px 的整数矩形；模型输入可另记录归一化变换。","acceptance":"100/125/150% DPI、负坐标显示器往返转换误差在明确像素范围内。","deps":"依赖校准和 overlay API。"},{"id":"S-06","cat":"物品识别","priority":"阻塞","phase":"Phase 6","title":"支持的游戏显示模式与失败行为","modules":["物品识别"],"legacy":"参考工具说明 Borderless/Windowed 才适合 overlay；独占全屏或受保护画面可能失败。","flow":"触发 → 检测窗口模式/捕获结果 → 支持、警告或拒绝 → 提示解决办法。","ambiguity":"v1 是否明确不支持独占全屏；黑帧是重试、切换捕获 API 还是失败需确定。","options":[{"label":"只承诺窗口化/无边框","desc":"范围清晰，独占全屏返回 unsupported。"},{"label":"尝试支持独占全屏","desc":"用户面广，但捕获/覆盖层与反作弊风险显著。"},{"label":"不检测模式只尝试","desc":"实现简单，失败难诊断。"}],"recommendation":"建议只承诺窗口化/无边框，并在发布前再次核对游戏/反作弊政策。","acceptance":"黑帧、最小化、独占模式分别有可操作错误，不自动切换危险方案。","deps":"依赖捕获适配器和免责声明。"},{"id":"S-07","cat":"物品识别","priority":"重要","phase":"Phase 6","title":"校准记录的匹配键与自动失效","modules":["物品识别","数据中心"],"legacy":"目标保存 monitor、分辨率、DPI、窗口模式和资源版本。","flow":"触发 → 选择 calibration → 验证环境 fingerprint → 使用 ROI/参数或要求重校准。","ambiguity":"显示器序列号、设备路径、分辨率组合哪个稳定；窗口移动和缩放变化何时失效未定。","options":[{"label":"环境 fingerprint","desc":"device id + resolution + scale + mode；变化即提示重校准。"},{"label":"按显示器名称","desc":"简单但重名/驱动变化不可靠。"},{"label":"单一全局校准","desc":"最简单，多显示器会错位。"}],"recommendation":"建议环境 fingerprint，允许复制参数但必须重新验证测试点。","acceptance":"断开/重接、缩放变化和主屏切换都不会静默使用错误 ROI。","deps":"依赖坐标合同和诊断 UI。"},{"id":"S-08","cat":"物品识别","priority":"阻塞","phase":"Phase 6","title":"accepted/ambiguous/not_found 的阈值","modules":["物品识别"],"legacy":"设计定义唯一候选阈值、领先第二名 margin 和最多 N 候选，但没有数值。","flow":"provider scores → calibration-specific thresholds → status + candidates。","ambiguity":"阈值按 provider、语言、分辨率统一还是分层；N 和 margin 需要以基准集确定。","options":[{"label":"按 model version 分层","desc":"每个 provider/语言可校准；配置复杂但准确。"},{"label":"全局统一阈值","desc":"容易解释，跨模型分数不可比。"},{"label":"用户自由调阈值","desc":"高级灵活，会让质量不可复现。"}],"recommendation":"建议阈值属于 model version，以离线 ROC/混淆集选择；用户只可选保守/平衡预设。","acceptance":"固定测试集上 accepted precision、ambiguous recall 和 not_found rate 达到预先签署门槛。","deps":"依赖语料和模型版本。"},{"id":"S-09","cat":"物品识别","priority":"重要","phase":"Phase 6","title":"用户纠正如何保存和生效","modules":["物品识别","数据中心"],"legacy":"设计规定纠正只写本地反馈，不自动污染全局模板。","flow":"ambiguous → 用户选正确 item → feedback event → 本地排序偏置或仅诊断导出。","ambiguity":"纠正是立即影响个人候选排序、只作为未来训练数据，还是每次仍询问尚未明确。","options":[{"label":"本地有限偏置","desc":"同环境/特征 hash 下提高所选候选，但不跨模型盲目应用。"},{"label":"仅记录不生效","desc":"最安全，用户会反复纠正。"},{"label":"直接改模板","desc":"反馈立即，但容易积累错误。"}],"recommendation":"建议保存可撤销的局部偏置，绑定 model/calibration/feature hash；不修改全局资源。","acceptance":"删除反馈后恢复原排序；模型升级不会无条件继承旧偏置。","deps":"依赖扫描隐私、feedback schema 和模型升级。"},{"id":"S-10","cat":"物品识别","priority":"阻塞","phase":"Phase 6","title":"原始截图与裁剪图的默认保留","modules":["物品识别","平台"],"legacy":"设计默认原图不落盘，调试可显式开启并设置保留期。","flow":"捕获 → 内存识别 → 立即释放；调试模式可保存 ROI/标注/元数据。","ambiguity":"调试保留默认期限、目录、自动清理和是否模糊屏幕其他区域需定稿。","options":[{"label":"默认不保存；调试只存最小 ROI","desc":"隐私最好，设置 24h/固定数量自动清理。"},{"label":"保存最近 N 张便于诊断","desc":"方便但可能含敏感游戏/桌面内容。"},{"label":"由用户每次确认保存","desc":"最明确，连续调试繁琐。"}],"recommendation":"建议默认零落盘；调试显式、限时，只保存最小 ROI 并可一键定位目录。","acceptance":"普通扫描后磁盘无图像；调试到期清理且日志不含图像内容。","deps":"依赖日志政策和删除授权 UI。"},{"id":"S-11","cat":"物品识别","priority":"重要","phase":"Phase 6","title":"诊断包包含哪些信息","modules":["物品识别","平台"],"legacy":"需要候选可视化和耗时诊断，但导出包可能包含截图、显示器信息和路径。","flow":"用户点导出诊断 → 预览清单 → 脱敏 → 生成本地包；不自动上传。","ambiguity":"是否包含 ROI、模型资源 hash、系统版本、日志片段；默认是否勾选截图需决定。","options":[{"label":"无图默认，用户单独勾选 ROI","desc":"兼顾支持与隐私。"},{"label":"总是包含截图","desc":"诊断有效，但风险高。"},{"label":"只含文本","desc":"隐私强，视觉问题难复现。"}],"recommendation":"建议默认模型/校准/耗时/错误码和脱敏日志；截图单独显式勾选。","acceptance":"导出前清单准确；包中无令牌、完整用户名路径或未选择图像。","deps":"依赖 Export Service 和本地路径脱敏。"},{"id":"S-12","cat":"物品识别","priority":"阻塞","phase":"Phase 6","title":"伴随进程的安装、更新和启动方式","modules":["物品识别","平台"],"legacy":"当前项目是 Python 本地应用和启动脚本；Scanner 需要 Windows 热键/overlay 能力。","flow":"主应用检测 companion capability → 安装/启动现有组件 → 版本握手 → 运行。","ambiguity":"同包内可执行文件、独立可选安装包，还是 Python 进程直接实现需决定。","options":[{"label":"同一发行包内可选组件","desc":"版本同步、无需第二安装器；包体增大。"},{"label":"独立安装包","desc":"可单独更新和自启动，支持/兼容复杂。"},{"label":"主 Python 进程直接承担","desc":"开发快，但崩溃隔离和窗口循环受限。"}],"recommendation":"建议先原型验证技术栈，再以同一发行包内独立进程交付；不自动下载安装。","acceptance":"版本不匹配时失败关闭；卸载/禁用后主应用其他模块正常。","deps":"依赖 A-06 进程拓扑和支持矩阵。"},{"id":"S-13","cat":"物品识别","priority":"重要","phase":"Phase 6","title":"全局热键默认值、冲突与作用域","modules":["物品识别"],"legacy":"参考工具默认 Shift+点击；本设计只说可配置热键。","flow":"启动注册热键 → 检测冲突 → 用户重绑 → 仅在允许窗口/全局触发。","ambiguity":"默认组合、是否全局常驻、与游戏绑定键冲突时如何处理尚未定。","options":[{"label":"无默认，首次设置向导","desc":"避免误触，但上手多一步。"},{"label":"安全的默认组合","desc":"开箱即用，仍可能冲突。"},{"label":"仅在游戏前台启用","desc":"减少误触，需要可靠窗口识别。"}],"recommendation":"建议首次向导选择并测试；可选仅游戏前台生效，注册失败不自动换键。","acceptance":"冲突时明确失败且不截获原按键；禁用扫描后注销全部热键。","deps":"依赖前台窗口识别和 companion lifecycle。"},{"id":"S-14","cat":"物品识别","priority":"阻塞","phase":"Phase 6","title":"只读 tooltip 与交互搜索层的焦点模型","modules":["物品识别"],"legacy":"设计要求默认覆盖层非激活/点击穿透，单独热键打开交互搜索层并 Esc 归还焦点。","flow":"accepted insight → passive tooltip；用户触发 search → 激活窗口 → 搜索/选择 → Esc/超时关闭。","ambiguity":"tooltip 是否可通过第二热键变成交互；搜索关闭后焦点回游戏还是原前台窗口需精确。","options":[{"label":"两个明确窗口模式","desc":"passive 永不激活；interactive 单独打开并记录原前台窗口以归还。"},{"label":"同一 overlay 动态切换","desc":"界面连贯，但焦点和点击穿透状态更易出错。"},{"label":"全部非交互","desc":"风险最低，无法在 overlay 选歧义候选。"}],"recommendation":"建议分离 passive tooltip 与 interactive panel，二者生命周期和窗口样式不同。","acceptance":"passive 从不获取焦点；interactive 关闭只尝试归还仍存在的原窗口，不模拟游戏输入。","deps":"依赖歧义选择和窗口实现。"},{"id":"S-15","cat":"物品识别","priority":"重要","phase":"Phase 6","title":"多个结果的摆放、堆叠与到期规则","modules":["物品识别"],"legacy":"设计只说按到期时间管理、不无限堆积。","flow":"连续触发 → 计算 anchor → 避让屏幕边界/已有 tooltip → 到期或新结果替换。","ambiguity":"最大同时数量、同位置替换、鼠标附近遮挡和持续时间范围未定。","options":[{"label":"同位置替换 + 全局最多 3 个","desc":"可控且易理解。"},{"label":"所有结果排队显示","desc":"信息完整但遮挡游戏。"},{"label":"永远只显示最后一个","desc":"简单，连续比较困难。"}],"recommendation":"建议同一 anchor 替换、不同 anchor 最多 3 个；持续时间设安全范围。","acceptance":"多显示器边缘、负坐标和连续 10 次触发后无屏外窗口或无限堆积。","deps":"依赖坐标合同和设置 schema。"},{"id":"S-16","cat":"物品识别","priority":"阻塞","phase":"Phase 6","title":"ScannerInsight 默认字段、stale 行为与延迟目标","modules":["物品识别","经济服务","进度服务"],"legacy":"设计列出价格、回收、每格价值、任务/Kappa/藏身处与 stale 标签，但未定义默认集合和查询超时。","flow":"识别 accepted → 并行查询 Catalog/Economy/Progression → 组合 insight → 在延迟预算内显示。","ambiguity":"是否等待全部服务、部分先显示；经济数据过期/缺失时是否仍显示 item；目标延迟需定稿。","options":[{"label":"分阶段 insight","desc":"先显示身份，价格/进度随后补齐并标状态；体验快、实现较复杂。"},{"label":"等待完整 insight","desc":"UI 稳定，但外部进度或复杂 Economy 会拖慢。"},{"label":"只显示固定最小字段","desc":"延迟低，新增模块价值受限。"}],"recommendation":"建议分阶段但每次更新绑定同 scanId/DataContext；默认显示身份、价格证据、回收与每格价值，个人进度可选。","acceptance":"在目标硬件上定义 P50/P95；服务超时不抹掉已识别 item，也不跨 generation 拼接。","deps":"依赖 Job/streaming 方式、stale 策略和进度适配器。"},{"id":"C-01","cat":"仪式规划","priority":"阻塞","phase":"Phase 5","title":"仪式规则集的权威来源与更新渠道","modules":["仪式规划","数据中心","平台"],"legacy":"当前项目没有该模块；设计稿依据外部网站/社区观察提出阈值、计时、概率和 Sacred Amulet 候选规则。","flow":"规则证据 → 人工审阅/签名包 → cultist_rule_sets staging → 发布 active ruleset → 新计划使用。","ambiguity":"只随应用人工维护，还是允许联网获取签名规则包；谁批准 active 状态必须明确。","options":[{"label":"仅随应用人工审阅发布","desc":"审计最强、离线可靠，规则变化需发版。"},{"label":"联网签名规则包","desc":"更新更快，需要签名密钥、回滚和供应链设计。"},{"label":"社区内容直接运行时读取","desc":"最快但不可验证，不适合金额与概率结论。"}],"recommendation":"建议 v1 仅人工审阅随应用发布，同时把签名包作为未来平台能力设计，不直接联网信任社区。","acceptance":"每条规则有来源 URL、证据日期、审阅状态和内容 hash；无 active ruleset 时阻止精确规划。","deps":"依赖规则包安全、Data Hub 健康和更新 UX。"},{"id":"C-02","cat":"仪式规划","priority":"阻塞","phase":"Phase 5","title":"规则过期时允许哪些操作","modules":["仪式规划"],"legacy":"设计只说过期仍可运行但显示警告，没有定义多旧算过期、是否仍能称为最优。","flow":"打开/创建计划 → 检查 ruleset age/status → 正常、警告、阻止或要求确认。","ambiguity":"warning/retired/过期的规则对手动计算、自动优化和仪式跟踪应有不同政策。","options":[{"label":"手动可用，自动优化需确认","desc":"保留历史可用性，同时阻止用户无意识依赖旧规则。"},{"label":"过期只警告不阻止","desc":"方便，但“最低成本达到档位”可能已无意义。"},{"label":"过期完全禁用","desc":"安全，却无法回看和记录历史仪式。"}],"recommendation":"建议历史查看/登记始终可用；新自动优化在 warning 时需确认，retired 时禁用。","acceptance":"时间边界与 status 组合有完整矩阵，旧历史不会因规则退役消失。","deps":"依赖 stale 阈值和确认记录。"},{"id":"C-03","cat":"仪式规划","priority":"阻塞","phase":"Phase 5","title":"Sacred Amulet 加成、舍入与技能影响","modules":["仪式规划"],"legacy":"候选规则写 +15% 总价值，但单件/总和舍入、Hideout Management 等技能影响均未验证。","flow":"祭品基础价值求和 → 应用加成/技能 → 按规则舍入 → 判定档位和计时。","ambiguity":"公式任何一项不同都可能跨过 350001/400000 边界，因此不能实现前猜测。","options":[{"label":"只支持已验证固定 +15% 总和舍入","desc":"未验证技能不参与；规则简单可测。"},{"label":"规则表表达多因子公式","desc":"可覆盖技能与未来变动，但必须先取得证据。"},{"label":"让用户手工输入最终加成","desc":"可应急，结果不再是系统验证的规则。"}],"recommendation":"建议在真实数据证据关闭前默认禁用加成自动计算；规则模型预留明确 rounding stage。","acceptance":"边界前后 1 RUB 的手算 fixture 与游戏/可靠证据一致，结果保存公式版本。","deps":"依赖 C-01 规则来源；这是 Phase 5 绝对实施阻塞项。"},{"id":"C-04","cat":"仪式规划","priority":"阻塞","phase":"Phase 5","title":"武器与可变状态物品的基础价值","modules":["仪式规划","目录服务"],"legacy":"设计因公开不确定性默认排除武器；耐久度、配件和剩余使用次数也可能影响游戏价值。","flow":"候选 item → 取得 base value evidence → 应用状态修正或排除 → 参与阈值。","ambiguity":"v1 是绝对排除武器/有状态物品，允许用户手工输入，还是建立完整状态模型。","options":[{"label":"v1 默认排除，可手工实验但不进精确优化","desc":"风险最低。"},{"label":"允许基础武器固定 basePrice","desc":"覆盖更多，但可能与游戏计算不符。"},{"label":"实现实例状态模型","desc":"最准确潜力，范围和验证成本巨大。"}],"recommendation":"建议精确优化排除武器与未验证状态物品；手动计划可加入但标 experimental 且不声称档位保证。","acceptance":"受限类别不进入候选统计；手动实验结果有醒目警告和独立 optimality。","deps":"依赖 Catalog 属性和 Scanner v1 不识别武器状态。"},{"id":"C-05","cat":"仪式规划","priority":"阻塞","phase":"Phase 5","title":"槽位数、重复 item 与单物品数量上限","modules":["仪式规划"],"legacy":"候选需求写 1–5 件且允许重复 item id，但未说明一格中 quantity 与多个槽位如何表示。","flow":"用户选择祭品实例 → 展开为 1..5 个槽位 → 计算每实例基础价值/成本 → 求解重复上限。","ambiguity":"同 item 最多 5、受游戏堆叠规则限制，还是 quantity 可代表堆叠物需要确认。","options":[{"label":"每个祭品实例占一个槽位","desc":"quantity 展开为实例；最多 5，最容易与实际 UI 对齐。"},{"label":"允许堆叠 quantity 占一槽","desc":"可能更符合部分物品，但需要游戏规则和 stack size。"},{"label":"按 item 自身格子尺寸限制","desc":"把库存尺寸误混入仪式槽位，风险高。"}],"recommendation":"建议先按每个实例占一个槽位；若游戏允许堆叠需以证据新增规则字段。","acceptance":"重复 5 件 fixture 与手动槽位显示完全一致，不用汇总 quantity 掩盖实例。","deps":"依赖规则证据和 plan schema。"},{"id":"C-06","cat":"仪式规划","priority":"重要","phase":"Phase 5","title":"目标阈值与档位的选择方式","modules":["仪式规划"],"legacy":"外部参考支持自定义 threshold；设计同时有固定档位和 targetBaseValueRUB。","flow":"用户选择档位或输入阈值 → 规则验证 → 求解达到/超过目标 → 显示实际 tier。","ambiguity":"允许任意 RUB、自定义只作分析，还是只能选择规则集已知档位需决定。","options":[{"label":"已知档位 + 高级自定义","desc":"默认安全，自定义标为数值目标而非奖励保证。"},{"label":"只允许规则档位","desc":"最易解释，无法做中间目标研究。"},{"label":"完全自由输入","desc":"灵活，但用户可能误以为任意阈值有特殊奖励。"}],"recommendation":"建议默认规则档位，高级自定义明确写“只优化总基础价值”。","acceptance":"自定义目标不会生成不存在的奖励档位说明；固定档位显示规则证据。","deps":"依赖 ruleset tier model 和 UI 文案。"},{"id":"C-07","cat":"仪式规划","priority":"阻塞","phase":"Phase 5","title":"自有物品数量如何输入及默认成本","modules":["仪式规划","设置服务","经济服务"],"legacy":"需求 1 明确不读取玩家仓库；Cultist 设计又支持 owned item 的沉没成本 0 或机会成本。","flow":"用户在计划内标记 owned quantity → 成本策略计算已拥有与需购买部分 → 结果回显。","ambiguity":"是计划临时标记、维护独立本地清单，还是未来库存模块；默认 0 成本或机会成本尚未定。","options":[{"label":"计划内临时数量 + 默认机会成本","desc":"不建立库存事实，仍反映放弃出售的价值。"},{"label":"本地长期 owned 清单 + 默认 0","desc":"操作方便，但清单很快过时且与“不做库存”边界冲突。"},{"label":"完全不支持 owned","desc":"边界简单，失去关键使用场景。"}],"recommendation":"建议只在计划内输入 owned 数量，默认机会成本；用户可切沉没成本并在结果显著标注。","acceptance":"同一组合两策略金额可并列比较；owned 不写入全局库存表。","deps":"依赖现有“不读取玩家仓库”合同与设置默认。"},{"id":"C-08","cat":"仪式规划","priority":"重要","phase":"Phase 5","title":"手工价格覆盖的作用域与有效期","modules":["仪式规划","经济服务"],"legacy":"设计规定覆盖只属于计划、不写回市场快照，但未定义跨重开与 reprice 行为。","flow":"用户对 item 输入 override → 计划保存 evidence → 求解；generation 更新后打开计划。","ambiguity":"覆盖是单次求解、整个 plan 版本，还是带过期时间；能否与自动价格混用需明确。","options":[{"label":"绑定 plan version，逐 item 覆盖","desc":"保存后可重放，重价时用户选择保留或清除。"},{"label":"仅当前会话","desc":"不会长期陈旧，但重开计划结果改变。"},{"label":"写成全局自定义报价","desc":"复用方便，会污染其他模块。"}],"recommendation":"建议绑定 plan version，记录输入时间和说明；重价操作必须询问覆盖保留策略。","acceptance":"覆盖不出现在 Scanner/Market；导入时明确列出并要求确认。","deps":"依赖 plan/result 分离和导入合同。"},{"id":"C-09","cat":"仪式规划","priority":"阻塞","phase":"Phase 5","title":"最低成本优化的默认价格政策与市场深度","modules":["仪式规划","经济服务"],"legacy":"候选策略包括 lastLow、avg24h、trader cash、minimum complete acquisition；设计未定默认，也未定最低 offerCount。","flow":"候选 item → 过滤可用性/深度 → 计算每实例成本 → 组合优化。","ambiguity":"lastLow 便宜但易受薄单影响；递归路线准确但计算更重；深度阈值不同会改变解。","options":[{"label":"默认 minimum_complete_acquisition","desc":"与共享 Economy 一致、可解释，计算较重。"},{"label":"默认 flea_avg_24h","desc":"稳定且快，但忽略更低商人/易货路线。"},{"label":"默认 flea_last_low + 深度门槛","desc":"贴近即时价格，仍可能滑点。"}],"recommendation":"建议默认完整获得成本；提供 avg24h/lastLow 作为明确的分析策略，深度门槛按模式验证后定。","acceptance":"同一 fixture 各策略产生可解释不同解；响应回显价格证据、深度和 route completeness。","deps":"依赖 Economy use-case 白名单和性能 SLO。"},{"id":"C-10","cat":"仪式规划","priority":"阻塞","phase":"Phase 5","title":"候选类别、排除项与 pinned 的覆盖规则","modules":["仪式规划","数据中心"],"legacy":"设计默认排除武器和不可靠类别；固定项优先于普通模块排除，但不能绕过全局禁用。","flow":"构建候选 → 全局禁用 → 模块默认类别 → 用户排除 → pinned → 诊断计数。","ambiguity":"默认类别清单、pinned 命中缺价/不可靠类别时是失败还是允许 experimental 需定稿。","options":[{"label":"严格候选，pinned 也必须可精确计算","desc":"结果语义最干净。"},{"label":"pinned 可进入手动但不进入精确优化","desc":"兼顾探索与正确性。"},{"label":"pinned 覆盖所有限制","desc":"最灵活但会破坏全局安全策略。"}],"recommendation":"建议 pinned 可覆盖普通类别排除，但缺基础价值、全局禁用或不完整成本时不能进入精确解。","acceptance":"排除诊断各原因可求和；固定项冲突直接指出具体 item 和规则。","deps":"依赖 D-11 策略优先级和 C-04 类别范围。"},{"id":"C-11","cat":"仪式规划","priority":"阻塞","phase":"Phase 5","title":"求解算法、时限与 proven 的定义","modules":["仪式规划","作业服务"],"legacy":"目标是最多 5 件、严格字典序、稳定平局；可用枚举/DP/CP-SAT，但尚未选型。","flow":"候选过滤 → 建模固定项/重复/阈值 → 求最小成本 → 超额/购买数/id 平局 → optimality。","ambiguity":"何时同步、候选上限、超时后是否返回 not_proven 方案需要精确。","options":[{"label":"专用有界枚举/DP","desc":"小槽位问题可证明且易手算，需控制候选压缩。"},{"label":"CP-SAT","desc":"复用工具、扩展约束方便，但字典序和证明状态需谨慎。"},{"label":"启发式 Top-N 组合","desc":"快但不能声称精确最低成本。"}],"recommendation":"建议先以独立基准比较 DP 与 CP-SAT；无论选型，只有求解器证明最优才标 proven。","acceptance":"小规模穷举 oracle 与实现逐例一致；超时返回可行方案时明确 not_proven。","deps":"依赖候选上限、性能门槛和 Job Service。"},{"id":"C-12","cat":"仪式规划","priority":"重要","phase":"Phase 5","title":"下一方案的去重、数量与差异性","modules":["仪式规划"],"legacy":"设计允许稳定排序的备选解，但没有默认数量和“不同方案”的定义。","flow":"最优解 → 枚举后续解 → 按 item multiset 签名去重 → 显示成本/超额差异。","ambiguity":"只按数量组合不同、至少一个 item 不同，还是要求类别多样性；默认 N 未定。","options":[{"label":"按 item multiset 去重，固定 N","desc":"确定性强、容易理解。"},{"label":"按成本区间返回全部","desc":"规模不可控。"},{"label":"多样性采样","desc":"更有用但不是严格次优顺序。"}],"recommendation":"建议先返回严格排序的 5 个不同 multiset；多样性推荐另立视图。","acceptance":"相同输入备选顺序稳定，locale 与数据库行顺序不影响。","deps":"依赖 C-11 求解器与 result schema。"},{"id":"C-13","cat":"仪式规划","priority":"阻塞","phase":"Phase 5","title":"active 仪式数量、计时确认与后台通知","modules":["仪式规划","平台"],"legacy":"设计暂定每模式最多一个 active；应用未运行时提醒取决于后台方式。","flow":"Plan → 用户确认游戏已开始/实际时长 → active ritual → 本地通知 → 完成/取消。","ambiguity":"是否每模式一个、跨模式可同时 active；预计结束以规则还是游戏显示为准；通知是否要求 companion 常驻需决定。","options":[{"label":"每模式最多一个，实际游戏时间优先","desc":"允许 PVE/PVP/PVPS 各自记录；通知由可选 companion 承担。"},{"label":"全局只能一个","desc":"简单但可能不符实际多角色/模式。"},{"label":"允许任意多个","desc":"灵活，误重复和通知管理复杂。"}],"recommendation":"建议按模式最多一个，开始时要求用户确认游戏显示时长；无后台组件时只在应用打开时提醒。","acceptance":"重复 active 请求稳定拒绝；系统时钟/休眠后仍按 UTC 重新计算，不重复通知。","deps":"依赖 companion lifecycle、时区策略和规则证据。"},{"id":"C-14","cat":"仪式规划","priority":"阻塞","phase":"Phase 5","title":"奖励估值、ROI 与缺价记录的统计口径","modules":["仪式规划","经济服务"],"legacy":"设计要求缺奖励价仍计完成数但不进价格分母；尚未决定估值出口和估值时点。","flow":"完成仪式登记奖励 → 冻结完成时 economy evidence → 算总奖励值/净回报/ROI → 汇总。","ambiguity":"用完成时、登记时还是当前价格；商人/跳蚤/最高净收入；费用和机会成本如何计入需统一。","options":[{"label":"完成/登记时冻结最高完整净收入","desc":"最接近当时可实现价值；保存双出口证据。"},{"label":"查看统计时按当前价格重估","desc":"反映当前价值但历史 ROI 会变化。"},{"label":"只记录物品不自动估值","desc":"最保守，统计价值有限。"}],"recommendation":"建议登记时冻结双出口并默认最高完整净收入；另可提供“按当前价重估”非历史视图。","acceptance":"缺价记录的样本量、价格样本量和分母分别显示；旧 ROI 不因刷新改变。","deps":"依赖 E-06 卖出估值和历史结果冻结。"},{"id":"C-15","cat":"仪式规划","priority":"重要","phase":"Phase 5","title":"固定配方的证据状态、退役与本地编辑","modules":["仪式规划","数据中心"],"legacy":"设计定义 active/warning/retired、来源和最后验证时间，但未定谁能编辑和过期阈值。","flow":"规则包/本地审阅 → recipe version → 展示适用模式与警告 → 用户执行/记录。","ambiguity":"内置配方是否允许用户覆盖；社区争议信息是 warning 还是直接 retired 需决定。","options":[{"label":"内置只读 + 用户自建副本","desc":"证据链清晰，用户可实验。"},{"label":"直接编辑内置配方","desc":"方便但升级会冲突。"},{"label":"完全不允许自定义","desc":"最可控，无法记录新发现。"}],"recommendation":"建议内置版本化只读，允许本地自建/复制；用户配方永不冒充已验证。","acceptance":"升级不覆盖用户配方；retired 仍可查看历史但不能作为保证。","deps":"依赖规则来源、导入导出和 stale 政策。"},{"id":"C-16","cat":"仪式规划","priority":"阻塞","phase":"Phase 5","title":"计划分享、导入、模式/赛季与短码","modules":["仪式规划","导出服务","平台"],"legacy":"概念支持 JSON/Markdown 和可选短码；PVPS 是季节经济体，旧 generation 与规则可能失效。","flow":"导出 plan → 本地文件或短码 → 导入 → 重验 item/mode/rules/generation/slots → 创建新草稿。","ambiguity":"短码是纯本地编码还是联网服务；跨模式导入是否允许复制结构并重新定价；赛季重置如何处理需定稿。","options":[{"label":"仅本地 JSON/Markdown，跨模式显式克隆","desc":"无云依赖，重验清楚。"},{"label":"可逆本地压缩短码","desc":"便于分享但长度受限，不含价格证据。"},{"label":"云端短码服务","desc":"最方便，带来托管、隐私和失效治理。"}],"recommendation":"建议 v1 只做本地文件；跨模式/新赛季导入仅复制 item 结构，必须选择新规则并重新定价。","acceptance":"旧文件导入不沿用旧价格为当前事实；所有覆盖、owned 策略和警告完整展示。","deps":"依赖 Export Service、schema version 和网络产品范围。"},{"id":"G-01","cat":"迁移与发布","priority":"阻塞","phase":"Phase 0","title":"Phase 5/6 新模块与核心重构的先后关系","modules":["平台","仪式规划","物品识别"],"legacy":"当前路线是 Phase 5 Cultist、Phase 6 Scanner，且都依赖 Phase 1–4 的共享服务。","flow":"先完成数据/经济/作业/现有模块重组 → 再接新模块。","ambiguity":"是否允许在重构期间并行原型；原型能否进入主分支和生产 schema 需明确。","options":[{"label":"核心边界先完成，原型只离线验证","desc":"减少返工，交付新功能较晚。"},{"label":"Cultist 与 Phase 2 后并行","desc":"纯计算模块可早验证，但 API/schema 可能变。"},{"label":"两新模块立即并行生产开发","desc":"最快见功能，最可能固化未定边界。"}],"recommendation":"建议允许独立离线原型收集证据，但生产实现必须等依赖决策和相应 Phase 退出。","acceptance":"任何原型不写正式数据库、不创建兼容承诺；进入生产前重新过验收。","deps":"依赖本报告阻塞议题关闭状态。"},{"id":"G-02","cat":"迁移与发布","priority":"阻塞","phase":"Phase 0","title":"金样本的范围与差异容忍","modules":["全部模块","平台"],"legacy":"需求 1–4 各有大量测试和历史验收，但尚未形成跨模块统一 golden manifest。","flow":"冻结 fixture/输入/options → 旧实现结果 → 规范化 hash → 新实现比较 → 差异审批。","ambiguity":"哪些字段必须逐字节相同，时间/id/顺序如何规范化，已知 bug 是否保留需定稿。","options":[{"label":"语义 golden + 字段级允许清单","desc":"金额/选择/身份严格，非语义字段规范化；最实用。"},{"label":"完整 JSON hash 相同","desc":"最严格，随机 id/时间会造成噪声。"},{"label":"只跑现有单元测试","desc":"无法证明跨模块和入口等价。"}],"recommendation":"建议建立 golden manifest，明确 exact、set-equivalent、ignored 与 approved-difference 四类字段。","acceptance":"同一 fixture 在 CLI/Web/API 输出规范化后同 hash；任何新差异需要需求号。","deps":"依赖 Phase 0 工具和旧基线可运行性。"},{"id":"G-03","cat":"迁移与发布","priority":"阻塞","phase":"Phase 1","title":"JSON 与 SQLite 双读不一致的处置阈值","modules":["数据中心","平台"],"legacy":"Phase 1 要逐字段比较，但设计只说差异均已解释，没有自动放行规则。","flow":"同一请求旧 reader/new repository → compare → pass/warn/block → 记录差异。","ambiguity":"缺行、价格差、顺序差、翻译差分别何时阻止切换需要定义。","options":[{"label":"字段分级门禁","desc":"身份/金额/关系任何差异阻塞；展示顺序等按规范化比较。"},{"label":"只记录报告人工看","desc":"灵活但容易漏过高风险差异。"},{"label":"允许百分比误差","desc":"不适合整数 RUB 和离散关系。"}],"recommendation":"建议字段分级零容忍；只有明确批准的投影差异可放行。","acceptance":"故意注入 1 RUB、缺边和翻译顺序差，门禁分别给出正确严重级别。","deps":"依赖 G-02 golden 规范和导入规则。"},{"id":"G-04","cat":"迁移与发布","priority":"阻塞","phase":"Phase 1","title":"切换期间采用双写还是单写+投影","modules":["数据中心","平台"],"legacy":"旧版仍写 JSON/cache；目标最终写 SQLite。双写容易分叉，直接切换又影响回退。","flow":"写命令 → 旧/新存储策略 → 读取对照 → cutover → rollback。","ambiguity":"Phase 1–4 的用户设置、作业、保存结果分别何时切写，回滚后新数据如何保留需定稿。","options":[{"label":"单一权威写入 + 单向兼容投影","desc":"每阶段只有一个事实源，必要时生成旧格式；最可控。"},{"label":"旧新双写","desc":"回退方便，但部分失败和顺序导致分叉。"},{"label":"一次性全部切写","desc":"实现短，风险集中。"}],"recommendation":"建议按数据域逐步切换，始终只有一个权威写者；旧格式作为可重建投影，不做双权威。","acceptance":"任一写失败不会出现两边都自称成功；回滚步骤有实际演练。","deps":"依赖域级迁移顺序和 adapter 生命周期。"},{"id":"G-05","cat":"迁移与发布","priority":"重要","phase":"Phase 3","title":"兼容适配器与旧 API 的退役条件","modules":["平台","全部模块"],"legacy":"目标让旧 /api 和旧 JSON reader 在迁移期适配，但未定义退出指标。","flow":"兼容调用 → 记录使用/测试覆盖 → 发布弃用 → 移除代码与 fixture。","ambiguity":"按一个发布周期、所有内置入口迁完、还是零使用后移除；无遥测时如何判断需决定。","options":[{"label":"明确版本窗口 + 内置入口/测试清零","desc":"无需收集用户遥测，可审计。"},{"label":"永久保留","desc":"回退容易但维护债长期存在。"},{"label":"新路径完成即移除","desc":"代码干净但用户旧快捷方式可能中断。"}],"recommendation":"建议至少一个稳定发布周期，且仓库内无生产调用、旧契约测试可由适配层独立通过后再提移除。","acceptance":"移除前有发布说明、备份与回退版本；不通过隐性遥测判断。","deps":"依赖 P-07 API 窗口和发布版本策略。"},{"id":"G-06","cat":"迁移与发布","priority":"阻塞","phase":"Phase 1","title":"数据库恢复是整库回滚还是按域恢复","modules":["数据中心","平台"],"legacy":"自动备份可以恢复文件，但整库同时含共享事实、用户备注、扫描反馈和仪式历史。","flow":"用户选择备份 → 预检版本 → 停止写入 → 恢复 → integrity check → 重启服务。","ambiguity":"整库恢复会回退所有用户数据；按域恢复复杂且可能破坏外键，需要选择。","options":[{"label":"v1 只支持整库恢复","desc":"行为可靠，恢复前再备份当前库。"},{"label":"支持按域导入恢复","desc":"细粒度，但 schema 兼容与引用修复复杂。"},{"label":"只提供手工文件替换","desc":"实现少，用户风险大。"}],"recommendation":"建议 v1 整库恢复，恢复前自动保存当前库；用户内容可另用模块导出。","acceptance":"损坏/版本过新/空间不足均安全失败；恢复后 foreign_key_check 和 migration head 正常。","deps":"依赖 D-03 备份保留和进程停写。"},{"id":"G-07","cat":"迁移与发布","priority":"阻塞","phase":"Phase 7","title":"旧 JSON、缓存和 output 的退役/删除授权","modules":["数据中心","平台"],"legacy":"设计明确本文不授权删除，至少一个发布周期双读一致后另行计划。","flow":"识别旧文件 → 分类仍被读取/仅备份/可重建/用户导出 → 生成删除清单 → 用户单独授权。","ambiguity":"哪些属于用户结果不能自动删；是迁移后移动归档、保留只读还是永久删除需决定。","options":[{"label":"先标记只读并提供清单","desc":"最安全，用户确认后再选择归档或删除。"},{"label":"自动移动到备份目录","desc":"可恢复但仍是文件变动，需要明确授权。"},{"label":"Phase 7 自动清理","desc":"空间干净，但违反当前授权边界。"}],"recommendation":"建议 Phase 7 只生成精确清单和占用报告；任何移动/删除另行显式授权。","acceptance":"清单按绝对路径、hash、类别和恢复性展示；未知文件绝不纳入。","deps":"依赖兼容适配器是否完全退役。"},{"id":"G-08","cat":"迁移与发布","priority":"阻塞","phase":"Phase 0","title":"正式支持矩阵与性能门槛","modules":["平台","全部模块"],"legacy":"项目当前 Python 3.12+、Windows WebUI/启动器；Scanner 更依赖 Windows/DPI/GPU/捕获 API。","flow":"定义 OS/Python/浏览器/分辨率/硬件基线 → 各 Phase 验收 → 打包发布。","ambiguity":"是否只支持 Windows 10/11、哪些 DPI/多屏组合、无 GPU 识别是否必须可用，以及数据库/求解延迟门槛尚未定。","options":[{"label":"Windows 10/11 x64 为正式矩阵","desc":"符合当前使用场景；其他系统只保留核心 CLI 尽力支持。"},{"label":"跨平台全部正式支持","desc":"覆盖广，Scanner 与通知测试成本巨大。"},{"label":"只支持开发机环境","desc":"短期简单，无法形成可交付产品合同。"}],"recommendation":"建议核心服务/CLI 保持可移植，正式桌面/Scanner 验收限定 Windows 10/11 x64；性能门槛按低中高三档机器测量。","acceptance":"矩阵列出每项 capability 的支持/不支持，不把未测平台写成支持。","deps":"依赖 FTS、companion 技术栈和性能 SLO。"},{"id":"G-09","cat":"迁移与发布","priority":"阻塞","phase":"Cross-cutting","title":"发布门禁、功能开关、隐私与可访问性最低线","modules":["平台","全部模块"],"legacy":"当前需求包含双语、键盘、reduced motion、完整测试和浏览器验收；新数据库/Scanner/Cultist 增加隐私风险。","flow":"功能开发 → 单元/契约/golden/迁移/浏览器/Windows 实机 → feature flag → 发布。","ambiguity":"哪些检查阻止发布，实验功能是否可默认开，中文英文/CLI 是否允许后补必须明确。","options":[{"label":"高风险能力默认关闭，门禁齐全才启用","desc":"最符合 fail-closed；交付节奏较慢。"},{"label":"先发布实验版收集反馈","desc":"快，但不能以用户承担未定义数据/隐私风险。"},{"label":"仅主 WebUI 完成即可","desc":"会破坏既有入口等价和双语合同。"}],"recommendation":"建议把数据库迁移、金额公式、图片隐私、禁止输入模拟、双语输出和键盘可操作作为 CLI v1 阻塞门禁；WebUI 一致性留给 Future desktop，实验功能默认关闭。","acceptance":"每个 capability 有版本、开关、已通过证据和回退步骤；关闭新模块不影响需求 1–4。","deps":"依赖 acceptance matrix、发布记录和本报告决策状态。"}]</script>
+  <script>
+    (function () {
+      "use strict";
+      var issues = JSON.parse(document.getElementById("issue-data").textContent);
+      var storageKey = "tarkov-refactor-decision-agenda-v1";
+      /* 未列出的议题默认采用方案 1。这里仅记录确实需要采用其他方案的例外。 */
+      var defaultChoiceOverrides = {
+        "A-06": 2,
+        "A-07": 1,
+        "E-08": 2,
+        "L-04": 2,
+        "L-05": 1,
+        "C-10": 1,
+        "P-07": 2,
+        "G-05": 2,
+        "G-08": 2
+      };
+      var defaultReasonOverrides = {
+        "A-06": "首版没有主服务或伴随进程；未来桌面能力与 CLI 保持独立可选，避免现在为尚未实现的生命周期建立错误依赖。",
+        "P-07": "纯 CLI 新项目不提供 HTTP，也不在新包中建立旧 /api 兼容层；旧入口继续由冻结 legacy 子项目承担，避免把旧 WebState 边界带入 clean-room 实现。",
+        "P-09": "CLI v1 不监听 HTTP 端口。Future service 若获批准并选择 localhost HTTP，才应用随机会话令牌和严格 Host/Origin 校验。",
+        "S-04": "CLI v1 不注册热键。Future desktop 首版才使用可重绑显式热键，并避免拦截鼠标点击。",
+        "S-05": "CLI v1 只接收完整本地文件，不接收屏幕坐标。Future desktop 才使用带坐标空间标识的物理像素矩形。",
+        "S-06": "CLI v1 与游戏显示模式无关。Future desktop 首版只承诺窗口化/无边框，并重新核对外部政策。",
+        "S-07": "CLI v1 不创建显示器或 DPI 校准。Future desktop 才以环境 fingerprint 管理校准。",
+        "S-12": "CLI v1 不包含伴随进程。Future desktop 才在独立验证后交付可选组件。",
+        "S-13": "CLI v1 不注册全局热键。Future desktop 才提供首次设置和冲突测试。",
+        "S-14": "CLI v1 不创建窗口。Future desktop 才分离被动提示与交互搜索窗口。",
+        "S-15": "CLI v1 不显示覆盖层。Future desktop 才应用同位置替换和全局数量上限。",
+        "G-05": "新版从一开始就不创建旧 API 适配器，因此无需等待兼容窗口；这里的“移除”仅表示新项目没有该适配层，不授权删除 legacy 子项目或其数据。",
+        "G-08": "按用户指定范围，当前只在本机 Windows、Python 3.12.14 和主屏 2560×1440 下验收；未测试环境不声明支持。"
+      };
+      var state = {};
+      try { state = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch (_) { state = {}; }
+
+      var statusLabels = {
+        undecided: "待决策",
+        provisional: "暂定方向",
+        decided: "已确定",
+        deferred: "延期处理"
+      };
+      var categoryColors = {
+        "架构边界": "#173c5a",
+        "数据与数据中心": "#2d7568",
+        "共享经济服务": "#8a6531",
+        "配装工作台": "#435b8b",
+        "市场情报": "#8b4d66",
+        "平台与接口": "#5b6670",
+        "物品识别": "#66557a",
+        "仪式规划": "#9a552f",
+        "迁移与发布": "#486c4a"
+      };
+      var categoryLabels = {
+        "架构边界": "项目怎样分块",
+        "数据与数据中心": "数据与数据库",
+        "共享经济服务": "价格与购买路线",
+        "配装工作台": "配装功能",
+        "市场情报": "市场分析",
+        "平台与接口": "程序入口与后台任务",
+        "物品识别": "截图识别",
+        "仪式规划": "仪式规划",
+        "迁移与发布": "重构与上线步骤"
+      };
+      var priorityLabels = {
+        "阻塞": "先决定（会影响后续开发）",
+        "重要": "重要",
+        "一般": "一般"
+      };
+      var phaseLabels = {
+        "Phase 0": "开始重构前（Phase 0）",
+        "Phase 1": "建立数据库与导入旧数据（Phase 1）",
+        "Phase 2": "整理共享数据和价格能力（Phase 2）",
+        "Phase 3": "拆分主程序与后台任务（Phase 3）",
+        "Phase 4": "重组现有功能（Phase 4）",
+        "Phase 5": "开发仪式规划（Phase 5）",
+        "Phase 6": "开发物品识别（Phase 6）",
+        "Phase 7": "确认后清理旧结构（Phase 7）",
+        "Cross-cutting": "所有阶段都要遵守"
+      };
+      var glossaryTerms = [
+        { term: "模块", aliases: ["模块"], meaning: "把一组关系紧密的功能放在一起，并规定它只通过公开入口与其他功能合作。" },
+        { term: "依赖", aliases: ["依赖", "dependency"], meaning: "一段代码必须使用另一段代码才能工作；依赖过多会让修改互相牵连。" },
+        { term: "API", aliases: ["api"], meaning: "程序之间约定好的调用入口，可以理解成代码对外开放的菜单。" },
+        { term: "Application API", aliases: ["application api"], meaning: "Web 页面和命令行共同调用的业务入口，负责把一次用户操作交给正确模块。" },
+        { term: "DTO", aliases: ["dto"], meaning: "只用来传递数据的简单对象，不在里面放复杂业务逻辑。" },
+        { term: "DataContext", aliases: ["datacontext"], meaning: "一次计算使用的模式、物品资料版本、价格版本和玩家资料版本的组合。" },
+        { term: "Catalog", aliases: ["catalog"], meaning: "物品名称、类别、槽位、关系等相对稳定的基础资料。" },
+        { term: "Economy", aliases: ["economy"], meaning: "价格、商人购买、易货和出售收益等经济计算能力。" },
+        { term: "Progression", aliases: ["progression"], meaning: "玩家等级、商人等级、任务解锁等进度条件。" },
+        { term: "generation", aliases: ["generation"], meaning: "一次完整刷新并通过检查的价格数据批次；不同批次不能假装是同一时刻的数据。" },
+        { term: "revision", aliases: ["revision"], meaning: "某类资料发生变化后得到的新版本编号。" },
+        { term: "active", aliases: ["active"], meaning: "当前被系统选为默认使用的那一个版本或正在进行的记录。" },
+        { term: "SQLite", aliases: ["sqlite"], meaning: "保存在本机单个文件中的轻量数据库，Python 可以直接使用。" },
+        { term: "schema", aliases: ["schema"], meaning: "数据库或导出文件的结构规则，例如有哪些表、字段和字段类型。" },
+        { term: "migration", aliases: ["migration", "迁移"], meaning: "把旧数据或旧结构安全地转换成新结构的过程。" },
+        { term: "staging", aliases: ["staging"], meaning: "新数据正式生效前的临时检查区；检查失败时不会污染当前数据。" },
+        { term: "repository", aliases: ["repository"], meaning: "集中负责读取和保存某类数据的代码入口。" },
+        { term: "事务", aliases: ["事务", "transaction"], meaning: "一组数据库修改要么全部成功，要么全部撤销，避免只改了一半。" },
+        { term: "WAL", aliases: ["wal"], meaning: "SQLite 的一种记录方式，可让读取和写入更少互相阻塞。" },
+        { term: "FTS5", aliases: ["fts5", "fts"], meaning: "SQLite 的快速全文搜索功能，用于更快地搜索物品名称和别名。" },
+        { term: "hash", aliases: ["hash"], meaning: "根据内容计算出的短指纹，用来判断文件或数据是否完全相同。" },
+        { term: "cache", aliases: ["cache", "缓存"], meaning: "为了加快速度而暂时保存的可重新生成数据。" },
+        { term: "stale", aliases: ["stale"], meaning: "数据已经超过约定的新鲜度，仍可查看但可能不适合继续计算。" },
+        { term: "Job Service", aliases: ["job service", "job"], meaning: "统一管理耗时任务的开始、进度、取消、超时和结果保存。" },
+        { term: "token", aliases: ["token"], meaning: "用于找到某次任务或结果的临时凭证，不等同于用户密码。" },
+        { term: "artifact", aliases: ["artifact"], meaning: "任务生成的文件，例如 JSON、CSV、诊断包或图片。" },
+        { term: "TTL", aliases: ["ttl"], meaning: "记录或文件在自动过期前可以保留多长时间。" },
+        { term: "幂等", aliases: ["幂等", "idempot"], meaning: "同一个请求意外执行多次，最终效果仍与执行一次相同。" },
+        { term: "OCR", aliases: ["ocr"], meaning: "从截图中识别文字的技术。" },
+        { term: "DPI", aliases: ["dpi"], meaning: "Windows 显示缩放相关参数，会影响截图坐标和界面大小。" },
+        { term: "ROI", aliases: ["roi"], meaning: "回报率，通常表示净收益相对于投入成本的比例。" },
+        { term: "CP-SAT", aliases: ["cp-sat"], meaning: "一种在大量限制条件中寻找最佳组合的求解器。" },
+        { term: "golden / 金样本", aliases: ["golden", "金样本"], meaning: "提前确认正确输入和结果，用来比较重构前后是否保持一致。" },
+        { term: "feature flag", aliases: ["feature flag", "功能开关"], meaning: "不删除代码就能暂时关闭某项新功能的开关。" },
+        { term: "CLI", aliases: ["cli"], meaning: "通过命令行使用项目的入口。" },
+        { term: "WebUI", aliases: ["webui"], meaning: "通过浏览器页面使用项目的入口。" },
+        { term: "localStorage", aliases: ["localstorage"], meaning: "浏览器保存在本机的少量数据；换浏览器或清理浏览器数据后可能丢失。" },
+        { term: "adapter / 适配器", aliases: ["adapter", "适配器"], meaning: "把旧接口或外部数据转换成项目内部统一格式的连接层。" },
+        { term: "projection / 投影", aliases: ["projection", "投影"], meaning: "从完整业务数据中整理出的展示或兼容格式，可重新生成。" },
+        { term: "port / 端口", aliases: ["ports", "port", "端口"], meaning: "模块公开给其他模块使用的稳定接口，不是网络端口时可理解为“允许进入的门”。" },
+        { term: "partial", aliases: ["partial"], meaning: "只完成了一部分的结果；通常可以查看，但不能当成完整精确答案。" },
+        { term: "fixture", aliases: ["fixture"], meaning: "为了重复测试而固定准备的一小组输入数据。" },
+        { term: "profile", aliases: ["profile"], meaning: "一套玩家资料，例如等级、商人进度、模式和个人设置。" },
+        { term: "SLO", aliases: ["slo"], meaning: "对速度或稳定性的明确目标，例如 95% 的识别要在 2 秒内完成。" },
+        { term: "WebState", aliases: ["webstate"], meaning: "旧版集中保存和协调大量页面状态的对象；它承担太多责任，是本次拆分重点。" },
+        { term: "pinned / 固定项", aliases: ["pinned"], meaning: "用户明确要求方案必须包含的物品或条件。" },
+        { term: "companion / 伴随进程", aliases: ["companion", "伴随进程"], meaning: "与主程序配合运行的小程序，负责全局快捷键、截图、浮窗或后台提醒。" },
+        { term: "overlay / 覆盖层", aliases: ["overlay", "覆盖层"], meaning: "显示在游戏画面上方的小型结果浮窗。" },
+        { term: "tooltip", aliases: ["tooltip"], meaning: "鼠标停留时出现的简短说明或结果浮窗。" },
+        { term: "payload", aliases: ["payload"], meaning: "一次请求实际携带的数据内容。" },
+        { term: "snapshot / 快照", aliases: ["snapshot", "快照"], meaning: "把某一时刻使用的数据完整记录下来，保证以后能解释当时的结果。" },
+        { term: "UTC", aliases: ["utc"], meaning: "统一的世界时间标准，用来避免时区和夏令时造成时间比较错误。" },
+        { term: "multiset", aliases: ["multiset"], meaning: "允许同一物品重复出现的物品加数量组合；排列顺序不同仍视为同一组合。" },
+        { term: "proven / not_proven", aliases: ["proven", "not_proven", "optimality"], meaning: "proven 表示算法已证明没有更好的方案；not_proven 表示目前方案可用，但可能还存在更优方案。" },
+        { term: "buyLimit", aliases: ["buylimit"], meaning: "商人在一次刷新周期内允许玩家购买的最大数量。" },
+        { term: "CI", aliases: ["ci"], meaning: "每次代码变更后自动运行检查和测试的流程。" },
+        { term: "DP / 动态规划", aliases: ["dp", "动态规划"], meaning: "把大问题拆成可重复的小问题并保存中间答案的一类算法。" },
+        { term: "locale", aliases: ["locale"], meaning: "界面使用的语言和地区设置。" },
+        { term: "fallback / 降级", aliases: ["fallback", "降级"], meaning: "首选功能不可用时，改用能力较弱但仍安全可用的方法。" },
+        { term: "ruleset / 规则集", aliases: ["ruleset", "规则集"], meaning: "同一版本下的一整套计算规则。" },
+        { term: "fail-closed", aliases: ["fail-closed"], meaning: "遇到不确定或错误时默认停止高风险操作，而不是猜测后继续。" }
+      ];
+      var plainIssueCopy = {
+        "A-01": ["怎样防止大模块重新缠在一起", "重构后需要有一条真正能执行的规则，限制一个模块随意调用另一个模块的内部代码。这里是在选择自动检查、只靠人工约定，还是把模块拆得更独立。"],
+        "A-02": ["一个模块完成工作后，怎样让其他模块知道", "有些操作只要立即读取结果，有些变化还要通知缓存、历史记录等其他部分。这里要决定是直接调用，还是在重要变化发生后广播一条系统消息。"],
+        "A-03": ["每次计算要带上哪些数据版本", "一次计算可能同时使用游戏模式、物品资料、价格和玩家资料。需要规定哪些操作必须明确写出这些版本，避免一次结果混用新旧数据。"],
+        "A-04": ["旧结果过期后，用户还能做什么", "价格或规则更新后，旧方案不应悄悄变成新结果。这里要决定旧结果只能查看，还是可以用新价格重新计算并生成一个新版本。"],
+        "A-05": ["一个按钮对应完整任务，还是许多小步骤", "如果入口太大，主程序会再次变成什么都管；如果入口太碎，页面要自己拼接大量步骤。这里要确定合适的功能调用大小。"],
+        "A-06": ["主程序和截图识别小程序怎样一起启动和退出", "截图识别需要一个能监听快捷键和显示浮窗的小程序。这里要决定由谁启动谁、主程序关闭后它是否退出，以及能否单独运行。"],
+        "A-07": ["玩家资料和全局设置由谁统一保存", "等级、商人解锁、语言和模式会被多个功能使用。必须指定唯一保存位置，避免不同模块各存一份并逐渐不一致。"],
+        "A-08": ["模块之间只传物品编号，还是连同整份资料一起传", "从识别或市场页面把物品送到配装、仪式模块时，需要决定只传物品编号，还是也带上当时看到的价格和结果。"],
+        "D-01": ["数据库固定放一处，还是允许多个位置", "需要决定项目是否只使用一个固定数据库，还是允许便携目录、多个玩家数据库或自定义路径。选项会直接影响备份、切换和故障排查难度。"],
+        "D-02": ["多个命令同时使用数据库时，谁可以写入", "用户可能同时打开两个终端命令。这里要规定所有写入都先取得同一把跨进程锁，避免互相抢锁或只写成功一半。"],
+        "D-03": ["升级数据库前什么时候备份、留几份", "数据库结构升级失败时必须能恢复。需要确定哪些升级会自动备份、保留多少份，以及磁盘空间不足时是否停止升级。"],
+        "D-04": ["怎样把旧 JSON 导入新数据库且不重复", "旧文件中可能有同一物品的不同版本。这里要决定冲突时相信哪个来源，并保证重复运行导入不会产生重复记录。"],
+        "D-05": ["一批新数据至少包含哪些内容才算可用", "一次刷新可能只有部分文件成功。需要列出物品、价格、任务、翻译等资料中哪些缺失就必须拒绝发布，哪些可以沿用旧版本。"],
+        "D-06": ["物品资料更新和价格更新要不要绑在一起", "同一次网络请求可能同时带回物品结构和价格。这里要决定它们必须一起生效，还是可以分别更新并保留各自的版本号。"],
+        "D-07": ["各种数据多旧时要提醒或拒绝计算", "物品规则、市场价格和识别资源的更新频率不同。需要分别规定超过多久算过期，以及过期后是提示、要求确认还是禁止计算。"],
+        "D-08": ["旧价格、旧任务结果和旧数据版本保留多久", "长期保存所有历史会占空间，删得太早又无法查看或解释旧结果。这里要给不同数据类型设定保留时间和清理规则。"],
+        "D-09": ["两个物品名字或 OCR 读法冲突时选谁", "不同物品可能有相同简称，截图文字也可能被识别成多个候选。需要规定何时自动选择、何时要求用户确认，以及别名由谁维护。"],
+        "D-10": ["电脑不能使用快速全文搜索时怎么办", "FTS5 能加快物品搜索，但某些环境可能没有。这里要决定改用较慢的普通搜索，还是把缺少该能力视为无法运行。"],
+        "D-11": ["禁用、排除、收藏和固定物品同时出现时听谁的", "同一物品可能既被全局禁用，又被某个方案固定选择。需要给这些规则排出明确优先级，避免不同功能给出相反结果。"],
+        "E-01": ["每个功能可以使用哪一种价格", "市场最低价、平均价、商人价和完整获得成本用途不同。这里要限定各功能允许使用的价格类型，避免用户以为两个数字含义相同。"],
+        "E-02": ["价格路线缺了一部分时，哪些功能还能使用", "如果系统只算出了部分购买或易货路线，有些页面可以显示警告继续看，有些精确优化则不应使用。这里要逐类规定。"],
+        "E-03": ["商人限购数量是每次计算独立算，还是多个计算共享", "商人的购买上限可能同时被多个方案使用。需要决定每次试算都从完整额度开始，还是在同一计划中共同消耗额度。"],
+        "E-04": ["算过的价格路线要不要保存", "保存路线能让旧结果更容易解释，但会增加数据库体积和过期处理。这里要决定保存全部、只保存结果证据，还是每次重新计算。"],
+        "E-05": ["手续费公式从哪里来、变化后怎样区分", "市场手续费会影响利润排名。需要指定公式的可靠来源，并在公式变化时保存版本，让旧结果仍能说明当时怎样计算。"],
+        "E-06": ["卖出物品时默认选择哪个出口", "物品可能卖给商人或跳蚤市场。这里要决定默认比较净收入还是固定使用某个出口，以及收入相同时怎样排序。"],
+        "E-07": ["同一批价格允许相差多少时间", "一次计算使用的多个报价并非完全同时取得。需要规定时间差多大仍可视为同一批数据，超过后是警告还是拒绝。"],
+        "E-08": ["历史价格怎样与当前价格版本对应", "图表中的历史点和当前计算价格来源不同。这里要规定如何关联，避免把旧历史误认为当前刷新中的精确报价。"],
+        "E-09": ["价格获取路线最多展开多深、返回多少内容", "易货和制作路线可能不断嵌套。需要限制计算深度和返回数量，同时说明截断后结果是否还算完整。"],
+        "E-10": ["玩家没有填写等级等资料时，新功能怎么处理", "商人等级和任务状态会影响可用路线。需要决定资料缺失时采用保守默认、要求填写，还是允许用户临时假设。"],
+        "L-01": ["武器配装和头部装备要共用一套内部模型吗", "两者都会处理槽位和冲突，但规则复杂度不同。这里要决定共用一个大模型，还是共享基础规则并保留各自流程。"],
+        "L-02": ["从零配装时，默认把武器本体当作已有还是要购买", "用户选择一把武器开始优化时，武器本体是否计入成本会显著改变结果。这里要确定默认行为和页面提示。"],
+        "L-03": ["保存后的配装方案能否被直接改写", "价格更新后如果直接覆盖旧方案，就无法知道当时的成本。这里要决定保存结果保持原样，还是自动更新，并怎样创建新版本。"],
+        "L-04": ["官方默认预设更新后，旧方案怎么办", "游戏更新可能改变官方预设。需要决定旧方案继续使用当时版本、自动升级，还是提示用户重新载入。"],
+        "L-05": ["增量改装里的“锁定”到底锁住什么", "锁定可能表示不能拆除零件、不能改变某个槽位，或必须保留整条安装路径。这里要给用户一个明确且一致的含义。"],
+        "L-06": ["拆下零件的价值按什么时候的价格计算", "增量改装可能把拆下零件的出售价值抵扣成本。需要决定用开始计算时、完成时还是当前价格，并保证旧结果不会变化。"],
+        "L-07": ["必选、禁用、临时排除和结构冲突同时出现时听谁的", "多个限制可能互相矛盾。这里要规定哪个规则优先，以及无法满足时应直接报错还是自动忽略某个条件。"],
+        "L-08": ["耗时的敏感性分析中断后能否继续", "长时间分析可能被取消、关闭页面或程序重启。需要决定已完成的部分保存多久，能否继续，以及继续时是否允许换价格。"],
+        "L-09": ["配装计算最多可以让用户等多久", "需要给普通配装和批量分析设定可接受等待时间。超过时限后要决定返回目前最好结果、继续后台运行，还是直接失败。"],
+        "L-10": ["要给多少个备选方案，以及怎样判断重复", "只给一个最佳方案不方便比较，给太多又难以阅读。这里要规定默认数量、差异标准和稳定排序方式。"],
+        "M-01": ["三个市场功能是否共用一次价格刷新", "市场雷达、三模式比较和差价速查都需要价格。这里要决定它们共享一批数据，还是各自刷新并显示不同的更新时间。"],
+        "M-02": ["历史价格多久记录一次、保留多久", "记录太密会快速增大数据库，太疏则看不出变化。需要确定采样频率、旧数据压缩方式和保留期限。"],
+        "M-03": ["三个模式缺少一个时，是继续显示还是停止", "三模式比较有时只能取得其中两个模式的数据。这里要决定显示部分结果并明确缺失，还是必须等三者齐全。"],
+        "M-04": ["三个模式的价格时间最多可以相差多久", "三个模式可能在不同时间刷新。需要规定时间差多大仍适合比较，避免把时间差造成的变化误认为模式差异。"],
+        "M-05": ["筛选条件和分类选择要记在哪里、记多久", "用户可能希望下次打开仍保留筛选，也可能不希望一个页面的选择影响另一个页面。这里要确定保存范围。"],
+        "M-06": ["市场排名公式允许用户调整多少", "完全固定的排名简单但不一定适合每个人；开放太多参数又难以解释。这里要决定哪些权重可以调，哪些核心规则保持固定。"],
+        "M-07": ["情报中心手续费折扣从哪里读取、影响哪些功能", "手续费折扣属于玩家资料，却会改变多个市场结果。需要指定唯一来源，并说明修改后哪些旧结果必须重新计算。"],
+        "M-08": ["固定配装跨模式比较时允许用户输入什么", "比较同一配装在不同模式下的成本时，需要规定是输入物品清单、已保存方案还是完整结果，以及缺少物品时怎样处理。"],
+        "M-09": ["重新打开旧市场分析时，显示原结果还是自动刷新", "旧分析有历史价值，但自动换成当前价格更方便。这里要决定默认行为，并防止用户误以为旧数字仍是当前价格。"],
+        "P-01": ["同时最多运行多少个耗时任务", "批量分析、刷新和求解可能一起占用 CPU、网络和数据库。需要设置总上限和每类任务上限，避免电脑被拖慢。"],
+        "P-02": ["启动同类新任务时，旧任务要不要自动作废", "用户连续点击刷新或调整条件后重算，旧任务可能已经没有意义。这里要决定自动取消、允许并存还是只保留最新结果。"],
+        "P-03": ["任务取消或超时后，已算出的部分能不能看", "部分结果可能仍有参考价值，也可能因缺少完整检查而误导。需要逐类规定能否显示，以及必须带什么警告。"],
+        "P-04": ["任务记录、结果凭证和导出文件保留多久", "后台任务会产生状态、临时访问凭证和文件。需要分别规定过期时间，避免无限积累或过早失效。"],
+        "P-05": ["所有耗时任务怎样统一显示进度", "不同功能现在可能用不同的状态文字和百分比。这里要统一开始、运行、取消、失败和完成的含义，让页面和命令行一致。"],
+        "P-06": ["错误信息要给用户看多少技术细节", "错误太简单无法排查，直接显示内部异常又难懂并可能泄露路径。需要区分普通提示和可导出的诊断详情。"],
+        "P-07": ["旧版接口还要保留多久", "重构后旧页面或脚本可能仍调用旧接口。这里要决定兼容几个版本、如何提醒，以及满足什么条件后才能移除。"],
+        "P-08": ["用户重复点击或网络重试时，怎样避免执行两次", "保存、启动任务等操作可能因重复点击而重复执行。需要给同一次请求一个识别方式，使重复请求返回同一结果。"],
+        "P-09": ["只有本机能访问的网页服务还要怎样防护", "本地网页服务仍可能被其他网页尝试调用。这里要决定是否使用临时密钥、限制来源，并确保不会意外开放到局域网。"],
+        "P-10": ["日志记录什么、保存多久，怎样保护隐私", "日志要足够排错，但截图路径、玩家资料和价格查询可能包含隐私。需要规定遮盖内容、保留期和用户导出方式。"],
+        "P-11": ["导出文件放哪里，重名时怎么办", "不同模块都会导出文件。这里要统一默认目录、重名处理、是否覆盖，以及如何记录文件确实写成功。"],
+        "S-01": ["第一版截图识别主要靠什么方法", "可以识别文字、图标，或同时使用两者。这里要选择第一版的主路线，决定准确率、开发量和对不同界面的适应能力。"],
+        "S-02": ["第一版要识别哪些语言", "支持更多语言会增加文字样本和测试量。需要明确第一版只支持中文、英文，还是同时支持更多游戏语言。"],
+        "S-03": ["识别所需的图标和模板怎样制作、更新", "识别资源会随游戏更新而变化。需要决定由项目生成、随版本发布，还是允许用户本地更新，并怎样验证资源没有损坏。"],
+        "S-04": ["用户用什么动作触发截图，怎样避免误触", "全局快捷键可能和游戏或其他软件冲突。这里要确定按键方式、长按或组合键规则，以及连续触发的保护。"],
+        "S-05": ["截图坐标在不同分辨率和缩放下怎样换算", "游戏分辨率、窗口位置和 Windows 缩放都会改变截图区域。需要定义统一坐标规则，避免截到错误位置。"],
+        "S-06": ["支持哪些游戏显示模式，不支持时怎样提示", "全屏、无边框和窗口模式的截图方式不同。这里要列出正式支持范围，并在无法捕获时给出清楚的解决办法。"],
+        "S-07": ["屏幕校准在什么情况下要自动失效并重做", "用户调整分辨率、缩放或界面比例后，旧校准可能不再准确。需要决定用哪些条件识别变化并要求重新校准。"],
+        "S-08": ["识别结果多确定时可自动接受，何时让用户选择", "系统会给候选结果打分。需要设定自动采用、显示多个候选和完全找不到三种情况的分界线。"],
+        "S-09": ["用户纠正识别结果后，系统要不要记住", "保存纠正可以提高以后识别，但错误纠正也可能长期影响结果。这里要决定保存范围、撤销方式和生效时机。"],
+        "S-10": ["原始截图和裁剪图默认要不要保存", "截图最利于排错，但可能包含玩家信息，也会占用空间。需要决定默认不保存、短期保存还是由用户明确开启。"],
+        "S-11": ["用户导出故障诊断包时里面包含什么", "诊断包要帮助定位识别问题，同时不能偷偷带走完整截图或敏感路径。需要列出内容并让用户导出前看见。"],
+        "S-12": ["截图识别小程序怎样安装、更新和启动", "识别能力可能作为独立小程序运行。这里要决定随主程序安装还是单独安装、如何更新，以及启动失败时怎样恢复。"],
+        "S-13": ["默认快捷键是什么，冲突时怎么办", "需要选择尽量不与游戏冲突的默认键，并允许用户修改、检测占用和暂时停用。"],
+        "S-14": ["识别浮窗只能看，还是可以点进去搜索", "只读浮窗不抢游戏焦点，交互浮窗则能查看更多信息。这里要决定怎样切换，避免意外影响游戏操作。"],
+        "S-15": ["同时识别多个物品时，结果窗口怎样排列和消失", "连续扫描会产生多个结果。需要决定新结果覆盖旧结果、堆叠显示还是排队，并设置自动消失时间。"],
+        "S-16": ["识别结果默认显示哪些信息，多久必须返回", "需要确定浮窗首先展示名称、价格、利润还是路线，并设定用户能接受的识别等待时间和过期提示。"],
+        "C-01": ["仪式规则从哪里取得，怎样确认可信", "游戏内规则和社区资料可能冲突或过期。这里要指定主要来源、备用来源，以及每条规则怎样记录验证日期。"],
+        "C-02": ["规则资料过期后，还允许用户做什么", "过期规则仍可用于查看旧记录，但继续自动规划可能误导。需要决定允许查看、手工试算还是完全停止新计算。"],
+        "C-03": ["护符加成和小数舍入到底怎样算", "加成顺序和小数取整会改变能否达到奖励门槛。需要把公式、舍入时机和玩家技能影响写成可验证规则。"],
+        "C-04": ["武器等状态会变化的物品，基础价值取哪个值", "耐久、装弹和配件会让同名物品价值不同。这里要决定使用基础模板值、实际状态值，还是不允许这类物品进入精确计算。"],
+        "C-05": ["最多放几件、可否重复、单件最多几个", "仪式的槽位和重复规则会直接改变可选组合。需要根据可靠证据明确限制，并决定规则未知时怎样处理。"],
+        "C-06": ["用户怎样选择目标奖励档位", "用户可能想达到某个最低门槛，也可能只想控制预算。这里要决定按档位、具体数值还是两种方式都支持。"],
+        "C-07": ["用户已有的物品怎样登记，成本算零还是算机会成本", "库存中的物品虽然不用再购买，但使用它会放弃出售收益。这里要让用户选择按零成本、买入价或可卖价值计算。"],
+        "C-08": ["手工修改价格影响当前方案还是以后所有方案", "用户可能知道某个物品的实际价格。需要决定修改只用于一次试算、当前会话，还是长期保存，并清楚标记为手工数据。"],
+        "C-09": ["自动找最低成本方案时默认采用哪种价格", "最低挂单、平均价和完整获得成本会给出不同方案。这里要选默认价格，并说明其他价格模式只是分析还是正式结果。"],
+        "C-10": ["固定物品、排除项和禁用规则冲突时听谁的", "用户固定的物品可能同时被默认排除或全局禁用。需要规定哪些限制可以被固定选择覆盖，哪些绝不能绕过。"],
+        "C-11": ["用哪种算法求解，超时后能否声称是最优", "不同算法速度和证明能力不同。这里要决定采用哪一种，以及只有满足什么条件才能向用户显示“已经找到最低成本”。"],
+        "C-12": ["备选方案给几个，怎样算不同", "多个方案可能只是同样物品的排列顺序不同。需要决定默认给几个，并按物品和数量去重还是强调类别多样性。"],
+        "C-13": ["可同时进行几个仪式，什么时候提醒", "需要决定每个游戏模式能否各有一个进行中的仪式、结束时间听游戏显示还是规则估算，以及程序关闭时是否仍提醒。"],
+        "C-14": ["奖励价值和回报率按哪个时点、哪种卖价计算", "历史统计必须固定估值时点和卖出方式，否则旧回报率会随着价格刷新变化。还要说明缺少价格的记录怎样计数。"],
+        "C-15": ["固定配方如何标记可信度、过期和用户修改", "内置配方可能被证实、警告或废弃。这里要决定用户能否直接修改，还是复制成自己的版本，并保持来源清楚。"],
+        "C-16": ["方案怎样导出分享，跨模式或新赛季导入怎么办", "分享文件不能把旧价格当成当前事实。需要决定第一版只用本地文件还是提供短码，以及跨模式导入时哪些内容必须重算。"],
+        "G-01": ["先整理旧项目，还是同时开发两个新模块", "截图识别和仪式规划都依赖新的数据库与共享服务。这里要决定只做独立原型，还是在底层规则未定时就并行开发正式功能。"],
+        "G-02": ["用哪些固定例子证明重构前后结果相同", "重构不能只看测试有没有报错，还要用一组确认过的输入和结果逐项比较。这里要规定哪些字段必须完全一致。"],
+        "G-03": ["旧 JSON 和新数据库读出的内容不一致时怎么办", "迁移期间会同时读取旧文件和新数据库进行比较。需要规定哪些差异必须停止切换，哪些只是显示顺序不同可以接受。"],
+        "G-04": ["迁移期间只写一个地方，还是新旧两边都写", "同时写旧文件和新数据库看似方便回退，却可能一边成功一边失败。这里要选择唯一写入位置和兼容旧格式的方法。"],
+        "G-05": ["什么时候可以删除旧接口和临时兼容代码", "兼容代码保留太久会增加维护量，删太早会破坏旧入口。需要设定明确期限和删除前必须满足的检查。"],
+        "G-06": ["恢复备份时恢复整个数据库，还是只恢复一部分", "整库恢复简单可靠，但会连同用户备注一起回退；只恢复部分更灵活，却容易破坏数据关系。这里要确定第一版范围。"],
+        "G-07": ["旧 JSON、缓存和输出文件什么时候可以清理", "旧文件中可能混有用户结果和可重新生成的缓存。这里只确定未来清理流程，不代表现在授权删除任何文件。"],
+        "G-08": ["正式支持哪些系统、屏幕和硬件，速度要达到什么水平", "需要明确承诺在哪些 Windows 版本、分辨率、缩放和硬件上可用，并给搜索、求解和识别设定等待时间目标。"],
+        "G-09": ["哪些检查没通过就绝不能发布", "数据库安全、计算结果、截图隐私、中文界面和键盘操作等要求需要分级。这里要决定哪些属于发布前必须通过的底线。"]
+      };
+
+      function make(tag, className, textValue) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (textValue !== undefined) node.textContent = textValue;
+        return node;
+      }
+      function saveState() {
+        try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (_) {}
+        updateMetrics();
+      }
+      function current(id) {
+        if (!state[id]) state[id] = { status: "undecided", choice: "", notes: "", updatedAt: "" };
+        return state[id];
+      }
+      function touch(id) {
+        current(id).updatedAt = new Date().toISOString();
+        saveState();
+      }
+      function statusClass(priority) {
+        if (priority === "阻塞") return "blocker";
+        if (priority === "重要") return "important";
+        return "";
+      }
+      function addTag(root, textValue, extra) {
+        root.appendChild(make("span", "tag" + (extra ? " " + extra : ""), textValue));
+      }
+      function plainCopy(issue) {
+        return plainIssueCopy[issue.id] || [issue.title, issue.ambiguity];
+      }
+      function defaultChoiceIndex(issue) {
+        return Object.prototype.hasOwnProperty.call(defaultChoiceOverrides, issue.id)
+          ? defaultChoiceOverrides[issue.id]
+          : 0;
+      }
+      function defaultReason(issue) {
+        return defaultReasonOverrides[issue.id] || issue.recommendation;
+      }
+      function issueTerms(issue) {
+        var haystack = [
+          issue.title, issue.ambiguity, issue.recommendation
+        ].concat(issue.options.map(function (option) { return option.label + " " + option.desc; })).join(" ").toLowerCase();
+        return glossaryTerms.filter(function (entry) {
+          return entry.aliases.some(function (alias) {
+            var needle = alias.toLowerCase();
+            if (/^[a-z0-9_-]+$/.test(needle)) {
+              var escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+              return new RegExp("(^|[^a-z0-9_-])" + escaped + "(?=$|[^a-z0-9_-])").test(haystack);
+            }
+            return haystack.indexOf(needle) >= 0;
+          });
+        });
+      }
+      function appendTermList(root, terms) {
+        var list = make("dl");
+        terms.forEach(function (entry) {
+          list.appendChild(make("dt", "", entry.term));
+          list.appendChild(make("dd", "", entry.meaning));
+        });
+        root.appendChild(list);
+      }
+      var glossaryRoot = document.getElementById("glossary-grid");
+      glossaryTerms.forEach(function (entry) {
+        var item = make("div", "glossary-item");
+        item.appendChild(make("dt", "", entry.term));
+        item.appendChild(make("dd", "", entry.meaning));
+        glossaryRoot.appendChild(item);
+      });
+      function card(issue) {
+        var plain = plainCopy(issue);
+        var saved = current(issue.id);
+        var details = make("details", "issue");
+        details.dataset.id = issue.id;
+        details.dataset.category = issue.cat;
+        details.dataset.priority = issue.priority;
+        details.dataset.phase = issue.phase;
+        details.dataset.status = saved.status || "undecided";
+        details.dataset.modules = issue.modules.join(" ");
+        details.dataset.search = [
+          issue.id, issue.cat, issue.priority, issue.phase, issue.title, issue.modules.join(" "),
+          plain[0], plain[1], issue.legacy, issue.flow, issue.ambiguity, issue.recommendation, issue.acceptance, issue.deps
+        ].concat(issue.options.map(function (o) { return o.label + " " + o.desc; })).join(" ").toLowerCase();
+
+        var summary = make("summary");
+        var id = make("span", "issue-id", issue.id);
+        id.style.background = categoryColors[issue.cat] || "#173c5a";
+        summary.appendChild(id);
+        var title = make("div", "issue-title");
+        title.appendChild(make("strong", "", plain[0]));
+        title.appendChild(make("span", "technical-title", "原技术议题：" + issue.title));
+        var tags = make("div", "summary-tags");
+        var defaultIndex = defaultChoiceIndex(issue);
+        var defaultOption = issue.options[defaultIndex];
+        addTag(tags, categoryLabels[issue.cat] || issue.cat);
+        addTag(tags, priorityLabels[issue.priority] || issue.priority, statusClass(issue.priority));
+        addTag(tags, phaseLabels[issue.phase] || issue.phase);
+        addTag(tags, "默认：方案 " + (defaultIndex + 1));
+        issue.modules.forEach(function (moduleName) { addTag(tags, moduleName); });
+        var liveStatus = make("span", "tag issue-status" + (saved.status === "decided" ? " decided" : ""), statusLabels[saved.status] || statusLabels.undecided);
+        tags.appendChild(liveStatus);
+        title.appendChild(tags);
+        summary.appendChild(title);
+        summary.appendChild(make("span", "issue-caret", "›"));
+        details.appendChild(summary);
+
+        var body = make("div", "issue-body");
+        var plainSummary = make("div", "plain-summary");
+        plainSummary.appendChild(make("strong", "", "先用一句话理解"));
+        plainSummary.appendChild(document.createTextNode(plain[1]));
+        body.appendChild(plainSummary);
+
+        var matchedTerms = issueTerms(issue);
+        if (matchedTerms.length) {
+          var termStrip = make("div", "term-strip");
+          termStrip.appendChild(make("strong", "", "本议题中出现的术语"));
+          appendTermList(termStrip, matchedTerms);
+          body.appendChild(termStrip);
+        }
+
+        var panel = make("div", "decision-panel");
+        panel.appendChild(make("h4", "", "可以怎么选（选中只会记录，不会修改代码）"));
+        var options = make("div", "options");
+        var defaultInput = null;
+        issue.options.forEach(function (option, index) {
+          var label = make("label", "option" + (index === defaultIndex ? " default-option" : ""));
+          var input = make("input");
+          input.type = "radio";
+          input.name = "choice-" + issue.id;
+          input.value = String(index);
+          input.checked = saved.choice === String(index);
+          input.addEventListener("change", function () {
+            current(issue.id).choice = input.value;
+            touch(issue.id);
+          });
+          if (index === defaultIndex) defaultInput = input;
+          label.appendChild(input);
+          var copy = make("div");
+          copy.appendChild(make("small", "option-number", "方案 " + (index + 1) + (index === defaultIndex ? " · 默认建议" : "")));
+          copy.appendChild(make("b", "", option.label));
+          copy.appendChild(make("span", "", option.desc));
+          label.appendChild(copy);
+          options.appendChild(label);
+        });
+        panel.appendChild(options);
+        body.appendChild(panel);
+
+        var recommend = make("div", "recommend");
+        var recommendCopy = make("div", "recommend-copy");
+        recommendCopy.appendChild(make("strong", "", "默认建议：方案 " + (defaultIndex + 1) + " · " + defaultOption.label));
+        recommendCopy.appendChild(make("span", "", defaultReason(issue)));
+        recommend.appendChild(recommendCopy);
+        var applyDefault = make("button", "apply-default", "采用为暂定方向");
+        applyDefault.type = "button";
+        recommend.appendChild(applyDefault);
+        body.appendChild(recommend);
+
+        var technicalDetails = make("details", "technical-details");
+        technicalDetails.appendChild(make("summary", "", "给实现人员看的详细背景与验收条件"));
+        var technicalContent = make("div", "technical-details-content");
+        var contextGrid = make("div", "context-grid");
+        var legacy = make("div", "context");
+        legacy.appendChild(make("h4", "", "现在的项目是怎么做的"));
+        legacy.appendChild(make("p", "", issue.legacy));
+        contextGrid.appendChild(legacy);
+        var target = make("div", "context");
+        target.appendChild(make("h4", "", "会影响哪些部分、最迟何时决定"));
+        target.appendChild(make("p", "", issue.modules.join(" · ") + "；" + (phaseLabels[issue.phase] || issue.phase)));
+        contextGrid.appendChild(target);
+        technicalContent.appendChild(contextGrid);
+
+        var flow = make("div", "flowline", "这项功能经过的步骤  " + issue.flow);
+        technicalContent.appendChild(flow);
+        var question = make("div", "question");
+        question.appendChild(make("strong", "", "需要精确定下来的规则"));
+        question.appendChild(document.createTextNode(issue.ambiguity));
+        technicalContent.appendChild(question);
+
+        var evidence = make("div", "evidence");
+        var acceptance = make("div");
+        acceptance.appendChild(make("b", "", "以后怎样验证实现确实符合决定"));
+        acceptance.appendChild(document.createTextNode(issue.acceptance));
+        evidence.appendChild(acceptance);
+        var deps = make("div");
+        deps.appendChild(make("b", "", "这个选择还会影响什么"));
+        deps.appendChild(document.createTextNode(issue.deps));
+        evidence.appendChild(deps);
+        technicalContent.appendChild(evidence);
+        technicalDetails.appendChild(technicalContent);
+        body.appendChild(technicalDetails);
+
+        var review = make("div", "review-box");
+        var statusWrap = make("div", "status-wrap");
+        var statusLabel = make("label", "", "决策状态");
+        statusLabel.htmlFor = "status-" + issue.id;
+        statusWrap.appendChild(statusLabel);
+        var select = make("select");
+        select.id = "status-" + issue.id;
+        Object.keys(statusLabels).forEach(function (value) {
+          var option = make("option", "", statusLabels[value]);
+          option.value = value;
+          option.selected = saved.status === value;
+          select.appendChild(option);
+        });
+        select.addEventListener("change", function () {
+          current(issue.id).status = select.value;
+          details.dataset.status = select.value;
+          liveStatus.textContent = statusLabels[select.value];
+          liveStatus.classList.toggle("decided", select.value === "decided");
+          touch(issue.id);
+          applyFilters();
+        });
+        statusWrap.appendChild(select);
+        var timestamp = make("span", "saved-at", saved.updatedAt ? "上次修改 " + saved.updatedAt.replace("T", " ").slice(0, 19) : "尚未修改");
+        statusWrap.appendChild(timestamp);
+        review.appendChild(statusWrap);
+
+        function refreshDefaultButton() {
+          var usesDefault = current(issue.id).choice === String(defaultIndex);
+          applyDefault.disabled = usesDefault && current(issue.id).status === "provisional";
+          applyDefault.textContent = applyDefault.disabled ? "已采用默认建议" : "采用为暂定方向";
+        }
+        applyDefault.addEventListener("click", function () {
+          defaultInput.checked = true;
+          current(issue.id).choice = String(defaultIndex);
+          current(issue.id).status = "provisional";
+          select.value = "provisional";
+          details.dataset.status = "provisional";
+          liveStatus.textContent = statusLabels.provisional;
+          liveStatus.classList.remove("decided");
+          touch(issue.id);
+          timestamp.textContent = "上次修改 " + current(issue.id).updatedAt.replace("T", " ").slice(0, 19);
+          refreshDefaultButton();
+          applyFilters();
+        });
+        Array.prototype.forEach.call(options.querySelectorAll("input"), function (input) {
+          input.addEventListener("change", refreshDefaultButton);
+        });
+        select.addEventListener("change", refreshDefaultButton);
+        refreshDefaultButton();
+
+        var notes = make("div", "notes");
+        var notesLabel = make("label", "", "备注 / 批注");
+        notesLabel.htmlFor = "notes-" + issue.id;
+        notes.appendChild(notesLabel);
+        var textarea = make("textarea");
+        textarea.id = "notes-" + issue.id;
+        textarea.placeholder = "写下你的倾向、最终决定、例外条件、需补证材料或对说明的修订…";
+        textarea.value = saved.notes || "";
+        var timer = null;
+        textarea.addEventListener("input", function () {
+          current(issue.id).notes = textarea.value;
+          window.clearTimeout(timer);
+          timer = window.setTimeout(function () {
+            touch(issue.id);
+            timestamp.textContent = "上次修改 " + current(issue.id).updatedAt.replace("T", " ").slice(0, 19);
+          }, 250);
+          printNotes.textContent = textarea.value || "（无备注）";
+        });
+        notes.appendChild(textarea);
+        var printNotes = make("div", "print-notes", textarea.value || "（无备注）");
+        notes.appendChild(printNotes);
+        review.appendChild(notes);
+        body.appendChild(review);
+        details.appendChild(body);
+        return details;
+      }
+
+      var root = document.getElementById("issues");
+      issues.forEach(function (issue) { root.appendChild(card(issue)); });
+
+      function unique(field) {
+        return Array.from(new Set(issues.map(function (issue) { return issue[field]; })));
+      }
+      function fillSelect(id, values, labels) {
+        var select = document.getElementById(id);
+        values.forEach(function (value) {
+          var option = make("option", "", labels && labels[value] ? labels[value] : value);
+          option.value = value;
+          select.appendChild(option);
+        });
+      }
+      fillSelect("filter-category", unique("cat"), categoryLabels);
+      fillSelect("filter-priority", ["阻塞", "重要", "一般"], priorityLabels);
+      fillSelect("filter-phase", unique("phase"), phaseLabels);
+
+      var counts = {};
+      issues.forEach(function (issue) { counts[issue.cat] = (counts[issue.cat] || 0) + 1; });
+      var categoryNav = document.getElementById("category-nav");
+      Object.keys(counts).forEach(function (category) {
+        var link = make("a");
+        link.href = "#decision-agenda";
+        link.dataset.category = category;
+        link.appendChild(document.createTextNode(categoryLabels[category] || category));
+        link.appendChild(make("b", "", String(counts[category])));
+        link.addEventListener("click", function () {
+          document.getElementById("filter-category").value = category;
+          applyFilters();
+        });
+        categoryNav.appendChild(link);
+      });
+
+      var search = document.getElementById("search");
+      var filters = ["filter-category", "filter-priority", "filter-phase", "filter-status"];
+      search.addEventListener("input", applyFilters);
+      filters.forEach(function (id) { document.getElementById(id).addEventListener("change", applyFilters); });
+
+      function applyFilters() {
+        var query = search.value.trim().toLowerCase();
+        var category = document.getElementById("filter-category").value;
+        var priority = document.getElementById("filter-priority").value;
+        var phase = document.getElementById("filter-phase").value;
+        var status = document.getElementById("filter-status").value;
+        var visible = 0;
+        Array.prototype.forEach.call(root.children, function (node) {
+          var show = (!query || node.dataset.search.indexOf(query) >= 0) &&
+            (!category || node.dataset.category === category) &&
+            (!priority || node.dataset.priority === priority) &&
+            (!phase || node.dataset.phase === phase) &&
+            (!status || node.dataset.status === status);
+          node.classList.toggle("hidden", !show);
+          if (show) visible += 1;
+        });
+        document.getElementById("visible-count").textContent = "显示 " + visible + " / " + issues.length;
+        document.getElementById("empty").style.display = visible ? "none" : "block";
+      }
+
+      function updateMetrics() {
+        var decided = issues.filter(function (issue) { return current(issue.id).status === "decided"; }).length;
+        var blockers = issues.filter(function (issue) { return issue.priority === "阻塞"; }).length;
+        document.getElementById("metric-total").textContent = issues.length;
+        document.getElementById("metric-blockers").textContent = blockers;
+        document.getElementById("metric-decided").textContent = decided;
+        document.getElementById("side-decided").textContent = decided + " / " + issues.length;
+        document.getElementById("side-meter").style.width = (decided / issues.length * 100) + "%";
+      }
+      updateMetrics();
+      applyFilters();
+
+      document.getElementById("expand-visible").addEventListener("click", function () {
+        Array.prototype.forEach.call(root.children, function (node) { if (!node.classList.contains("hidden")) node.open = true; });
+      });
+      document.getElementById("collapse-all").addEventListener("click", function () {
+        Array.prototype.forEach.call(root.children, function (node) { node.open = false; });
+      });
+      document.getElementById("only-blockers").addEventListener("click", function () {
+        document.getElementById("filter-priority").value = "阻塞";
+        applyFilters();
+      });
+      document.getElementById("reset-filters").addEventListener("click", function () {
+        search.value = "";
+        filters.forEach(function (id) { document.getElementById(id).value = ""; });
+        applyFilters();
+      });
+      document.getElementById("jump-unresolved").addEventListener("click", function () {
+        var target = Array.prototype.find.call(root.children, function (node) {
+          return !node.classList.contains("hidden") && node.dataset.status === "undecided";
+        });
+        if (target) { target.open = true; target.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      });
+
+      function reviewPayload() {
+        return {
+          schemaVersion: 1,
+          report: "Tarkov Optimizer modular refactor decision agenda",
+          exportedAt: new Date().toISOString(),
+          sourceBaseline: "main@04b3a494373f301f087ef5efbc6614d70bb6bb53",
+          issues: issues.map(function (issue) {
+            var saved = current(issue.id);
+            return {
+              id: issue.id,
+              category: issue.cat,
+              priority: issue.priority,
+              phase: issue.phase,
+              title: issue.title,
+              defaultOptionIndex: defaultChoiceIndex(issue),
+              defaultOption: issue.options[defaultChoiceIndex(issue)].label,
+              recommendation: defaultReason(issue),
+              status: saved.status,
+              selectedOptionIndex: saved.choice === "" ? null : Number(saved.choice),
+              selectedOption: saved.choice === "" ? null : issue.options[Number(saved.choice)].label,
+              notes: saved.notes || "",
+              updatedAt: saved.updatedAt || null
+            };
+          })
+        };
+      }
+      function download(name, type, textValue) {
+        var blob = new Blob([textValue], { type: type });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = name;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+      document.getElementById("export-json").addEventListener("click", function () {
+        download("tarkov-refactor-decisions.json", "application/json;charset=utf-8", JSON.stringify(reviewPayload(), null, 2));
+      });
+      document.getElementById("export-md").addEventListener("click", function () {
+        var lines = [
+          "# Tarkov Optimizer 模块化重构决策记录",
+          "",
+          "- 导出时间：" + new Date().toISOString(),
+          "- 代码基线：main@04b3a494373f301f087ef5efbc6614d70bb6bb53",
+          ""
+        ];
+        issues.forEach(function (issue) {
+          var saved = current(issue.id);
+          var choice = saved.choice === "" ? "未选择" : issue.options[Number(saved.choice)].label;
+          var defaultIndex = defaultChoiceIndex(issue);
+          var plain = plainCopy(issue);
+          lines.push("## " + issue.id + " " + plain[0]);
+          lines.push("");
+          lines.push("- 原技术议题：" + issue.title);
+          lines.push("- 通俗说明：" + plain[1]);
+          lines.push("- 类别：" + (categoryLabels[issue.cat] || issue.cat) + "（原分类：" + issue.cat + "）");
+          lines.push("- 优先级：" + (priorityLabels[issue.priority] || issue.priority));
+          lines.push("- 阶段：" + (phaseLabels[issue.phase] || issue.phase));
+          lines.push("- 默认建议：方案 " + (defaultIndex + 1) + " · " + issue.options[defaultIndex].label);
+          lines.push("- 建议理由：" + defaultReason(issue));
+          lines.push("- 状态：" + statusLabels[saved.status || "undecided"]);
+          lines.push("- 选择：" + choice);
+          lines.push("");
+          lines.push("备注：");
+          lines.push(saved.notes ? saved.notes : "（无）");
+          lines.push("");
+        });
+        download("tarkov-refactor-decisions.md", "text/markdown;charset=utf-8", lines.join("\n"));
+      });
+      document.getElementById("print-report").addEventListener("click", function () { window.print(); });
+
+      var printOpenState = [];
+      window.addEventListener("beforeprint", function () {
+        printOpenState = Array.prototype.map.call(root.children, function (node) { return node.open; });
+        Array.prototype.forEach.call(root.children, function (node) { if (!node.classList.contains("hidden")) node.open = true; });
+      });
+      window.addEventListener("afterprint", function () {
+        Array.prototype.forEach.call(root.children, function (node, index) { node.open = Boolean(printOpenState[index]); });
+      });
+
+      function readingProgress() {
+        var doc = document.documentElement;
+        var range = doc.scrollHeight - doc.clientHeight;
+        document.getElementById("reading-progress").style.width = (range > 0 ? Math.min(100, doc.scrollTop / range * 100) : 0) + "%";
+      }
+      document.addEventListener("scroll", readingProgress, { passive: true });
+      readingProgress();
+    }());
+  </script>
+</body>
+</html>

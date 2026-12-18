@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "fixture_id": "M3-FLEA-RECOVERY-001",
+  "oracle": "hand_calculated_positive_advantage_allocation",
+  "allocation_order": ["advantage desc", "net recovery desc", "installation path asc", "item id asc"],
+  "removed_instances": [
+    {"instance_id": "r-a", "path": "root/a", "item_id": "part-a", "trader_rub": 10000, "flea_gross_rub": 20000, "flea_fee_rub": 2000, "flea_net_rub": 18000, "advantage_rub": 8000, "eligible": true},
+    {"instance_id": "r-b", "path": "root/b", "item_id": "part-b", "trader_rub": 20000, "flea_gross_rub": 30000, "flea_fee_rub": 2000, "flea_net_rub": 28000, "advantage_rub": 8000, "eligible": true},
+    {"instance_id": "r-c", "path": "root/c", "item_id": "part-c", "trader_rub": 12000, "flea_gross_rub": 12000, "flea_fee_rub": 2000, "flea_net_rub": 10000, "advantage_rub": -2000, "eligible": true},
+    {"instance_id": "r-d", "path": "root/d", "item_id": "part-d", "trader_rub": 7000, "flea_gross_rub": 19000, "flea_fee_rub": 1000, "flea_net_rub": 18000, "advantage_rub": 11000, "eligible": false, "ineligible_reason": "no_flea"},
+    {"instance_id": "r-e", "path": "root/e", "item_id": "part-e", "trader_rub": 9000, "flea_gross_rub": 21000, "flea_fee_rub": 1000, "flea_net_rub": 20000, "advantage_rub": 11000, "eligible": false, "ineligible_reason": "robust_24h_confidence_below_high"}
+  ],
+  "expected": {
+    "eligible_positive_order": ["r-b", "r-a"],
+    "limits": [
+      {"flea_resale_item_limit": 1, "flea_instances": ["r-b"], "trader_instances": ["r-a", "r-c", "r-d", "r-e"], "used_slots": 1, "recovery_net_rub": 66000},
+      {"flea_resale_item_limit": 2, "flea_instances": ["r-b", "r-a"], "trader_instances": ["r-c", "r-d", "r-e"], "used_slots": 2, "recovery_net_rub": 74000},
+      {"flea_resale_item_limit": 4, "flea_instances": ["r-b", "r-a"], "trader_instances": ["r-c", "r-d", "r-e"], "used_slots": 2, "recovery_net_rub": 74000}
+    ],
+    "fallbacks": [
+      {"instance_id": "r-c", "source": "trader", "reason": "flea_not_better", "consumes_slot": false},
+      {"instance_id": "r-d", "source": "trader", "reason": "no_flea", "consumes_slot": false},
+      {"instance_id": "r-e", "source": "trader", "reason": "robust_24h_confidence_below_high", "consumes_slot": false}
+    ]
+  }
+}

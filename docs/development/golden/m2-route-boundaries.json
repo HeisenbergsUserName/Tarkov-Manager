@@ -1,0 +1,73 @@
+{
+  "id": "GOLDEN-M2-ROUTE-001",
+  "requirements": ["R1-FR-001", "R1-FR-002", "R1-FR-003", "R7-FR-002"],
+  "description": "Hand-derived route boundaries for missing prices, cycles, shared limits and profile isolation.",
+  "cases": [
+    {
+      "name": "missing_leaf_is_not_zero",
+      "mode": "pve",
+      "request": {"itemId": "parent", "quantity": 1},
+      "routes": [
+        {
+          "kind": "barter",
+          "outputQuantity": 1,
+          "requirements": [
+            {"itemId": "priced-leaf", "quantity": 1, "unitPriceRUB": 10000},
+            {"itemId": "missing-leaf", "quantity": 1, "unitPriceRUB": null, "missingReason": "quote_unavailable"}
+          ]
+        }
+      ],
+      "expected": {
+        "complete": false,
+        "totalCostRUB": null,
+        "missingItemIds": ["missing-leaf"],
+        "eligibleForMinimum": false
+      }
+    },
+    {
+      "name": "cycle_is_bounded",
+      "mode": "pve",
+      "request": {"itemId": "cycle-a", "quantity": 1},
+      "barters": [
+        {"itemId": "cycle-a", "outputQuantity": 1, "requirements": [{"itemId": "cycle-b", "quantity": 1}]},
+        {"itemId": "cycle-b", "outputQuantity": 1, "requirements": [{"itemId": "cycle-a", "quantity": 1}]}
+      ],
+      "expected": {
+        "complete": false,
+        "totalCostRUB": null,
+        "cyclePath": ["cycle-a", "cycle-b", "cycle-a"],
+        "eligibleForMinimum": false
+      }
+    },
+    {
+      "name": "shared_buy_limit",
+      "mode": "pve",
+      "request": {"itemId": "root", "quantity": 1},
+      "branches": [
+        {"itemId": "branch-a", "requires": [{"itemId": "limited-input", "quantity": 1}]},
+        {"itemId": "branch-b", "requires": [{"itemId": "limited-input", "quantity": 1}]}
+      ],
+      "availability": {"itemId": "limited-input", "source": "trader", "buyLimit": 1},
+      "expected": {
+        "requestedLimitedInput": 2,
+        "availableLimitedInput": 1,
+        "complete": false,
+        "missingReason": "shared_limit_exceeded"
+      }
+    },
+    {
+      "name": "profile_and_mode_isolation",
+      "itemId": "profile-item",
+      "profiles": {
+        "pve": {"revisionId": "profile-pve-003", "traderLevel": 3},
+        "pvp": {"revisionId": "profile-pvp-001", "traderLevel": 1}
+      },
+      "route": {"requiredTraderLevel": 2, "unitPriceRUB": 5000},
+      "expected": {
+        "pve": {"available": true, "unitPriceRUB": 5000},
+        "pvp": {"available": false, "unitPriceRUB": null, "missingReason": "trader_level_locked"},
+        "crossModeProfileReuseAllowed": false
+      }
+    }
+  ]
+}

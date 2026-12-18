@@ -1,0 +1,18 @@
+{
+  "id": "GOLDEN-R5-SAFE-001",
+  "requirements": ["R5-FR-001", "S-08"],
+  "description": "Before a model-version benchmark is signed, even a high-scoring unique candidate cannot be labelled accepted.",
+  "input": {
+    "threshold_version": null,
+    "candidates": [
+      {"item_id": "fixture-a", "score": 0.99},
+      {"item_id": "fixture-b", "score": 0.20}
+    ]
+  },
+  "expected": {
+    "status": "ambiguous",
+    "accepted": false,
+    "maximum_candidates": 5,
+    "reason": "threshold_not_signed"
+  }
+}

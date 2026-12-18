@@ -1,0 +1,39 @@
+[Unit]
+Description=Standalone traffic monitor and HTTPS reverse proxy
+After=network.target
+
+[Service]
+EnvironmentFile=/etc/tarkov-manager/public.env
+DynamicUser=yes
+StateDirectory=linux-traffic
+StateDirectoryMode=0700
+# configure-host.sh supplies LoadCredential in a root-owned drop-in.
+WorkingDirectory=/opt/linux-traffic/live
+ExecStart=/opt/linux-traffic/runtime/bin/python -B -u /opt/linux-traffic/live/ingress.py --bind 0.0.0.0 --port 443 --host ${PUBLIC_HOST} --upstream 18766 --database /var/lib/linux-traffic/access.sqlite3
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=130
+UMask=0077
+LimitCORE=0
+LimitNOFILE=2048
+TasksMax=32
+MemoryMax=320M
+MemorySwapMax=0
+ProtectHome=true
+ProtectSystem=strict
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+ProtectControlGroups=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_UNIX
+InaccessiblePaths=-/var/lib/tarkov-feed
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,578 @@
+{
+  "54009119af1c881c07000029": {
+    "zh-CN": "Item",
+    "en": "Item"
+  },
+  "5422acb9af1c889c16000029": {
+    "zh-CN": "武器",
+    "en": "Weapon"
+  },
+  "543be5664bdc2dd4348b4569": {
+    "zh-CN": "药品",
+    "en": "Meds"
+  },
+  "543be5cb4bdc2deb348b4568": {
+    "zh-CN": "弹药箱",
+    "en": "Ammo container"
+  },
+  "543be5dd4bdc2deb348b4569": {
+    "zh-CN": "钱",
+    "en": "Money"
+  },
+  "543be5e94bdc2df1348b4568": {
+    "zh-CN": "钥匙",
+    "en": "Key"
+  },
+  "543be5f84bdc2dd4348b456a": {
+    "zh-CN": "装备",
+    "en": "Equipment"
+  },
+  "543be6564bdc2df4348b4568": {
+    "zh-CN": "投掷武器",
+    "en": "Throwable weapon"
+  },
+  "543be6674bdc2df1348b4569": {
+    "zh-CN": "食物和饮料",
+    "en": "Food and drink"
+  },
+  "5447b5cf4bdc2d65278b4567": {
+    "zh-CN": "手枪",
+    "en": "Handgun"
+  },
+  "5447b5e04bdc2d62278b4567": {
+    "zh-CN": "冲锋枪",
+    "en": "SMG"
+  },
+  "5447b5f14bdc2d61278b4567": {
+    "zh-CN": "突击步枪",
+    "en": "Assault rifle"
+  },
+  "5447b5fc4bdc2d87278b4567": {
+    "zh-CN": "突击卡宾枪",
+    "en": "Assault carbine"
+  },
+  "5447b6094bdc2dc3278b4567": {
+    "zh-CN": "霰弹枪",
+    "en": "Shotgun"
+  },
+  "5447b6194bdc2d67278b4567": {
+    "zh-CN": "精确射手步枪",
+    "en": "Marksman rifle"
+  },
+  "5447b6254bdc2dc3278b4568": {
+    "zh-CN": "狙击步枪",
+    "en": "Sniper rifle"
+  },
+  "5447bed64bdc2d97278b4568": {
+    "zh-CN": "机枪",
+    "en": "Machinegun"
+  },
+  "5447bedf4bdc2d87278b4568": {
+    "zh-CN": "榴弹发射器",
+    "en": "Grenade launcher"
+  },
+  "5447e0e74bdc2d3c308b4567": {
+    "zh-CN": "特殊物品",
+    "en": "Special item"
+  },
+  "5447e1d04bdc2dff2f8b4567": {
+    "zh-CN": "刀",
+    "en": "Knife"
+  },
+  "5448bc234bdc2d3c308b4569": {
+    "zh-CN": "弹匣",
+    "en": "Magazine"
+  },
+  "5448bf274bdc2dfc2f8b456a": {
+    "zh-CN": "便携式储藏箱",
+    "en": "Port. container"
+  },
+  "5448e5284bdc2dcb718b4567": {
+    "zh-CN": "胸挂",
+    "en": "Chest rig"
+  },
+  "5448e53e4bdc2d60728b4567": {
+    "zh-CN": "背包",
+    "en": "Backpack"
+  },
+  "5448e54d4bdc2dcc718b4568": {
+    "zh-CN": "护甲",
+    "en": "Armor"
+  },
+  "5448e5724bdc2ddf718b4568": {
+    "zh-CN": "观测装置",
+    "en": "Vis. observ. device"
+  },
+  "5448e8d04bdc2ddf718b4569": {
+    "zh-CN": "食物",
+    "en": "Food"
+  },
+  "5448e8d64bdc2dce718b4568": {
+    "zh-CN": "饮品",
+    "en": "Drink"
+  },
+  "5448eb774bdc2d0a728b4567": {
+    "zh-CN": "交换用物品",
+    "en": "Barter item"
+  },
+  "5448ecbe4bdc2d60728b4568": {
+    "zh-CN": "信息",
+    "en": "Info"
+  },
+  "5448f39d4bdc2d0a728b4568": {
+    "zh-CN": "急救包",
+    "en": "Medikit"
+  },
+  "5448f3a14bdc2d27728b4569": {
+    "zh-CN": "药物",
+    "en": "Drug"
+  },
+  "5448f3a64bdc2d60728b456a": {
+    "zh-CN": "兴奋剂",
+    "en": "Stimulant"
+  },
+  "5448f3ac4bdc2dce718b4569": {
+    "zh-CN": "医疗用品",
+    "en": "Medical item"
+  },
+  "5448fe124bdc2da5018b4567": {
+    "zh-CN": "武器配件",
+    "en": "Weapon mod"
+  },
+  "5448fe394bdc2d0d028b456c": {
+    "zh-CN": "膛口装置",
+    "en": "Muzzle device"
+  },
+  "5448fe7a4bdc2d6f028b456b": {
+    "zh-CN": "瞄具",
+    "en": "Sights"
+  },
+  "5485a8684bdc2da71d8b4567": {
+    "zh-CN": "弹药",
+    "en": "Ammo"
+  },
+  "550aa4154bdc2dd8348b456b": {
+    "zh-CN": "功能性模块",
+    "en": "Functional mod"
+  },
+  "550aa4bf4bdc2dd6348b456b": {
+    "zh-CN": "消焰器",
+    "en": "Flashhider"
+  },
+  "550aa4cd4bdc2dd8348b456c": {
+    "zh-CN": "消音器",
+    "en": "Silencer"
+  },
+  "550aa4dd4bdc2dc9348b4569": {
+    "zh-CN": "组合膛口制退器",
+    "en": "Comb. muzzle device"
+  },
+  "555ef6e44bdc2de9068b457e": {
+    "zh-CN": "枪管",
+    "en": "Barrel"
+  },
+  "55802f3e4bdc2de7118b4584": {
+    "zh-CN": "装备配件",
+    "en": "Gear mod"
+  },
+  "55802f4a4bdc2ddb688b4569": {
+    "zh-CN": "基础配件",
+    "en": "Essential mod"
+  },
+  "55818a104bdc2db9688b4569": {
+    "zh-CN": "护木",
+    "en": "Handguard"
+  },
+  "55818a304bdc2db5418b457d": {
+    "zh-CN": "机匣",
+    "en": "Receiver"
+  },
+  "55818a594bdc2db9688b456a": {
+    "zh-CN": "枪托",
+    "en": "Stock"
+  },
+  "55818a684bdc2ddd698b456d": {
+    "zh-CN": "手枪式握把",
+    "en": "Pistol grip"
+  },
+  "55818a6f4bdc2db9688b456b": {
+    "zh-CN": "拉机柄",
+    "en": "Charging handle"
+  },
+  "55818ac54bdc2d5b648b456e": {
+    "zh-CN": "机械瞄具",
+    "en": "Ironsight"
+  },
+  "55818acf4bdc2dde698b456b": {
+    "zh-CN": "紧凑型反射式瞄具",
+    "en": "Compact reflex sight"
+  },
+  "55818ad54bdc2ddc698b4569": {
+    "zh-CN": "反射式瞄具",
+    "en": "Reflex sight"
+  },
+  "55818add4bdc2d5b648b456f": {
+    "zh-CN": "突击瞄准镜",
+    "en": "Assault scope"
+  },
+  "55818ae44bdc2dde698b456c": {
+    "zh-CN": "瞄准镜",
+    "en": "Scope"
+  },
+  "55818aeb4bdc2ddc698b456a": {
+    "zh-CN": "特种观瞄",
+    "en": "Special scope"
+  },
+  "55818af64bdc2d5b648b4570": {
+    "zh-CN": "前握把",
+    "en": "Foregrip"
+  },
+  "55818afb4bdc2dde698b456d": {
+    "zh-CN": "脚架",
+    "en": "Bipod"
+  },
+  "55818b014bdc2ddc698b456b": {
+    "zh-CN": "下挂式榴弹发射器",
+    "en": "UBGL"
+  },
+  "55818b084bdc2d5b648b4571": {
+    "zh-CN": "手电筒",
+    "en": "Flashlight"
+  },
+  "55818b164bdc2ddc698b456c": {
+    "zh-CN": "组合式战术设备",
+    "en": "Comb. tact. device"
+  },
+  "55818b224bdc2dde698b456f": {
+    "zh-CN": "导轨基座",
+    "en": "Mount"
+  },
+  "5645bcb74bdc2ded0b8b4578": {
+    "zh-CN": "耳机",
+    "en": "Headphones"
+  },
+  "566162e44bdc2d3f298b4573": {
+    "zh-CN": "组合物品",
+    "en": "Compound item"
+  },
+  "5661632d4bdc2d903d8b456b": {
+    "zh-CN": "可堆叠物品",
+    "en": "Stackable item"
+  },
+  "566168634bdc2d144c8b456c": {
+    "zh-CN": "可搜索物品",
+    "en": "Searchable item"
+  },
+  "567849dd4bdc2d150f8b456e": {
+    "zh-CN": "地图",
+    "en": "Map"
+  },
+  "56ea9461d2720b67698b456f": {
+    "zh-CN": "导气箍",
+    "en": "Gas block"
+  },
+  "57864a3d24597754843f8721": {
+    "zh-CN": "珠宝",
+    "en": "Jewelry"
+  },
+  "57864a66245977548f04a81f": {
+    "zh-CN": "电子产品",
+    "en": "Electronics"
+  },
+  "57864ada245977548638de91": {
+    "zh-CN": "建筑材料",
+    "en": "Building material"
+  },
+  "57864bb7245977548b3b66c2": {
+    "zh-CN": "工具",
+    "en": "Tool"
+  },
+  "57864c322459775490116fbf": {
+    "zh-CN": "日常用品",
+    "en": "Household goods"
+  },
+  "57864c8c245977548867e7f1": {
+    "zh-CN": "医疗用品",
+    "en": "Medical supplies"
+  },
+  "57864e4c24597754843f8723": {
+    "zh-CN": "润滑剂",
+    "en": "Lubricant"
+  },
+  "57864ee62459775490116fc1": {
+    "zh-CN": "电池",
+    "en": "Battery"
+  },
+  "5795f317245977243854e041": {
+    "zh-CN": "普通储藏箱",
+    "en": "Common container"
+  },
+  "57bef4c42459772e8d35a53b": {
+    "zh-CN": "护甲装备",
+    "en": "Armored equipment"
+  },
+  "590c745b86f7743cc433c5f2": {
+    "zh-CN": "Other",
+    "en": "Other"
+  },
+  "5a2c3a9486f774688b05e574": {
+    "zh-CN": "Night Vision",
+    "en": "Night Vision"
+  },
+  "5a341c4086f77401f2541505": {
+    "zh-CN": "Headwear",
+    "en": "Headwear"
+  },
+  "5a341c4686f77469e155819e": {
+    "zh-CN": "Face Cover",
+    "en": "Face Cover"
+  },
+  "5a74651486f7744e73386dd1": {
+    "zh-CN": "Auxiliary Mod",
+    "en": "Auxiliary Mod"
+  },
+  "5b3f15d486f77432d0509248": {
+    "zh-CN": "Arm Band",
+    "en": "Arm Band"
+  },
+  "5c164d2286f774194c5e69fa": {
+    "zh-CN": "Keycard",
+    "en": "Keycard"
+  },
+  "5c99f98d86f7745c314214b3": {
+    "zh-CN": "Mechanical Key",
+    "en": "Mechanical Key"
+  },
+  "5d21f59b6dbe99052b54ef83": {
+    "zh-CN": "Thermal Vision",
+    "en": "Thermal Vision"
+  },
+  "5d650c3e815116009f6201d2": {
+    "zh-CN": "Fuel",
+    "en": "Fuel"
+  },
+  "5f4fbaaca5573a5ac31db429": {
+    "zh-CN": "Compass",
+    "en": "Compass"
+  },
+  "610720f290b75a49ff2e5e25": {
+    "zh-CN": "Cylinder Magazine",
+    "en": "Cylinder Magazine"
+  },
+  "61605ddea09d851a0a0c1bbc": {
+    "zh-CN": "Portable Range Finder",
+    "en": "Portable Range Finder"
+  },
+  "616eb7aea207f41933308f46": {
+    "zh-CN": "Repair Kits",
+    "en": "Repair Kits"
+  },
+  "617f1ef5e8b54b0998387733": {
+    "zh-CN": "Revolver",
+    "en": "Revolver"
+  },
+  "627a137bf21bc425b06ab944": {
+    "zh-CN": "Spring Driven Cylinder",
+    "en": "Spring Driven Cylinder"
+  },
+  "62e9103049c018f425059f38": {
+    "zh-CN": "Radio Transmitter",
+    "en": "Radio Transmitter"
+  },
+  "62f109593b54472778797866": {
+    "zh-CN": "Random Loot Container",
+    "en": "Random Loot Container"
+  },
+  "644120aa86ffbe10ee032b6f": {
+    "zh-CN": "Armor Plate",
+    "en": "Armor Plate"
+  },
+  "64b69b0c8f3be32ed22682f8": {
+    "zh-CN": "Cultist Amulet",
+    "en": "Cultist Amulet"
+  },
+  "650afb5c1b1a473fcb3a7d55": {
+    "zh-CN": "Recorder",
+    "en": "Recorder"
+  },
+  "6516b0f21e733a595c1016fb": {
+    "zh-CN": "Tapes",
+    "en": "Tapes"
+  },
+  "65ddcc7aef36f6413d0829b9": {
+    "zh-CN": "Mark of the Unheard",
+    "en": "Mark of the Unheard"
+  },
+  "664b81bfa322b5b99a037a03": {
+    "zh-CN": "Completable",
+    "en": "Completable"
+  },
+  "6672e40ebb23210ae87d39eb": {
+    "zh-CN": "Planting Kits",
+    "en": "Planting Kits"
+  },
+  "66abb0743f4d8b145b1612c1": {
+    "zh-CN": "Multitools",
+    "en": "Multitools"
+  },
+  "67446d4f04141c10630604e7": {
+    "zh-CN": "Rocket Launcher",
+    "en": "Rocket Launcher"
+  },
+  "6759673c76e93d8eb20b2080": {
+    "zh-CN": "Flyer",
+    "en": "Flyer"
+  },
+  "677ae5df4be46b83620bf055": {
+    "zh-CN": "Rocket",
+    "en": "Rocket"
+  },
+  "67a27459e3515dec4105927b": {
+    "zh-CN": "Notes",
+    "en": "Notes"
+  },
+  "684070bd2f743ae53b0b80ec": {
+    "zh-CN": "Dialog Item",
+    "en": "Dialog Item"
+  },
+  "69f071ae35c3b5e6dd00df07": {
+    "zh-CN": "Volumetric Throw Weapon",
+    "en": "Volumetric Throw Weapon"
+  },
+  "6a28212a0368f4438b0d0a45": {
+    "zh-CN": "Battle Pass Document",
+    "en": "Battle Pass Document"
+  },
+  "6a96adbd3d3dd4f0d102a724": {
+    "zh-CN": "Quest Item",
+    "en": "Quest Item"
+  },
+  "6a9ff38924680d57d406b619": {
+    "zh-CN": "Tarko",
+    "en": "Tarko"
+  },
+  "6aa0113024680d57d406b661": {
+    "zh-CN": "Dogtags",
+    "en": "Dogtags"
+  },
+  "6aa06bf4e9b836a3a30e7616": {
+    "zh-CN": "Secret Exit",
+    "en": "Secret Exit"
+  },
+  "6ae8645f4c3cc7e32e086329": {
+    "zh-CN": "Revolver Pistol",
+    "en": "Revolver Pistol"
+  },
+  "6ae8645fe91febd4b008632a": {
+    "zh-CN": "Revolver Shotgun",
+    "en": "Revolver Shotgun"
+  },
+  "6ae86460737688abd408632b": {
+    "zh-CN": "Revolver Launcher",
+    "en": "Revolver Launcher"
+  },
+  "6ae86460b0675a875c08632d": {
+    "zh-CN": "L M G",
+    "en": "L M G"
+  },
+  "6ae86460b10c4a459f08632c": {
+    "zh-CN": "S A W",
+    "en": "S A W"
+  },
+  "6ae864612cb831a2b808632e": {
+    "zh-CN": "One Handed Short Melee",
+    "en": "One Handed Short Melee"
+  },
+  "6ae86461a9a43f9f0608632f": {
+    "zh-CN": "One Handed Long Melee",
+    "en": "One Handed Long Melee"
+  },
+  "6ae8646264fdbee95d086330": {
+    "zh-CN": "Two Handed Melee",
+    "en": "Two Handed Melee"
+  },
+  "6ae86462c493d72e98086331": {
+    "zh-CN": "Hat",
+    "en": "Hat"
+  },
+  "6ae86466726040b858086332": {
+    "zh-CN": "Helmet",
+    "en": "Helmet"
+  },
+  "6ae864717886424b15086333": {
+    "zh-CN": "Chest Rig",
+    "en": "Chest Rig"
+  },
+  "6ae864769f8be12373086334": {
+    "zh-CN": "Plate Carrier",
+    "en": "Plate Carrier"
+  },
+  "6ae867bd630aa29a5c055ede": {
+    "zh-CN": "Ballistic Mask",
+    "en": "Ballistic Mask"
+  },
+  "6ae867bee0a2cd1aac055edf": {
+    "zh-CN": "Gas Mask",
+    "en": "Gas Mask"
+  },
+  "6ae867bf063e50592c055ee0": {
+    "zh-CN": "Mask",
+    "en": "Mask"
+  },
+  "6ae86a4e6c78892bbb058931": {
+    "zh-CN": "Head Set",
+    "en": "Head Set"
+  },
+  "6ae86a506eb374e787058932": {
+    "zh-CN": "Helmet Head Set",
+    "en": "Helmet Head Set"
+  },
+  "6ae86bbbcaa9da06590fca6d": {
+    "zh-CN": "Plates",
+    "en": "Plates"
+  },
+  "6ae875046ff1388359032d4c": {
+    "zh-CN": "Face Shields",
+    "en": "Face Shields"
+  },
+  "6ae87504d7d0b1a8d6032d4b": {
+    "zh-CN": "Helmet Gear",
+    "en": "Helmet Gear"
+  },
+  "6ae8750562ae418575032d4e": {
+    "zh-CN": "Helmet Armor",
+    "en": "Helmet Armor"
+  },
+  "6ae87505f242b88c62032d4d": {
+    "zh-CN": "Helmet Cover",
+    "en": "Helmet Cover"
+  },
+  "6ae8750ae5dfc07c5e032d4f": {
+    "zh-CN": "Location Container",
+    "en": "Location Container"
+  },
+  "6ae8750b27de0a0d09032d50": {
+    "zh-CN": "Event Container",
+    "en": "Event Container"
+  },
+  "6ae87512fecaa8d499032d51": {
+    "zh-CN": "Promo Container",
+    "en": "Promo Container"
+  },
+  "6ae87538ff1cba06de032d52": {
+    "zh-CN": "Reward Container",
+    "en": "Reward Container"
+  },
+  "6ae8753bd35b111840032d53": {
+    "zh-CN": "Arena Container",
+    "en": "Arena Container"
+  },
+  "m3-real-semantic-attachment": {},
+  "m3-real-semantic-eye_coverage": {},
+  "m3-real-semantic-face_cover": {},
+  "m3-real-semantic-headset": {},
+  "m3-real-semantic-headset_blocking": {},
+  "m3-real-semantic-helmet": {},
+  "m3-real-semantic-night_vision": {},
+  "m3-real-semantic-thermal": {}
+}

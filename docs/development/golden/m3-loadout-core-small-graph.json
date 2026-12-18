@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "fixture_id": "M3-LOADOUT-CORE-001",
+  "oracle": "hand_calculated_two_slot_graph",
+  "score_formula": "ergonomics - recoil_weight * (100 * recoil_modifier)",
+  "input": {
+    "root": {"item_id": "gun-root", "base_ergonomics": 50, "base_recoil_modifier": 0},
+    "recoil_weight": 3,
+    "slots": [
+      {"path": "root/optic", "required": true, "allowed": ["optic-basic", "optic-precision"]},
+      {"path": "root/muzzle", "required": true, "allowed": ["muzzle-brake", "suppressor-body"]},
+      {"path": "root/muzzle/mount", "required_when_parent": "suppressor-body", "allowed": ["suppressor-mount"]}
+    ],
+    "primary_candidates": [
+      {"item_id": "optic-basic", "cost_rub": 30000, "ergonomics_delta": -1, "recoil_modifier_delta": -0.01, "route_id": "route-optic-basic"},
+      {"item_id": "optic-precision", "cost_rub": 50000, "ergonomics_delta": -2, "recoil_modifier_delta": -0.03, "route_id": "route-shared"},
+      {"item_id": "muzzle-brake", "cost_rub": 40000, "ergonomics_delta": -2, "recoil_modifier_delta": -0.04, "route_id": "route-brake"},
+      {"item_id": "suppressor-body", "cost_rub": 60000, "ergonomics_delta": -3, "recoil_modifier_delta": -0.05, "route_id": "route-suppressor"}
+    ],
+    "supporting_required_attachments": [
+      {"item_id": "suppressor-mount", "cost_rub": 10000, "ergonomics_delta": -1, "recoil_modifier_delta": -0.01, "route_id": "route-shared"}
+    ],
+    "conflicts": [{"left": "optic-precision", "right": "suppressor-body", "code": "item_conflict"}],
+    "route_capacities": [{"route_id": "route-shared", "buy_limit": 1}]
+  },
+  "hand_enumerated_legal_trees": [
+    {"items": ["optic-basic", "muzzle-brake"], "cost_rub": 70000, "ergonomics": 47, "recoil_modifier": -0.05, "score": 62},
+    {"items": ["optic-basic", "suppressor-body", "suppressor-mount"], "cost_rub": 100000, "ergonomics": 45, "recoil_modifier": -0.07, "score": 66},
+    {"items": ["optic-precision", "muzzle-brake"], "cost_rub": 90000, "ergonomics": 46, "recoil_modifier": -0.07, "score": 67}
+  ],
+  "rejected_trees": [
+    {"items": ["optic-precision", "suppressor-body", "suppressor-mount"], "reason_codes": ["item_conflict", "route_capacity_exceeded"]},
+    {"items": ["optic-basic", "suppressor-body"], "reason_codes": ["required_child_missing"]}
+  ],
+  "expected": {
+    "unique_optimal_items": ["optic-precision", "muzzle-brake"],
+    "final_ergonomics": 46,
+    "final_recoil_modifier": -0.07,
+    "complete_cost_rub": 90000,
+    "score": 67,
+    "budget_cases": [
+      {"budget_max_rub": 90000, "status": "OPTIMAL", "items": ["optic-precision", "muzzle-brake"], "score": 67},
+      {"budget_max_rub": 89999, "status": "OPTIMAL", "items": ["optic-basic", "muzzle-brake"], "score": 62}
+    ]
+  }
+}

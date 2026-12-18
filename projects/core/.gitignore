@@ -1,0 +1,4 @@
+.pytest-tmp/
+.test-runs/
+.pytest-*/
+var/

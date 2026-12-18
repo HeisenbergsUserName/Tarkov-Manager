@@ -1,0 +1,129 @@
+{
+  "local_date": "2026-12-15",
+  "time_limit_s": 100,
+  "scope": "full, no fixed budget, previous public benchmark root, active catalog",
+  "labels": {
+    "prior": "previous exclusions, same as baseline",
+    "auto": "all three standard policy controls automatic",
+    "interval": "adaptive interval certification of performance only",
+    "all": "direct independent optimization of each weight"
+  },
+  "production": [
+    {
+      "mode": "pve",
+      "elapsed_s": 98.344,
+      "status": "FEASIBLE",
+      "reasons": [
+        "optimality_not_proven",
+        "required_anchor_not_proven",
+        "solver_not_optimal"
+      ],
+      "boundaries_proven": false,
+      "probed": 3,
+      "verified": 3,
+      "proven": 2,
+      "cp_score_s": 11.858,
+      "cp_cost_s": 76.468
+    },
+    {
+      "mode": "pvp",
+      "elapsed_s": 97.14,
+      "status": "FEASIBLE",
+      "reasons": [
+        "optimality_not_proven",
+        "solver_unknown"
+      ],
+      "boundaries_proven": false,
+      "probed": 6,
+      "verified": 5,
+      "proven": 5,
+      "cp_score_s": 5.906,
+      "cp_cost_s": 73.423
+    },
+    {
+      "mode": "pvps",
+      "elapsed_s": 97.219,
+      "status": "FEASIBLE",
+      "reasons": [
+        "optimality_not_proven",
+        "solver_unknown"
+      ],
+      "boundaries_proven": false,
+      "probed": 27,
+      "verified": 26,
+      "proven": 26,
+      "cp_score_s": 12.829,
+      "cp_cost_s": 31.407
+    }
+  ],
+  "performance_only": [
+    {
+      "style": "prior",
+      "threads": 8,
+      "method": "interval",
+      "grid": 101,
+      "full_proof": true,
+      "edges": 3880,
+      "variables": 4298,
+      "setup_s": 0.4387,
+      "seconds": 29.573,
+      "explicit": 43,
+      "inferred": 58,
+      "validated": 101,
+      "max_probe_s": 0.8446,
+      "distinct_pairs": 13,
+      "direct_agreement_count": 0
+    },
+    {
+      "style": "prior",
+      "threads": 8,
+      "method": "all",
+      "grid": 101,
+      "full_proof": true,
+      "edges": 3880,
+      "variables": 4298,
+      "setup_s": 0.4741,
+      "seconds": 69.107,
+      "explicit": 101,
+      "inferred": 0,
+      "validated": 101,
+      "max_probe_s": 0.8852,
+      "distinct_pairs": 13,
+      "direct_agreement_count": 101
+    },
+    {
+      "style": "auto",
+      "threads": 8,
+      "method": "interval",
+      "grid": 101,
+      "full_proof": true,
+      "edges": 5384,
+      "variables": 5972,
+      "setup_s": 0.5388,
+      "seconds": 40.632,
+      "explicit": 45,
+      "inferred": 56,
+      "validated": 101,
+      "max_probe_s": 1.164,
+      "distinct_pairs": 14,
+      "direct_agreement_count": 0
+    },
+    {
+      "style": "auto",
+      "threads": 8,
+      "method": "all",
+      "grid": 101,
+      "full_proof": true,
+      "edges": 5384,
+      "variables": 5972,
+      "setup_s": 0.5499,
+      "seconds": 91.792,
+      "explicit": 101,
+      "inferred": 0,
+      "validated": 101,
+      "max_probe_s": 1.352,
+      "distinct_pairs": 14,
+      "direct_agreement_count": 101
+    }
+  ]
+}

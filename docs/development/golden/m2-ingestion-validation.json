@@ -1,0 +1,48 @@
+{
+  "id": "GOLDEN-M2-INGEST-001",
+  "requirements": ["R1-FR-001", "R7-FR-004", "R7-FR-005", "D-05"],
+  "description": "Invalid Catalog and Economy staging inputs fail closed before publication.",
+  "cases": [
+    {
+      "name": "unknown_mode",
+      "input": {"mode": "arena", "generationId": "eco-invalid"},
+      "expected": {"status": "blocked", "error": "mode_invalid", "businessRowsAdded": 0}
+    },
+    {
+      "name": "non_integer_price",
+      "input": {"mode": "pve", "itemId": "fixture-part", "unitPriceRUB": 100.5},
+      "expected": {"status": "blocked", "error": "integer_required", "field": "unitPriceRUB", "businessRowsAdded": 0}
+    },
+    {
+      "name": "boolean_is_not_integer",
+      "input": {"itemId": "fixture-part", "stackMaxSize": true},
+      "expected": {"status": "blocked", "error": "integer_required", "field": "stackMaxSize", "businessRowsAdded": 0}
+    },
+    {
+      "name": "catalog_name_missing",
+      "input": {"itemId": "fixture-part", "texts": {"en": {"name": ""}}},
+      "expected": {"status": "blocked", "error": "catalog_name_missing", "businessRowsAdded": 0}
+    },
+    {
+      "name": "catalog_orphan_relation",
+      "input": {"itemId": "fixture-base", "allowedItemIds": ["missing-item"]},
+      "expected": {"status": "blocked", "error": "catalog_orphan_reference", "businessRowsAdded": 0}
+    },
+    {
+      "name": "price_and_missing_reason_conflict",
+      "input": {"itemId": "fixture-part", "unitPriceRUB": 100, "missingReason": "quote_unavailable"},
+      "expected": {"status": "blocked", "error": "quote_value_conflict", "businessRowsAdded": 0}
+    },
+    {
+      "name": "cross_revision_quote",
+      "input": {
+        "generationId": "eco-pve-new",
+        "catalogRevisionId": "cat-other",
+        "expectedCatalogRevisionId": "cat-fixture-001",
+        "itemId": "fixture-part",
+        "unitPriceRUB": 100
+      },
+      "expected": {"status": "blocked", "error": "catalog_revision_mismatch", "businessRowsAdded": 0}
+    }
+  ]
+}

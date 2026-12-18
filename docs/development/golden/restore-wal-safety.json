@@ -1,0 +1,23 @@
+{
+  "id": "GOLDEN-R7-RESTORE-001",
+  "requirement": "R7-FR-003",
+  "description": "Restore must exclude readers and writers, prevent old WAL sidecars from joining the restored main database, and roll back after post-switch validation failure.",
+  "cases": [
+    {
+      "name": "uncheckpointed_committed_wal",
+      "expected": {"restored_content_only": true, "old_sidecar_reused": false}
+    },
+    {
+      "name": "active_reader",
+      "expected": {"error": "database_busy", "exit_code": 5, "main_database_hash_unchanged": true}
+    },
+    {
+      "name": "interrupted_before_replace",
+      "expected": {"current_database_and_committed_wal_intact": true}
+    },
+    {
+      "name": "post_replace_validation_failure",
+      "expected": {"pre_restore_snapshot_reinstalled": true, "integrity_check": "ok", "foreign_key_violations": 0}
+    }
+  ]
+}

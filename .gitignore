@@ -1,0 +1,81 @@
+# Python bytecode and environments
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+.uv-cache/
+
+# Test, type-check, lint, and coverage output
+.pytest_cache/
+.pytest_*/
+.pytest-*/
+.test-runs/
+.mypy_cache/
+.ruff_cache/
+.playwright-cli/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Packaging and build output
+*.egg-info/
+build/
+dist/
+
+# Runtime output
+output/
+*.log
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+!/projects/webui/src/tarkov_optimizer_webui/head_audio.sqlite3
+/projects/webui/var/
+projects/legacy/output/
+projects/legacy/config/optimizer_prices*.json
+projects/legacy/config/acquisition/
+projects/cli/var/
+
+# Read-only external research checkouts
+references/external/
+
+# Keep local reports private. The audio builder uses these source records.
+/reports/*
+!/reports/head-audio-20261216/
+/reports/head-audio-20261216/*
+!/reports/head-audio-20261216/head-audio.csv
+!/reports/head-audio-20261216/mix/
+/reports/head-audio-20261216/mix/*.html
+!/reports/head-audio-20261216/mix/mix.in.html
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.ppk
+.ssh/
+.private/
+known_hosts
+id_rsa
+id_ed25519
+public.env
+/tools/linux-traffic/scripts/https-20261218/
+
+# Local agent and editor state
+.agents/
+.antigravity/
+skills-lock.json
+.codex/
+.idea/
+.vscode/
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

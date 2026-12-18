@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh Tarkov.dev at minute 00 and 30, catching up after downtime
+
+[Timer]
+OnCalendar=*-*-* *:00,30:00 UTC
+AccuracySec=1s
+Persistent=true
+Unit=tarkov-refresh.service
+
+[Install]
+WantedBy=timers.target

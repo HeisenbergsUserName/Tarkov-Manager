@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "fixture_id": "M3-BUDGET-SENSITIVITY-001",
+  "oracle": "hand_calculated_budget_axis_and_point_table",
+  "axis_formula": {
+    "without_user_budget": {"lower": 150000, "upper": 450000, "interval_count": 6},
+    "with_user_budget": {"lower": "floor(B*65/100)", "upper": "ceil(B*150/100)", "point_i": "floor(lower+i*(upper-lower)/c), i<c", "last": "upper"}
+  },
+  "expected": {
+    "default_points_rub": [150000, 200000, 250000, 300000, 350000, 400000, 450000],
+    "custom_case": {"budget_b_rub": 123457, "interval_count_c": 4, "lower_rub": 80247, "upper_rub": 185186, "points_rub": [80247, 106481, 132716, 158951, 185186]},
+    "full_points": [
+      {"budget_rub": 150000, "status": "INFEASIBLE", "solution_id": null, "primary_objective": null, "best_bound": 58, "cost_rub": null, "optimality_proven": true},
+      {"budget_rub": 200000, "status": "OPTIMAL", "solution_id": "solution-a", "primary_objective": 60, "best_bound": 60, "cost_rub": 180000, "optimality_proven": true},
+      {"budget_rub": 250000, "status": "OPTIMAL", "solution_id": "solution-a", "primary_objective": 60, "best_bound": 60, "cost_rub": 180000, "optimality_proven": true},
+      {"budget_rub": 300000, "status": "OPTIMAL", "solution_id": "solution-b", "primary_objective": 66, "best_bound": 66, "cost_rub": 280000, "optimality_proven": true},
+      {"budget_rub": 350000, "status": "OPTIMAL", "solution_id": "solution-b", "primary_objective": 66, "best_bound": 66, "cost_rub": 280000, "optimality_proven": true},
+      {"budget_rub": 400000, "status": "OPTIMAL", "solution_id": "solution-c", "primary_objective": 70, "best_bound": 70, "cost_rub": 390000, "optimality_proven": true},
+      {"budget_rub": 450000, "status": "OPTIMAL", "solution_id": "solution-c", "primary_objective": 70, "best_bound": 70, "cost_rub": 390000, "optimality_proven": true}
+    ],
+    "full_references": [
+      {"role": "cheapest_feasible", "solution_id": "solution-a", "cost_rub": 180000},
+      {"role": "unbounded_performance", "solution_id": "solution-c", "cost_rub": 390000}
+    ],
+    "incremental_references": [
+      {"role": "official_baseline", "solution_id": "solution-baseline", "reference_only": true, "selectable": false},
+      {"role": "unbounded_performance", "solution_id": "solution-inc-max", "net_upgrade_rub": 210000}
+    ],
+    "row_count": 7,
+    "unique_solution_count": 3
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "GOLDEN-R1-BATCH-001",
+  "requirement": "R1-FR-002",
+  "description": "A barter gives 2 outputs per batch and needs 3 inputs costing 100 RUB each. Requesting 3 outputs requires two whole batches.",
+  "input": {
+    "requested_output_count": 3,
+    "route_output_count": 2,
+    "input_count_per_batch": 3,
+    "input_unit_cost_rub": 100
+  },
+  "expected": {
+    "batches": 2,
+    "purchased_input_count": 6,
+    "produced_output_count": 4,
+    "unused_output_count": 1,
+    "cost_rub": 600,
+    "complete": true
+  }
+}

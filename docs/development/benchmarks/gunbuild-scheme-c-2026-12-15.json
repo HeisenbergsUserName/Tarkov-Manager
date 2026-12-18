@@ -1,0 +1,1224 @@
+{
+  "date": "2026-12-15",
+  "timezone": "Asia/Shanghai",
+  "reference": "trial-sample-1",
+  "candidate": "trial-sample-2",
+  "published": "trial-sample-3",
+  "input": "projects/gunbuild-trial/tests/fixtures/public_case.json",
+  "isolated": {
+    "soak": [
+      {
+        "stage": "ready",
+        "utc": "2026-12-14T17:35:33Z",
+        "startup_s": 15.34,
+        "parent": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        }
+      },
+      {
+        "stage": "matched",
+        "utc": "2026-12-14T17:35:58Z",
+        "case": "pve",
+        "cold_ms": 3339.32,
+        "warm_ms": 396.06,
+        "primary_ms": 8044.19,
+        "first_list_ms": 368.04
+      },
+      {
+        "stage": "matched",
+        "utc": "2026-12-14T17:36:02Z",
+        "case": "pve",
+        "cold_ms": 3348.98,
+        "warm_ms": 385.54,
+        "primary_ms": 8044.19,
+        "first_list_ms": 368.04
+      },
+      {
+        "stage": "matched",
+        "utc": "2026-12-14T17:36:24Z",
+        "case": "pvp",
+        "cold_ms": 2801.48,
+        "warm_ms": 398.01,
+        "primary_ms": 7485.83,
+        "first_list_ms": 345.81
+      },
+      {
+        "stage": "matched",
+        "utc": "2026-12-14T17:36:27Z",
+        "case": "pvp",
+        "cold_ms": 2747.54,
+        "warm_ms": 374.49,
+        "primary_ms": 7485.83,
+        "first_list_ms": 345.81
+      },
+      {
+        "stage": "matched",
+        "utc": "2026-12-14T17:36:49Z",
+        "case": "pvps",
+        "cold_ms": 2575.32,
+        "warm_ms": 354.82,
+        "primary_ms": 7074.23,
+        "first_list_ms": 325.29
+      },
+      {
+        "stage": "matched",
+        "utc": "2026-12-14T17:36:52Z",
+        "case": "pvps",
+        "cold_ms": 2578.87,
+        "warm_ms": 354.89,
+        "primary_ms": 7074.23,
+        "first_list_ms": 325.29
+      },
+      {
+        "stage": "matched",
+        "utc": "2026-12-14T17:37:13Z",
+        "case": "custom",
+        "cold_ms": 2774.42,
+        "warm_ms": 373.38,
+        "primary_ms": 6861.18,
+        "first_list_ms": 348.48
+      },
+      {
+        "stage": "matched",
+        "utc": "2026-12-14T17:37:16Z",
+        "case": "custom",
+        "cold_ms": 2810.01,
+        "warm_ms": 366.34,
+        "primary_ms": 6861.18,
+        "first_list_ms": 348.48
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:37:23Z",
+        "elapsed": 8,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 1,
+        "mean": 7263.63,
+        "p50": 7263.63,
+        "p95": 7263.63,
+        "maximum": 7263.63
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:38:24Z",
+        "elapsed": 69,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 6,
+        "mean": 7267.36,
+        "p50": 7215.68,
+        "p95": 7361.69,
+        "maximum": 8110.73
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:39:24Z",
+        "elapsed": 128,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 11,
+        "mean": 7418.21,
+        "p50": 7263.63,
+        "p95": 8110.73,
+        "maximum": 8640.95
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:40:23Z",
+        "elapsed": 188,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 16,
+        "mean": 7670.5,
+        "p50": 7490.88,
+        "p95": 8814.89,
+        "maximum": 8945.84
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:41:24Z",
+        "elapsed": 248,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 21,
+        "mean": 7580.49,
+        "p50": 7337.11,
+        "p95": 8814.89,
+        "maximum": 8945.84
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:42:23Z",
+        "elapsed": 307,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 26,
+        "mean": 7645.48,
+        "p50": 7356.83,
+        "p95": 8814.89,
+        "maximum": 9051.71
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:43:23Z",
+        "elapsed": 367,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 31,
+        "mean": 7539.1,
+        "p50": 7330.79,
+        "p95": 8814.89,
+        "maximum": 9051.71
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:44:24Z",
+        "elapsed": 428,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 36,
+        "mean": 7478.19,
+        "p50": 7303.04,
+        "p95": 8814.89,
+        "maximum": 9051.71
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:45:24Z",
+        "elapsed": 488,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 41,
+        "mean": 7433.49,
+        "p50": 7263.63,
+        "p95": 8814.89,
+        "maximum": 9051.71
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:46:23Z",
+        "elapsed": 547,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 46,
+        "mean": 7383.81,
+        "p50": 7213.82,
+        "p95": 8640.95,
+        "maximum": 9051.71
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:47:23Z",
+        "elapsed": 607,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 51,
+        "mean": 7344.97,
+        "p50": 7172.13,
+        "p95": 8640.95,
+        "maximum": 9051.71
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:48:23Z",
+        "elapsed": 667,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 56,
+        "mean": 7318.04,
+        "p50": 7169.34,
+        "p95": 8640.95,
+        "maximum": 9051.71
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:49:24Z",
+        "elapsed": 728,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 61,
+        "mean": 7306.24,
+        "p50": 7170.94,
+        "p95": 8640.95,
+        "maximum": 9051.71
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:50:25Z",
+        "elapsed": 789,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 66,
+        "mean": 7339.18,
+        "p50": 7171.53,
+        "p95": 8640.95,
+        "maximum": 9051.71
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:51:24Z",
+        "elapsed": 848,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 71,
+        "mean": 7375.61,
+        "p50": 7214.06,
+        "p95": 8640.95,
+        "maximum": 9051.71
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:52:25Z",
+        "elapsed": 909,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 76,
+        "mean": 7436.5,
+        "p50": 7288.84,
+        "p95": 8814.89,
+        "maximum": 9230.31
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:53:24Z",
+        "elapsed": 968,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 81,
+        "mean": 7437.41,
+        "p50": 7298.39,
+        "p95": 8814.89,
+        "maximum": 9230.31
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:54:23Z",
+        "elapsed": 1027,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 86,
+        "mean": 7413.87,
+        "p50": 7271.46,
+        "p95": 8640.95,
+        "maximum": 9230.31
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:55:23Z",
+        "elapsed": 1087,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 91,
+        "mean": 7401.44,
+        "p50": 7263.63,
+        "p95": 8640.95,
+        "maximum": 9230.31
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:56:23Z",
+        "elapsed": 1148,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 96,
+        "mean": 7386.36,
+        "p50": 7248.33,
+        "p95": 8640.95,
+        "maximum": 9230.31
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:57:23Z",
+        "elapsed": 1208,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 101,
+        "mean": 7372.93,
+        "p50": 7244.97,
+        "p95": 8640.95,
+        "maximum": 9230.31
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:58:23Z",
+        "elapsed": 1267,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 106,
+        "mean": 7357.62,
+        "p50": 7213.82,
+        "p95": 8557.1,
+        "maximum": 9230.31
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T17:59:23Z",
+        "elapsed": 1327,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 111,
+        "mean": 7346.14,
+        "p50": 7213.57,
+        "p95": 8557.1,
+        "maximum": 9230.31
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T18:00:24Z",
+        "elapsed": 1388,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 116,
+        "mean": 7336.67,
+        "p50": 7213.82,
+        "p95": 8557.1,
+        "maximum": 9230.31
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T18:01:24Z",
+        "elapsed": 1448,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 121,
+        "mean": 7326.96,
+        "p50": 7192.62,
+        "p95": 8557.1,
+        "maximum": 9230.31
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T18:02:23Z",
+        "elapsed": 1507,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 126,
+        "mean": 7315.51,
+        "p50": 7191.01,
+        "p95": 8546.68,
+        "maximum": 9230.31
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T18:03:23Z",
+        "elapsed": 1567,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 131,
+        "mean": 7304.16,
+        "p50": 7186.1,
+        "p95": 8546.68,
+        "maximum": 9230.31
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T18:04:23Z",
+        "elapsed": 1628,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 136,
+        "mean": 7296.84,
+        "p50": 7181.76,
+        "p95": 8546.68,
+        "maximum": 9230.31
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T18:05:23Z",
+        "elapsed": 1687,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 141,
+        "mean": 7290.87,
+        "p50": 7177.9,
+        "p95": 8546.68,
+        "maximum": 9230.31
+      },
+      {
+        "stage": "progress",
+        "utc": "2026-12-14T18:06:23Z",
+        "elapsed": 1747,
+        "master": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "n": 146,
+        "mean": 7282.58,
+        "p50": 7175.01,
+        "p95": 8424.23,
+        "maximum": 9230.31
+      },
+      {
+        "stage": "soak_pass",
+        "utc": "2026-12-14T18:07:16Z",
+        "elapsed": 1800.4,
+        "first": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "last": {
+          "rss_kib": 234124,
+          "threads": 1,
+          "fds": 4
+        },
+        "web_start": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "web_end": {
+          "rss_kib": 87540,
+          "threads": 1,
+          "fds": 12
+        },
+        "counts": {
+          "pve": 38,
+          "pvp": 37,
+          "custom": 38,
+          "pvps": 37
+        },
+        "peak_cgroup_mib": 612.9,
+        "first20": {
+          "n": 20,
+          "mean": 7557.77,
+          "p50": 7333.95,
+          "p95": 8814.89,
+          "maximum": 8945.84
+        },
+        "last20": {
+          "n": 20,
+          "mean": 7076.68,
+          "p50": 7033.5,
+          "p95": 7376.43,
+          "maximum": 7407.71
+        },
+        "comparisons": {
+          "n": 150,
+          "mean": 377.49,
+          "p50": 373.35,
+          "p95": 392.73,
+          "maximum": 675.99
+        },
+        "n": 150,
+        "mean": 7276.85,
+        "p50": 7171.53,
+        "p95": 8424.23,
+        "maximum": 9230.31
+      },
+      {
+        "stage": "closed",
+        "utc": "2026-12-14T18:07:16Z"
+      }
+    ],
+    "faults": [
+      {
+        "stage": "ready",
+        "utc": "2026-12-14T17:35:55Z",
+        "startup_s": 16.65,
+        "parent": {
+          "rss_kib": 234200,
+          "threads": 1,
+          "fds": 4
+        }
+      },
+      {
+        "stage": "recovered",
+        "utc": "2026-12-14T17:36:05Z",
+        "case": "worker_kill",
+        "cleanup_s": 0.007,
+        "healthy_after_s": 0.376
+      },
+      {
+        "stage": "recovered",
+        "utc": "2026-12-14T17:36:05Z",
+        "case": "disconnect",
+        "cleanup_s": 0.012,
+        "healthy_after_s": 0.388
+      },
+      {
+        "stage": "recovered",
+        "utc": "2026-12-14T17:36:22Z",
+        "case": "parent_kill",
+        "cleanup_s": 0.049,
+        "healthy_after_s": 16.438
+      },
+      {
+        "stage": "recovered",
+        "utc": "2026-12-14T17:38:17Z",
+        "case": "timeout",
+        "cleanup_s": 115.084,
+        "healthy_after_s": 115.507
+      },
+      {
+        "stage": "faults_pass",
+        "utc": "2026-12-14T17:38:26Z"
+      },
+      {
+        "stage": "closed",
+        "utc": "2026-12-14T17:38:26Z"
+      }
+    ],
+    "version": [
+      {
+        "stage": "rejected",
+        "case": "wrong_mode"
+      },
+      {
+        "stage": "rejected",
+        "case": "wrong_identity"
+      },
+      {
+        "stage": "rejected",
+        "case": "private_selector"
+      },
+      {
+        "stage": "rejected",
+        "case": "-journal"
+      },
+      {
+        "stage": "rejected",
+        "case": "-wal"
+      },
+      {
+        "stage": "rejected",
+        "case": "-shm"
+      },
+      {
+        "stage": "rejected",
+        "case": "missing"
+      },
+      {
+        "stage": "rejected",
+        "case": "symlink"
+      },
+      {
+        "stage": "rejected",
+        "case": "writable-schema"
+      },
+      {
+        "stage": "rejected",
+        "case": "schema"
+      },
+      {
+        "stage": "rejected",
+        "case": "writable-catalog_pointer"
+      },
+      {
+        "stage": "rejected",
+        "case": "catalog_pointer"
+      },
+      {
+        "stage": "rejected",
+        "case": "writable-economy_pointer"
+      },
+      {
+        "stage": "rejected",
+        "case": "economy_pointer"
+      },
+      {
+        "stage": "rejected",
+        "case": "writable-settings"
+      },
+      {
+        "stage": "rejected",
+        "case": "settings"
+      },
+      {
+        "stage": "rejected",
+        "case": "writable-corrupt_schema"
+      },
+      {
+        "stage": "rejected",
+        "case": "corrupt_schema"
+      },
+      {
+        "stage": "mid_solve_no_delivery"
+      },
+      {
+        "stage": "rejected",
+        "case": "replaced_file"
+      },
+      {
+        "stage": "blocked_stale_generation"
+      },
+      {
+        "stage": "new_generation_verified"
+      },
+      {
+        "stage": "version_pass"
+      }
+    ]
+  },
+  "rehearsal": {
+    "version_pass": true,
+    "faults_pass": true,
+    "timeout_cleanup_s": 115.103,
+    "parent_recovery_s": 15.973,
+    "sandbox": {
+      "disconnects": 20,
+      "crash_cleanup_s": 0.035,
+      "restart_s": 17.335,
+      "old_signature_rejected": true
+    }
+  },
+  "loopback": {
+    "before": [
+      {
+        "mode": "pve",
+        "primary_ms": 10672.44,
+        "initial_ms": 334.89,
+        "switch_ms": [
+          391.69,
+          370.62,
+          372.71,
+          369.98
+        ]
+      },
+      {
+        "mode": "pvp",
+        "primary_ms": 10137.75,
+        "initial_ms": 343.51,
+        "switch_ms": [
+          372.14,
+          375.56,
+          369.37,
+          369.82
+        ]
+      },
+      {
+        "mode": "pvps",
+        "primary_ms": 10019.31,
+        "initial_ms": 325.89,
+        "switch_ms": [
+          355.02,
+          366.76,
+          375.01,
+          365.48
+        ]
+      }
+    ],
+    "after": [
+      {
+        "mode": "pve",
+        "primary_ms": 7343.96,
+        "initial_ms": 356.17,
+        "switch_ms": [
+          386.31,
+          368.62,
+          365.59,
+          376.54
+        ]
+      },
+      {
+        "mode": "pvp",
+        "primary_ms": 6870.37,
+        "initial_ms": 346.28,
+        "switch_ms": [
+          388.78,
+          387.3,
+          377.63,
+          376.29
+        ]
+      },
+      {
+        "mode": "pvps",
+        "primary_ms": 7139.93,
+        "initial_ms": 336.31,
+        "switch_ms": [
+          360.59,
+          364.02,
+          357.48,
+          357.68
+        ]
+      }
+    ]
+  },
+  "browser": {
+    "before": [
+      {
+        "mode": "pve",
+        "result_ms": 12236.1,
+        "ready_ms": 12950.2,
+        "http_ms": 12229.8,
+        "calls": 1,
+        "choices": 3
+      },
+      {
+        "mode": "pvp",
+        "result_ms": 11397.9,
+        "ready_ms": 12087,
+        "http_ms": 11394.9,
+        "calls": 1,
+        "choices": 3
+      },
+      {
+        "mode": "pvps",
+        "result_ms": 10376.3,
+        "ready_ms": 13356.6,
+        "http_ms": 10373.4,
+        "calls": 1,
+        "choices": 3
+      }
+    ],
+    "after": [
+      {
+        "mode": "pve",
+        "result_ms": 8069,
+        "ready_ms": 8766.7,
+        "http_ms": 8063.1,
+        "calls": 1,
+        "choices": 3
+      },
+      {
+        "mode": "pvp",
+        "result_ms": 7172.9,
+        "ready_ms": 7873,
+        "http_ms": 7169.8,
+        "calls": 1,
+        "choices": 3
+      },
+      {
+        "mode": "pvps",
+        "result_ms": 7476.5,
+        "ready_ms": 8169.9,
+        "http_ms": 7473,
+        "calls": 1,
+        "choices": 3
+      }
+    ]
+  },
+  "summary": [
+    {
+      "test": "server",
+      "prev": [
+        10672.44,
+        10137.75,
+        10019.31
+      ],
+      "next": [
+        7343.96,
+        6870.37,
+        7139.93
+      ],
+      "mean_before": 10276.5,
+      "mean_after": 7118.086666666667,
+      "saved_ms": 3158.413333333333,
+      "reduction": 30.7343291328111
+    },
+    {
+      "test": "browser",
+      "prev": [
+        12236.1,
+        11397.9,
+        10376.3
+      ],
+      "next": [
+        8069,
+        7172.9,
+        7476.5
+      ],
+      "mean_before": 11336.766666666668,
+      "mean_after": 7572.8,
+      "saved_ms": 3763.966666666668,
+      "reduction": 33.201412513268046
+    },
+    {
+      "test": "unlock",
+      "prev": [
+        12950.2,
+        12087,
+        13356.6
+      ],
+      "next": [
+        8766.7,
+        7873,
+        8169.9
+      ],
+      "mean_before": 12797.933333333334,
+      "mean_after": 8269.866666666667,
+      "saved_ms": 4528.0666666666675,
+      "reduction": 35.381233428313955
+    },
+    {
+      "test": "switch",
+      "prev": [
+        376.25,
+        371.7225,
+        365.5675
+      ],
+      "next": [
+        374.265,
+        382.5,
+        359.9425
+      ],
+      "mean_before": 371.18,
+      "mean_after": 372.23583333333335,
+      "saved_ms": -1.0558333333333394,
+      "reduction": -0.2844531853368526
+    }
+  ],
+  "cache": [
+    {
+      "step": "cold",
+      "ready_ms": 3122,
+      "all_ready_ms": 11082,
+      "default_icons_ms": 4176,
+      "extra_icons_ms": 1863,
+      "html_bytes": 2125,
+      "resources": {
+        "catalog": {
+          "entries": 2,
+          "network": 2,
+          "bytes": 326854,
+          "body": 326254
+        },
+        "css": {
+          "entries": 1,
+          "network": 1,
+          "bytes": 9415,
+          "body": 9115
+        },
+        "js": {
+          "entries": 1,
+          "network": 1,
+          "bytes": 24097,
+          "body": 23797
+        },
+        "icons": {
+          "entries": 17,
+          "network": 17,
+          "bytes": 30660,
+          "body": 25560
+        }
+      },
+      "items": 5462,
+      "default_count": 5
+    },
+    {
+      "step": "reload",
+      "ready_ms": 404,
+      "all_ready_ms": 406,
+      "default_icons_ms": 404,
+      "extra_icons_ms": 2,
+      "html_bytes": 300,
+      "resources": {
+        "catalog": {
+          "entries": 2,
+          "network": 0,
+          "bytes": 0,
+          "body": 326254
+        },
+        "css": {
+          "entries": 1,
+          "network": 0,
+          "bytes": 0,
+          "body": 9115
+        },
+        "js": {
+          "entries": 1,
+          "network": 0,
+          "bytes": 0,
+          "body": 23797
+        },
+        "icons": {
+          "entries": 17,
+          "network": 0,
+          "bytes": 0,
+          "body": 25560
+        }
+      },
+      "items": 5462,
+      "default_count": 5
+    },
+    {
+      "step": "reopen",
+      "ready_ms": 466,
+      "all_ready_ms": 471,
+      "default_icons_ms": 467,
+      "extra_icons_ms": 4,
+      "html_bytes": 300,
+      "resources": {
+        "catalog": {
+          "entries": 2,
+          "network": 0,
+          "bytes": 0,
+          "body": 326254
+        },
+        "css": {
+          "entries": 1,
+          "network": 0,
+          "bytes": 0,
+          "body": 9115
+        },
+        "js": {
+          "entries": 1,
+          "network": 0,
+          "bytes": 0,
+          "body": 23797
+        },
+        "icons": {
+          "entries": 17,
+          "network": 0,
+          "bytes": 0,
+          "body": 25560
+        }
+      },
+      "items": 5462,
+      "default_count": 5
+    }
+  ],
+  "live_checks": {
+    "files_matched": 3537,
+    "db_unchanged": true,
+    "private_empty_tables": 14,
+    "core_limit": 0,
+    "swap_max": 0,
+    "service_restarts": 0,
+    "workers_idle": 0,
+    "memory_peak_bytes": 513331200,
+    "layout_checks": 36,
+    "widescreen_checks": 42
+  }
+}

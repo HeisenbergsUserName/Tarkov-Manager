@@ -1,0 +1,24 @@
+{
+  "id": "GOLDEN-R4-PARTIAL-001",
+  "requirements": ["R4 Mode Contract", "R9-FR-005", "M-03"],
+  "description": "PVPS is unavailable. PVE and PVP remain visible; the missing mode is not represented by zero or another mode's value.",
+  "input": {
+    "item_id": "fixture-item",
+    "modes": {
+      "pve": {"generation": "pve-g1", "price_rub": 10000},
+      "pvp": {"generation": "pvp-g1", "price_rub": 16000},
+      "pvps": {"error": "generation_missing"}
+    }
+  },
+  "expected": {
+    "status": "partial",
+    "columns": ["pve", "pvp", "pvps"],
+    "pve_price_rub": 10000,
+    "pvp_price_rub": 16000,
+    "pvps_price_rub": null,
+    "pvps_error": "generation_missing",
+    "absolute_spread_rub": 6000,
+    "price_ratio": 1.6,
+    "cross_mode_fallback": false
+  }
+}

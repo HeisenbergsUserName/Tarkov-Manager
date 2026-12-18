@@ -1,0 +1,95 @@
+{
+  "capturedAt": "2026-09-29T09:35:39Z",
+  "catalog": {
+    "adapterDiagnostics": {
+      "omittedOrphanSlotConflictCount": 18
+    },
+    "itemCount": 5442,
+    "presetCount": 497,
+    "publishSeconds": 0.974745,
+    "relationshipCount": 88899,
+    "revisionId": "tarkov-dev-pve-174e27882de00ad0",
+    "stageSeconds": 0.619949
+  },
+  "commands": {
+    "head": {
+      "attachmentChainLength": 1,
+      "attachmentItemId": "5b46238386f7741a693bcf9c",
+      "compatible": true,
+      "helmetItemId": "5645bc214bdc2d363b8b4571",
+      "seconds": 0.929477,
+      "status": "OPTIMAL"
+    },
+    "optimize": {
+      "rootItemId": "5448bd6b4bdc2dfc2f8b4569",
+      "seconds": 0.850569,
+      "selectedItemCount": 2,
+      "selectedNodeCount": 3,
+      "status": "FEASIBLE"
+    },
+    "preset": {
+      "seconds": 1.309785,
+      "status": "OPTIMAL"
+    },
+    "sensitivity": {
+      "approvedPointCount": 4,
+      "contract": "loadout.sensitivity.v1",
+      "pointCount": 4,
+      "rootItemId": "5448bd6b4bdc2dfc2f8b4569",
+      "seconds": 6.582992,
+      "solverRunCount": 4,
+      "status": "OPTIMAL"
+    },
+    "thresholdSeconds": 30
+  },
+  "economy": {
+    "generationId": "tarkov-dev-pve-economy-174e27882de00ad0",
+    "publishSeconds": 0.102256,
+    "quoteCount": 5442
+  },
+  "environment": {
+    "operatingSystem": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.14"
+  },
+  "evidenceContract": "m3.real-catalog-benchmark.v1",
+  "invocation": {
+    "arguments": [
+      "docs\\development\\evidence\\inputs\\json.tarkov.dev-pve-items-174e27882de00ad0.json.gz",
+      "--source-etag",
+      "W/\"c81848a99db50e0eba4d25de9ad8006d\"",
+      "--expected-source-sha256",
+      "174e27882de00ad0aba899266e5f78c0dcd41d1b2bf0e0639a4046a49e662b35",
+      "--tested-commit",
+      "68e396a9bd9ed5d9a3bb2cbf04500ed50f9fb7b1",
+      "--captured-at",
+      "2026-09-29T09:35:39Z"
+    ],
+    "expectedSourceSha256": "174e27882de00ad0aba899266e5f78c0dcd41d1b2bf0e0639a4046a49e662b35",
+    "source": "docs/development/evidence/inputs/json.tarkov.dev-pve-items-174e27882de00ad0.json.gz",
+    "sourceEtag": "W/\"c81848a99db50e0eba4d25de9ad8006d\"",
+    "testedCommit": "68e396a9bd9ed5d9a3bb2cbf04500ed50f9fb7b1"
+  },
+  "rawSolver": {
+    "exploredNodes": 54,
+    "reachableCandidateCount": 58,
+    "reachableItemCount": 43,
+    "rootItemId": "5448bd6b4bdc2dfc2f8b4569",
+    "seconds": 0.000462,
+    "selectedItemCount": 2,
+    "slotCount": 17,
+    "status": "FEASIBLE"
+  },
+  "resource": {
+    "databaseBytes": 56766464,
+    "processPeakWorkingSetBytes": 214990848
+  },
+  "source": {
+    "archivePath": "docs/development/evidence/inputs/json.tarkov.dev-pve-items-174e27882de00ad0.json.gz",
+    "archiveSha256": "764ee91c35e9a003af384fa9a0ee85eff03dabd77a57738c63b13d50e1fcfcfb",
+    "byteCount": 17157508,
+    "endpoint": "https://json.tarkov.dev/pve/items",
+    "etag": "W/\"c81848a99db50e0eba4d25de9ad8006d\"",
+    "sha256": "174e27882de00ad0aba899266e5f78c0dcd41d1b2bf0e0639a4046a49e662b35"
+  },
+  "testedCommit": "68e396a9bd9ed5d9a3bb2cbf04500ed50f9fb7b1"
+}

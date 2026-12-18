@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "fixture_id": "M3-JOINT-PRESET-001",
+  "oracle": "hand_calculated_unique_batch_ledger",
+  "input": {
+    "preset": {
+      "preset_id": "official-preset-alpha",
+      "purchase_route_cost_rub": 100000,
+      "instances": [
+        {"instance_id": "p-target-a", "item_id": "target-a", "role": "retained_target"},
+        {"instance_id": "p-target-b", "item_id": "target-b", "role": "retained_target"},
+        {"instance_id": "p-leftover", "item_id": "leftover-part", "role": "unretained_non_ammo", "highest_legal_trader_rub": 15000},
+        {"instance_id": "p-ammo", "item_id": "ammo", "role": "ammunition", "highest_legal_trader_rub": 30000}
+      ]
+    },
+    "independent_routes": [
+      {"item_id": "target-a", "cost_rub": 70000},
+      {"item_id": "target-b", "cost_rub": 60000}
+    ],
+    "incremental_baseline_removed_recovery_rub": 20000
+  },
+  "expected": {
+    "procurement_batch_id": "batch-official-preset-alpha-001",
+    "batch_purchase_count": 1,
+    "node_references": [
+      {"path": "root/slot-a", "instance_id": "p-target-a", "procurement_batch_id": "batch-official-preset-alpha-001", "node_cost_rub": 0},
+      {"path": "root/slot-b", "instance_id": "p-target-b", "procurement_batch_id": "batch-official-preset-alpha-001", "node_cost_rub": 0}
+    ],
+    "independent_total_rub": 130000,
+    "preset_purchase_rub": 100000,
+    "eligible_leftover_recovery_rub": 15000,
+    "ignored_ammunition_recovery_rub": 30000,
+    "batch_net_cost_rub": 85000,
+    "selected_route": "joint_preset_breakdown",
+    "full": {"new_purchase_pool_rub": 85000, "baseline_recovery_pool_rub": 0, "net_cost_rub": 85000},
+    "incremental": {"new_purchase_pool_rub": 85000, "baseline_recovery_pool_rub": 20000, "net_upgrade_rub": 65000, "pools_are_distinct": true}
+  },
+  "arbitrage_guard_case": {
+    "purchase_rub": 40000,
+    "eligible_leftover_recovery_rub": 50000,
+    "expected_net_cost_rub": 0,
+    "expected_warning": "preset_recovery_exceeds_purchase",
+    "negative_cost_generated": false
+  }
+}

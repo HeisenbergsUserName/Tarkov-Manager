@@ -1,0 +1,484 @@
+{
+  "release": "trial-sample-1",
+  "date": "2026-12-15",
+  "unit": "ms",
+  "baseline": "A",
+  "shared": "B",
+  "shared_with_readonly_guard": "C",
+  "main": {
+    "date": "2026-12-15",
+    "release": "trial-sample-1",
+    "unit": "ms",
+    "averages": {
+      "A": {
+        "wall_ms": 10233.6,
+        "initial_read": 957.75,
+        "build": 760.81,
+        "solve": 6590.52,
+        "rebuild": 754.78,
+        "final_read": 991.93,
+        "details": 29.49
+      },
+      "B": {
+        "wall_ms": 8022.22,
+        "initial_read": 0,
+        "build": 168.61,
+        "solve": 6629.35,
+        "rebuild": 143.57,
+        "final_read": 942.03,
+        "details": 28.97
+      },
+      "C": {
+        "wall_ms": 7063.9,
+        "initial_read": 0,
+        "build": 165.74,
+        "solve": 6611.3,
+        "rebuild": 145.51,
+        "final_read": 1.94,
+        "details": 30.64
+      }
+    },
+    "samples": [
+      {
+        "case": "pve",
+        "path": "A",
+        "wall_ms": 10658.64,
+        "initial_read": 964.8,
+        "build": 812.03,
+        "solve": 6869.1,
+        "rebuild": 802.2,
+        "final_read": 1021.64,
+        "details": 29.65,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "pve",
+        "path": "B",
+        "wall_ms": 8227.12,
+        "initial_read": 0,
+        "build": 161.45,
+        "solve": 6834.48,
+        "rebuild": 145.47,
+        "final_read": 944.58,
+        "details": 28.79,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "pve",
+        "path": "C",
+        "wall_ms": 7304.31,
+        "initial_read": 0,
+        "build": 164.22,
+        "solve": 6854.62,
+        "rebuild": 142.26,
+        "final_read": 1.9,
+        "details": 29.94,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "pvp",
+        "path": "B",
+        "wall_ms": 7709.02,
+        "initial_read": 0,
+        "build": 166.9,
+        "solve": 6318.07,
+        "rebuild": 146,
+        "final_read": 933.09,
+        "details": 29.13,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "pvp",
+        "path": "C",
+        "wall_ms": 6793.53,
+        "initial_read": 0,
+        "build": 168.68,
+        "solve": 6330.8,
+        "rebuild": 145.35,
+        "final_read": 1.9,
+        "details": 29.76,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "pvp",
+        "path": "A",
+        "wall_ms": 10012.32,
+        "initial_read": 948.76,
+        "build": 785.64,
+        "solve": 6315.38,
+        "rebuild": 784.8,
+        "final_read": 990.65,
+        "details": 28.83,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "pvps",
+        "path": "C",
+        "wall_ms": 7156.96,
+        "initial_read": 0,
+        "build": 167.68,
+        "solve": 6715.78,
+        "rebuild": 147.08,
+        "final_read": 2.02,
+        "details": 30.28,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "pvps",
+        "path": "A",
+        "wall_ms": 10050.21,
+        "initial_read": 972.34,
+        "build": 650.04,
+        "solve": 6695.57,
+        "rebuild": 630.54,
+        "final_read": 960.93,
+        "details": 29.63,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "pvps",
+        "path": "B",
+        "wall_ms": 8128.22,
+        "initial_read": 0,
+        "build": 164.36,
+        "solve": 6760.83,
+        "rebuild": 141.03,
+        "final_read": 940.42,
+        "details": 28.61,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "custom",
+        "path": "C",
+        "wall_ms": 6840.97,
+        "initial_read": 0,
+        "build": 164.01,
+        "solve": 6378.62,
+        "rebuild": 150.09,
+        "final_read": 1.98,
+        "details": 33.97,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "custom",
+        "path": "B",
+        "wall_ms": 7850.4,
+        "initial_read": 0,
+        "build": 176.05,
+        "solve": 6439.9,
+        "rebuild": 145.53,
+        "final_read": 945.07,
+        "details": 29.28,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "custom",
+        "path": "A",
+        "wall_ms": 9970.4,
+        "initial_read": 945.82,
+        "build": 772.54,
+        "solve": 6292.38,
+        "rebuild": 782.29,
+        "final_read": 994.81,
+        "details": 28.52,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "repeat",
+        "path": "C",
+        "wall_ms": 7223.75,
+        "initial_read": 0,
+        "build": 164.13,
+        "solve": 6776.66,
+        "rebuild": 142.77,
+        "final_read": 1.91,
+        "details": 29.23,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "repeat",
+        "path": "B",
+        "wall_ms": 8196.34,
+        "initial_read": 0,
+        "build": 174.31,
+        "solve": 6793.48,
+        "rebuild": 139.8,
+        "final_read": 946.98,
+        "details": 29.03,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "repeat",
+        "path": "A",
+        "wall_ms": 10476.42,
+        "initial_read": 957.04,
+        "build": 783.8,
+        "solve": 6780.19,
+        "rebuild": 774.05,
+        "final_read": 991.62,
+        "details": 30.83,
+        "status": "OPTIMAL"
+      }
+    ],
+    "checks": [
+      {
+        "check": "pve",
+        "path": "B",
+        "exact": true,
+        "domain_equal": true,
+        "markdown_equal": true
+      },
+      {
+        "check": "pve",
+        "path": "C",
+        "exact": true,
+        "domain_equal": true,
+        "markdown_equal": true
+      },
+      {
+        "check": "pvp",
+        "path": "B",
+        "exact": true,
+        "domain_equal": true,
+        "markdown_equal": true
+      },
+      {
+        "check": "pvp",
+        "path": "C",
+        "exact": true,
+        "domain_equal": true,
+        "markdown_equal": true
+      },
+      {
+        "check": "pvps",
+        "path": "B",
+        "exact": true,
+        "domain_equal": true,
+        "markdown_equal": true
+      },
+      {
+        "check": "pvps",
+        "path": "C",
+        "exact": true,
+        "domain_equal": true,
+        "markdown_equal": true
+      },
+      {
+        "check": "custom",
+        "path": "B",
+        "exact": true,
+        "domain_equal": true,
+        "markdown_equal": true
+      },
+      {
+        "check": "custom",
+        "path": "C",
+        "exact": true,
+        "domain_equal": true,
+        "markdown_equal": true
+      },
+      {
+        "check": "repeat",
+        "path": "B",
+        "exact": true,
+        "domain_equal": true,
+        "markdown_equal": true
+      },
+      {
+        "check": "repeat",
+        "path": "C",
+        "exact": true,
+        "domain_equal": true,
+        "markdown_equal": true
+      }
+    ]
+  },
+  "scale": {
+    "date": "2026-12-15",
+    "release": "trial-sample-1",
+    "unit": "ms",
+    "averages": {
+      "A": {
+        "wall_ms": 3450.42,
+        "initial_read": 939.03,
+        "build": 419.19,
+        "solve": 550.67,
+        "rebuild": 420.79,
+        "final_read": 971.94,
+        "details": 29.94
+      },
+      "B": {
+        "wall_ms": 1754.21,
+        "initial_read": 0,
+        "build": 81.86,
+        "solve": 539.3,
+        "rebuild": 63.42,
+        "final_read": 943.29,
+        "details": 28.72
+      },
+      "C": {
+        "wall_ms": 818.28,
+        "initial_read": 0,
+        "build": 83.72,
+        "solve": 539.88,
+        "rebuild": 63.49,
+        "final_read": 1.89,
+        "details": 32.8
+      }
+    },
+    "samples": [
+      {
+        "case": "p10",
+        "path": "A",
+        "wall_ms": 2221.02,
+        "initial_read": 936.06,
+        "build": 83.65,
+        "solve": 18.46,
+        "rebuild": 84.21,
+        "final_read": 969.36,
+        "details": 28.13,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "p10",
+        "path": "B",
+        "wall_ms": 1153.61,
+        "initial_read": 0,
+        "build": 51.69,
+        "solve": 18,
+        "rebuild": 36.08,
+        "final_read": 936,
+        "details": 28.54,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "p10",
+        "path": "C",
+        "wall_ms": 225.14,
+        "initial_read": 0,
+        "build": 53.76,
+        "solve": 17.83,
+        "rebuild": 36.44,
+        "final_read": 1.95,
+        "details": 31.73,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "p50",
+        "path": "B",
+        "wall_ms": 1297.98,
+        "initial_read": 0,
+        "build": 64.43,
+        "solve": 117.97,
+        "rebuild": 45.25,
+        "final_read": 948.6,
+        "details": 28.43,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "p50",
+        "path": "C",
+        "wall_ms": 357.55,
+        "initial_read": 0,
+        "build": 63.75,
+        "solve": 119.46,
+        "rebuild": 44.64,
+        "final_read": 1.83,
+        "details": 36.87,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "p50",
+        "path": "A",
+        "wall_ms": 3079.71,
+        "initial_read": 938.96,
+        "build": 452.1,
+        "solve": 114.75,
+        "rebuild": 456.28,
+        "final_read": 974.95,
+        "details": 28.78,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "p90",
+        "path": "C",
+        "wall_ms": 1872.15,
+        "initial_read": 0,
+        "build": 133.65,
+        "solve": 1482.36,
+        "rebuild": 109.38,
+        "final_read": 1.89,
+        "details": 29.8,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "p90",
+        "path": "A",
+        "wall_ms": 5050.52,
+        "initial_read": 942.08,
+        "build": 721.83,
+        "solve": 1518.79,
+        "rebuild": 721.89,
+        "final_read": 971.5,
+        "details": 32.91,
+        "status": "OPTIMAL"
+      },
+      {
+        "case": "p90",
+        "path": "B",
+        "wall_ms": 2811.04,
+        "initial_read": 0,
+        "build": 129.45,
+        "solve": 1481.94,
+        "rebuild": 108.94,
+        "final_read": 945.28,
+        "details": 29.2,
+        "status": "OPTIMAL"
+      }
+    ],
+    "checks": [
+      {
+        "check": "p10",
+        "path": "B",
+        "exact": true,
+        "domain_equal": true,
+        "markdown_equal": true
+      },
+      {
+        "check": "p10",
+        "path": "C",
+        "exact": true,
+        "domain_equal": true,
+        "markdown_equal": true
+      },
+      {
+        "check": "p50",
+        "path": "B",
+        "exact": true,
+        "domain_equal": true,
+        "markdown_equal": true
+      },
+      {
+        "check": "p50",
+        "path": "C",
+        "exact": true,
+        "domain_equal": true,
+        "markdown_equal": true
+      },
+      {
+        "check": "p90",
+        "path": "B",
+        "exact": true,
+        "domain_equal": true,
+        "markdown_equal": true
+      },
+      {
+        "check": "p90",
+        "path": "C",
+        "exact": true,
+        "domain_equal": true,
+        "markdown_equal": true
+      }
+    ]
+  }
+}

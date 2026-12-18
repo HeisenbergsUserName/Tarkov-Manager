@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "normalization": {
+    "exact": ["integer amounts", "stable IDs", "mode", "revision/generation identity", "status", "missing reasons"],
+    "set_equivalent": ["warnings when order is not part of the contract"],
+    "ignored": ["wall-clock capture time", "correlation ID", "temporary absolute path"],
+    "approved_difference": ["CLI labels/layout", "explicit export instead of legacy automatic output", "no HTTP job/token in CLI v1"]
+  },
+  "fixtures": [
+    {
+      "path": "batch-rounding.json",
+      "sha256": "c78e6927565e6d1261ec6b4c45687b058fcd9ace58dfcd07b477ff6529340311",
+      "requirement_ids": ["R1-FR-002"],
+      "acceptance_id": "M2-ACQ-BATCH-001",
+      "oracle": "hand_calculated_integer_batch",
+      "normalization": {"exact": ["input", "expected"], "ignored": []}
+    },
+    {
+      "path": "comparison-partial.json",
+      "sha256": "8c71f036e4f924ce68d3e78c42b1553858dc1d58fc5888caff50d7e69595c099",
+      "requirement_ids": ["R4 Mode Contract", "R9-FR-005", "M-03"],
+      "acceptance_id": "M4-COMPARE-PARTIAL-001",
+      "oracle": "hand_calculated_partial_modes",
+      "normalization": {"exact": ["status", "columns", "prices", "error", "spread", "ratio", "fallback"], "ignored": []}
+    },
+    {
+      "path": "legacy-import-idempotence.json",
+      "sha256": "937a261485f1061b69c343437047d014ca6ebc74c29954fffe11980b6457fe77",
+      "requirement_ids": ["R7-FR-004"],
+      "acceptance_id": "M1-IMPORT-IDEMPOTENCE-001",
+      "oracle": "hand_authored_source_tree_and_row_counts",
+      "normalization": {"exact": ["writes", "row_counts", "status", "source_files_modified"], "ignored": ["temporary_absolute_path"]}
+    },
+    {
+      "path": "m2-catalog-economy-minimal.json",
+      "sha256": "ec1789338bc0c5d8315f5ea4285b2aae72ee8cdef16987f859dbb528df48b008",
+      "requirement_ids": ["R1-FR-001", "R1-FR-002", "R7-FR-002", "D-05", "D-06"],
+      "acceptance_id": "M2-DATA-MINIMAL-001",
+      "oracle": "hand_authored_bilingual_cross_mode_fixture",
+      "normalization": {"exact": ["catalog", "economy", "expected"], "ignored": []}
+    },
+    {
+      "path": "m2-economy-typed-routes.json",
+      "sha256": "32639790734b9c7ba16ceaba07f622c0ca845636f4e06680e85f5c49ed3cb50e",
+      "requirement_ids": ["R1-FR-001", "R1-FR-002", "R1-FR-003", "R7-FR-005"],
+      "acceptance_id": "M2-ECONOMY-TYPED-001",
+      "oracle": "hand_authored_typed_flea_trader_barter_routes",
+      "normalization": {"exact": ["generation", "expected"], "ignored": []}
+    },
+    {
+      "path": "m2-route-boundaries.json",
+      "sha256": "58ec69a9389aa53e3d3f63a648a3ba2c738d1634d4768fbec03813a412c003be",
+      "requirement_ids": ["R1-FR-001", "R1-FR-002", "R1-FR-003", "R7-FR-002"],
+      "acceptance_id": "M2-ROUTE-BOUNDARIES-001",
+      "oracle": "hand_derived_missing_cycle_limit_profile_cases",
+      "normalization": {"exact": ["cases"], "ignored": []}
+    },
+    {
+      "path": "m2-publication-atomicity.json",
+      "sha256": "1b87762feb5f83c3d6a36cb9016d499a68242b4d4a2f8e473ab4ddc9752b29ef",
+      "requirement_ids": ["R1-FR-001", "R7-FR-003", "R7-FR-005", "D-06"],
+      "acceptance_id": "M2-PUBLICATION-ATOMICITY-001",
+      "oracle": "state_transition_failure_injection",
+      "normalization": {"exact": ["initial", "cases"], "ignored": []}
+    },
+    {
+      "path": "m2-ingestion-validation.json",
+      "sha256": "96def9ed8f5ee75e2415622115d1b2678c23dd77af188119f4eb4ae75a1f2f1e",
+      "requirement_ids": ["R1-FR-001", "R7-FR-004", "R7-FR-005", "D-05"],
+      "acceptance_id": "M2-INGEST-VALIDATION-001",
+      "oracle": "invalid_input_rejection_table",
+      "normalization": {"exact": ["cases"], "ignored": []}
+    },
+    {
+      "path": "m2-route-selection.json",
+      "sha256": "82e95bdcc21b04e8d3d56c5bcc3dc702a537794c29ada8ce4ce2eeb5de7d4c57",
+      "requirement_ids": ["R1-FR-001", "R1-FR-002", "R1-FR-003"],
+      "acceptance_id": "M2-ROUTE-SELECTION-001",
+      "oracle": "hand_calculated_complete_route_ordering",
+      "normalization": {"exact": ["cases"], "ignored": []}
+    },
+    {
+      "path": "m2-sale-evidence.json",
+      "sha256": "dff93b28f8def7131a1b42d230c3397bcd22c6d1e261682b3c0550e1da824030",
+      "requirement_ids": ["R1-FR-006", "R7-FR-002", "R7-FR-005"],
+      "acceptance_id": "M2-SALE-EVIDENCE-001",
+      "oracle": "hand_calculated_fee_profit_and_legal_trader_selection",
+      "normalization": {"exact": ["context", "publishedEvidence", "acquisitionCostRUB", "expected", "missingCases", "formulaResponsibility", "identityContract"], "ignored": []}
+    },
+    {
+      "path": "m3-loadout-core-small-graph.json",
+      "sha256": "8557a2ef91919d7e88b17767e9a15d882344c1125e1dd657e2d7704c80b39eab",
+      "requirement_ids": ["R8-FR-001", "R8-FR-002", "R8-FR-003"],
+      "acceptance_id": "M3-LOADOUT-CORE-001",
+      "oracle": "hand_calculated_two_slot_graph",
+      "normalization": {"exact": ["input", "hand_enumerated_legal_trees", "rejected_trees", "expected"], "ignored": []}
+    },
+    {
+      "path": "m3-default-preset-hydration.json",
+      "sha256": "9999adae55f68ccef32836c166ec4d502e0fd14080db8e74a753805ee5ff4903",
+      "requirement_ids": ["R2-FR-001", "R2-FR-002"],
+      "acceptance_id": "M3-PRESET-HYDRATION-001",
+      "oracle": "hand_authored_flat_multiset_to_stable_tree",
+      "normalization": {"exact": ["input", "stable_assignment_rule", "expected", "invalid_reference_cases"], "ignored": []}
+    },
+    {
+      "path": "m3-incremental-net-budget.json",
+      "sha256": "a056adfb8465eefe6a196c2c04eae61c6caeb3a1cc35aab39fd33dbe228528a7",
+      "requirement_ids": ["R2-FR-003", "R2-FR-004", "R2-FR-005", "R2-FR-006", "R2-FR-007"],
+      "acceptance_id": "M3-INCREMENTAL-NET-001",
+      "oracle": "hand_calculated_instance_diff_purchase_recovery",
+      "normalization": {"exact": ["input", "expected"], "ignored": []}
+    },
+    {
+      "path": "m3-flea-recovery-allocation.json",
+      "sha256": "8b5b9475e1adf0198c7f11d8e9c669130e45146c38463c5ca309673c486797ae",
+      "requirement_ids": ["R2-FR-004"],
+      "acceptance_id": "M3-FLEA-RECOVERY-001",
+      "oracle": "hand_calculated_positive_advantage_allocation",
+      "normalization": {"exact": ["allocation_order", "removed_instances", "expected"], "ignored": []}
+    },
+    {
+      "path": "m3-joint-preset-procurement.json",
+      "sha256": "7e43166420f4959d7879d025b7d9e73313a4bad322a2523815b4f2db12eb89ca",
+      "requirement_ids": ["R3-FR-004", "R3-FR-005"],
+      "acceptance_id": "M3-JOINT-PRESET-001",
+      "oracle": "hand_calculated_unique_batch_ledger",
+      "normalization": {"exact": ["input", "expected", "arbitrage_guard_case"], "ignored": []}
+    },
+    {
+      "path": "m3-budget-sensitivity.json",
+      "sha256": "0074a4ab4a1ad73a9cf6a127b6e55485fdeb6c41ad7321217913ca9649221a7c",
+      "requirement_ids": ["R3-FR-002"],
+      "acceptance_id": "M3-BUDGET-SENSITIVITY-001",
+      "oracle": "hand_calculated_budget_axis_and_point_table",
+      "normalization": {"exact": ["axis_formula", "expected"], "ignored": []}
+    },
+    {
+      "path": "m3-weight-sensitivity.json",
+      "sha256": "d7c25beb9b12ce253fdc32d713532d849d4c8c781eb9a10698e71d863b9c90fe",
+      "requirement_ids": ["R3-FR-003", "R3-FR-007", "R3-FR-008"],
+      "acceptance_id": "M3-WEIGHT-SENSITIVITY-001",
+      "oracle": "hand_calculated_101_grid_exhaustive_boundary",
+      "normalization": {"exact": ["axis", "structures", "expected", "feasible_unknown_gap_case", "monotonicity_conflict_case"], "ignored": []}
+    },
+    {
+      "path": "m3-head-and-substitute.json",
+      "sha256": "da05048c3d89be54d6ce9317d4df88268f2c0cc33b7b099c165bae470e5e784e",
+      "requirement_ids": ["R8-FR-002", "R8-FR-005"],
+      "acceptance_id": "M3-HEAD-SUBSTITUTE-001",
+      "oracle": "hand_validated_full_tree_substitutes_and_head_closure",
+      "normalization": {"exact": ["substitute", "head"], "ignored": []}
+    },
+    {
+      "path": "m3-result-lifecycle.json",
+      "sha256": "1aaac150f68701d5d245860e5156b61eea61c83370054c69eb4ba35f13f6dcf6",
+      "requirement_ids": ["R8-FR-003", "R8-FR-004", "R8-FR-006"],
+      "acceptance_id": "M3-RESULT-LIFECYCLE-001",
+      "oracle": "hand_authored_result_state_transitions",
+      "normalization": {"exact": ["contexts", "expected"], "ignored": []}
+    },
+    {
+      "path": "presentation-locale-invariance.json",
+      "sha256": "d2b648baf8b64d8cdb1addf4dba4b04baf9ede4933543b6aeaf7d4e40aa9843c",
+      "requirement_ids": ["R7-FR-002"],
+      "acceptance_id": "M1-LOCALE-IDENTITY-001",
+      "oracle": "paired_presentation_context",
+      "normalization": {"exact": ["result_id", "numeric_payload_hash", "ordered_item_ids"], "ignored": ["localized_labels"]}
+    },
+    {
+      "path": "restore-wal-safety.json",
+      "sha256": "7edc3e1f2c6a6ad6327890068b619f437fd66e32d9697eeb6c5c90ee43625c3b",
+      "requirement_ids": ["R7-FR-003"],
+      "acceptance_id": "M1-RESTORE-WAL-001",
+      "oracle": "state_transition_and_file_identity",
+      "normalization": {"exact": ["case", "error", "exit_code", "hash_identity", "integrity", "foreign_keys"], "ignored": ["temporary_absolute_path", "wall_clock_time"]}
+    },
+    {
+      "path": "ritual-threshold.json",
+      "sha256": "0f66839027a9af1c6af1c8c26b308bfa26635b998d8fb75a54df6706a62a95c8",
+      "requirement_ids": ["R6-FR-001", "R6-FR-002", "C-03"],
+      "acceptance_id": "M5-RITUAL-THRESHOLD-001",
+      "oracle": "hand_calculated_one_unit_boundary",
+      "normalization": {"exact": ["target", "values", "meets_target", "rounding", "formula_version"], "ignored": []}
+    },
+    {
+      "path": "scanner-safe-threshold.json",
+      "sha256": "fd54e0ae1fe8f8e731c8c5d66541c400a1eec4d7bd1094fefb5dd25899d0fd45",
+      "requirement_ids": ["R5-FR-001", "S-08"],
+      "acceptance_id": "M6-SCANNER-SAFE-001",
+      "oracle": "fail_closed_unsigned_threshold",
+      "normalization": {"exact": ["status", "accepted", "candidate_limit", "reason"], "ignored": []}
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+[Unit]
+Description=Publish Tarkov.dev snapshots and retain 30 days of public price observations
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=tarkov-feed
+Group=tarkov-feed
+StateDirectory=tarkov-feed
+StateDirectoryMode=0750
+WorkingDirectory=/opt/tarkov-manager/live
+Environment=PYTHONPATH=/opt/tarkov-manager/live/src PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+ExecStart=/opt/tarkov-manager/runtime/bin/python -B -u -m tarkov_server.refresh --state /var/lib/tarkov-feed --icons /opt/tarkov-manager/live/icons
+TimeoutStartSec=25min
+PrivateTmp=true
+NoNewPrivileges=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectControlGroups=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0027
+Nice=10
+CPUQuota=80%
+IOWeight=20
+LimitCORE=0
+TasksMax=32
+MemoryMax=1100M
+MemorySwapMax=0
+StandardOutput=journal
+StandardError=journal

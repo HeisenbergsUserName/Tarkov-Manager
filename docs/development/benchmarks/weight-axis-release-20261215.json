@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-15",
+  "baseline": "tests/fixtures/public_case.json in projects/gunbuild-trial",
+  "timeout_s": 100,
+  "axis": "weight",
+  "buildMode": "full",
+  "price_is_objective": false,
+  "budget_tests_run": false,
+  "cli": [
+    {
+      "mode": "pve",
+      "filters": "prior",
+      "cli_s": 31.949,
+      "internal_ms": 31405,
+      "status": "OPTIMAL",
+      "direct": 43,
+      "inferred": 58,
+      "proven": 101,
+      "reference_price_count": 0,
+      "matched": 101,
+      "oracle_s": 69.403
+    },
+    {
+      "mode": "pve",
+      "filters": "auto",
+      "cli_s": 42.737,
+      "internal_ms": 42250,
+      "status": "OPTIMAL",
+      "direct": 45,
+      "inferred": 56,
+      "proven": 101,
+      "reference_price_count": 0,
+      "matched": 101,
+      "oracle_s": 90.921
+    },
+    {
+      "mode": "pvp",
+      "filters": "prior",
+      "cli_s": 31.27,
+      "internal_ms": 30812,
+      "status": "OPTIMAL",
+      "direct": 43,
+      "inferred": 58,
+      "proven": 101,
+      "reference_price_count": 0,
+      "matched": 101,
+      "oracle_s": 69.403
+    },
+    {
+      "mode": "pvps",
+      "filters": "prior",
+      "cli_s": 30.995,
+      "internal_ms": 30516,
+      "status": "OPTIMAL",
+      "direct": 43,
+      "inferred": 58,
+      "proven": 101,
+      "reference_price_count": 0,
+      "matched": 101,
+      "oracle_s": 69.403
+    }
+  ],
+  "webui_pve_s": {
+    "prior": 32.428,
+    "auto": 41.632
+  },
+  "note": "CLI wall time includes startup. Each of two exhaustive score controls is shared across modes with identical structural inputs. No user data or stored solutions."
+}

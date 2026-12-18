@@ -1,0 +1,149 @@
+th button{height:60px;padding:0 8px}
+th:first-child button{padding-left:14px}
+.name{grid-template-columns:48px 1fr;gap:13px}
+.name img{width:48px;height:48px}
+.name small{line-height:1.45}
+td{padding:8px 12px}
+td:last-child{padding-right:22px}
+td.num{font-size:17px}
+.source{color:var(--teal);font-size:14px}
+.title em{white-space:nowrap}
+.tabs button[aria-selected=true]{font-weight:700}
+.tabs button:last-child{margin-left:auto}
+h2{font-size:20px;margin:18px 0 6px}
+.context{color:var(--dim);margin:0 0 16px}
+#compare select{width:508px}
+#compare th,#compare td{text-align:left;padding:12px 20px}
+#compare td:nth-child(2),#compare td:nth-child(3),#compare th:nth-child(2),#compare th:nth-child(3){text-align:right}
+#compare .delta{background:var(--warmbg);color:var(--warm)}
+#compare td small{display:block;font:14px var(--mono);margin-top:5px;color:var(--dim)}
+#compare td:last-child{font-size:15px}
+#compare tr.same td{color:var(--dim)}
+label{display:flex;gap:10px;align-items:center}
+input[type=checkbox]{accent-color:var(--warm);width:18px;height:18px}
+a{color:var(--teal)}
+#read{padding:10px 32px 26px;margin-top:20px;font-size:16px;line-height:1.75}
+#read h2{color:var(--warm)}
+#read p{margin:6px 0 14px}
+#read a{margin-right:16px}
+#read .mini{color:var(--dim)}
+#read code{font:15px var(--mono);color:var(--warm)}
+#compare .name{text-align:left}
+#compare .name strong{font-size:14px}
+#compare .name small{font-size:12px}
+#compare th .name{grid-template-columns:42px 1fr}
+.actions strong{color:var(--warm)}
+.summary{display:flex;align-items:center;gap:20px}
+.summary strong{color:var(--warm)}
+<!--BODY-->
+<div class="actions"><strong>28 件耳机　/　15 组混音配置</strong>2026-12-16 · 多来源核查</div></header>
+<div class="tabs" role="tablist" aria-label="混音分析"></div>
+<section id="matrix">
+<div class="controls"><div class="filters">
+<label class="search"><svg width="19" height="19" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+<input id="query" aria-label="查找耳机" type="search" placeholder="搜索中英文名、物品 ID 或同参组"></label>
+<select id="where" aria-label="佩戴位置"><option value="">全部位置</option><option value="耳机">独立耳机</option><option>盔挂耳机</option></select>
+<button id="reset" class="reset">重置</button></div><div class="total"><b id="count" role="status"></b>件<span>点击列名排序，悬停查看原字段与说明</span></div></div>
+<p class="context" id="hint"></p>
+<div class="pane" tabindex="0"><table aria-label="耳机混音参数"><colgroup><col style="width:26%"><col style="width:7%"><col span="9"></colgroup><thead></thead><tbody></tbody></table><div class="empty" hidden>没有匹配的耳机，请更换关键词。</div></div>
+</section>
+<section id="compare" hidden>
+<div class="controls"><div class="filters"><label>A<select id="a"></select></label><label>B<select id="b"></select></label></div>
+<div class="summary"><label><input id="diff" type="checkbox">只看不同项</label><strong id="differences" role="status"></strong></div></div>
+<div class="pane" tabindex="0"><table aria-label="两款耳机逐项比较"><colgroup><col style="width:19%"><col style="width:21%"><col style="width:21%"><col style="width:39%"></colgroup><thead></thead><tbody></tbody></table>
+<div class="empty" hidden>两件耳机的 36 项记录完全一致。</div></div>
+</section>
+<section id="read" class="pane" tabindex="0" hidden>
+<h2>为什么环境音量相同，背景却可能不同？</h2>
+<p>28 件耳机的 <code>AmbientVolume</code> 都是 −50，其他玩家和 NPC 的压缩发送量也都为 0。主要差异出现在自己的声音、不同环境声进入压缩器的量、总混音、滤波、均衡与动态处理。发送量越负通常代表该路径输入越弱。0 不代表静音，也不能把几条路径的数值相加当作最终输出。</p>
+<h2>三组值得试听的差异</h2>
+<p><b>ComTac VI 与 V</b>　VI 的自身声发送量为 −7，V 为 −6，其他玩家均为 0。VI 的第二段均衡中心在 2500，V 在 1150，听感可能更偏中高频。已有双账号测试中，未超重冲刺两者同为 75 米，不能把音色差异换算成额外米数。</p>
+<p><b>ProFlex DX5 与 TEP-300</b>　DX5 的自身声、自然环境、机械环境发送量为 −2、−6、−10，TEP 为 0、−2、−2。DX5 在这几条路径上更压背景，同时其主混音为 −1、TEP 为 −5。两者总响度也可能不同，未做响度匹配时容易把响度和清晰度混淆。</p>
+<p><b>独立与盔挂 ComTac V</b>　两者只有第一段增益不同。中心位置 420，独立版 1.2，盔挂版 1.1。旧版 SPT 表中也有这个差异。可在“两件对比”中勾选“只看不同项”核对。尚无控制变量的听辨测试证明差异明显。</p>
+<h2>证据范围</h2>
+<p>2026 年 2 月的公开原始库覆盖 17 件。9 月的 WTT 移植配置覆盖 13 件，其中 2 件与原始库各项完全一致，标为“双源”。另外 11 件各自都有完整的 36 字段记录，且每件都能匹配原始库中的同参数型号。没有用同款配色或父模板补值。M01 至 M15 仅标识 36 项数值相同的组别。</p>
+<p>全部耳机原有八项字段都与 12 月本地快照一致。额外 28 项来自历史数据或移植配置，仍需当期正式服逐项核验。旧版音频代码支持距离系数、分路发送与滤波等处理，降水及独立压缩器的四个参数在该旧版中没有直接对应的独立读取证据。数值为原始设定，未假定物理单位或重建游戏音频。</p>
+<p id="sources"></p>
+<p><a target="_blank" rel="noopener" href="https://pve.tarkov-changes.com/view/344">Tarkov Changes 父模板</a>
+<a target="_blank" rel="noopener" href="https://github.com/the-hideout/tarkov-data-manager/blob/bda7050e05c268bdda804998912a11c7e3f160b7/src/tarkov-data-manager/modules/get-item-properties.mjs#L695">Tarkov.dev 字段映射</a>
+<a target="_blank" rel="noopener" href="https://norvinsk.net/blog/tarkov-headset-hearing-distance/">Norvinsk 实测</a>
+<a target="_blank" rel="noopener" href="https://docs.unity3d.com/2022.3/Documentation/Manual/class-AudioParamEQEffect.html">Unity 参数均衡器</a></p>
+</section>
+<footer><span>原始库 17 件，移植配置另补 11 件。新增字段尚未全部核实为当前正式服数值。</span><span>本地 8 项核对通过 224 / 224　·　仅手动打开来源链接时联网</span></footer>
+</main>
+<script>
+const [items, groups, sources] = /*data*/;
+const $=s=>document.querySelector(s);
+const e=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const names=[...Object.keys(groups),'两件对比','听感与来源'];
+const hints=[
+'其他玩家与 NPC 的发送量在 28 件耳机上都为 0。可比较自身动作和环境声进入压缩路径的量，数值越负通常送入越少。',
+'高通频率越高，通常会削减更多低频。效果返回与环境音量分属不同通道，不能直接相加。',
+'同一频段内对照中心频率、增益和 Q。按常见均衡器解释，增益以 1 为中性。Q 的具体映射仍需核验。',
+'压缩起效和释放影响音量变化的速度。独立压缩器的阈值、起效、释放和增益在当前客户端的应用方式待证。'];
+const tabs=names.map((name,i)=>{
+ const b=document.createElement('button'); b.textContent=name;
+ b.setAttribute('role','tab');b.setAttribute('aria-controls',i<4?'matrix':i===4?'compare':'read');
+ b.onclick=()=>activate(i);
+ b.onkeydown=ev=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return;
+  ev.preventDefault(); const k=ev.key==='Home'?0:ev.key==='End'?5:(i+(ev.key==='ArrowLeft'?5:1))%6;
+  activate(k);tabs[k].focus();
+ };
+ $('.tabs').append(b);return b;
+});
+let page=0;
+const order=names.map(()=>({col:2,dir:-1}));
+function activate(i){
+ page=i;
+ tabs.forEach((b,j)=>{b.tabIndex=i===j?0:-1;b.setAttribute('aria-selected',String(i===j))});
+ $('#matrix').hidden=i>=4;$('#compare').hidden=i!==4;$('#read').hidden=i!==5;
+ if(i<4)render();else if(i===4)compare();
+}
+function nameCell(r,secondary=r.en){
+ return `<div class="name" title="${r.id}"><img alt="" src="data:image/webp;base64,${r.icon}"><div><strong>${e(r.cn)}</strong><small>${e(secondary)}</small></div></div>`;
+}
+function render(){
+ const {col,dir}=order[page];
+ const cols=[['cn','装备名称','按中文名排序'],['tag','同参组','M 为参数组编号。同组 36 项相同。双源指原始库和移植配置均有记录。'],...groups[names[page]]];
+ $('#hint').textContent=hints[page];
+ $('#matrix thead').innerHTML='<tr>'+cols.map(([key,label,note],i)=>
+  `<th scope="col" ${i===col?'class="sorted" aria-sort="'+(dir>0?'ascending':'descending')+'"':''}><button title="${e(key+' · '+note)}">${label}<span class="direction">${i===col?(dir>0?'↑':'↓'):'↕'}</span></button></th>`).join('')+'</tr>';
+ document.querySelectorAll('#matrix th button').forEach((b,i)=>b.onclick=()=>{
+  order[page]={col:i,dir:col===i?-dir:i<2?1:-1};render();
+  document.querySelectorAll('#matrix th button')[i].focus({preventScroll:true});
+ });
+ const words=$('#query').value.trim().toLowerCase().split(/\s+/),where=$('#where').value;
+ const rows=items.filter(r=>(!where||r.position===where)&&words.every(w=>[r.cn,r.en,r.tag,r.id].join(' ').toLowerCase().includes(w)));
+ const key=cols[col][0];
+ rows.sort((a,b)=>dir*(col<2?a[key].localeCompare(b[key],'zh-CN'):a.values[key]-b.values[key])||a.cn.localeCompare(b.cn,'zh-CN')||a.id.localeCompare(b.id));
+ $('#count').textContent=rows.length+' / '+items.length;
+ $('#matrix tbody').innerHTML=rows.map(r=>`<tr data-key="${r.id}"><td>${nameCell(r)}</td><td class="type">${r.tag}<br><small class="source">${r.source}</small></td>`+
+ cols.slice(2).map(([k],i)=>`<td class="num ${col===i+2?'sorted':''}" data-field="${k}">${r.values[k]}</td>`).join('')+'</tr>').join('');
+ $('#matrix .empty').hidden=!!rows.length;
+ $('#matrix .pane').scrollTop=0;
+}
+$('#query').oninput=$('#where').onchange=render;
+$('#reset').onclick=()=>{$('#query').value=$('#where').value='';order[page]={col:2,dir:-1};render()};
+for(const id of ['#a','#b']){
+ $(id).innerHTML=items.map((r,i)=>`<option value="${i}">${e(r.cn)} · ${r.tag}</option>`).join('');
+ $(id).onchange=compare;
+}
+$('#a').value=String(items.findIndex(x=>x.id==='66b5f693acff495a294927e3'));
+$('#b').value=String(items.findIndex(x=>x.id==='66b5f69ea7f72d197e70bcdb'));
+$('#diff').onchange=compare;
+function compare(){
+ const a=items[$('#a').value],b=items[$('#b').value];let diff=0;
+ $('#compare thead').innerHTML=`<tr><th>参数</th>${[a,b].map(x=>'<th>'+nameCell(x,x.tag+' · '+x.source)+'</th>').join('')}<th>如何理解</th></tr>`;
+ $('#compare tbody').innerHTML=Object.values(groups).flat().map(([f,n,desc])=>{
+  const x=a.values[f],y=b.values[f],same=x===y;
+  if(!same)diff++;else if($('#diff').checked)return '';
+  return `<tr class="${same?'same':'different'}"><td>${n}<small>${f}</small></td><td class="num">${x}</td><td class="num ${same?'':'delta'}">${y}</td><td>${desc}</td></tr>`;
+ }).join('');
+ $('#differences').textContent=diff+' / 36 项不同';
+ $('#compare .empty').hidden=!!diff||!$('#diff').checked;
+ $('#compare .pane').scrollTop=0;
+}
+$('#sources').innerHTML=Object.entries(sources).map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener">${label}</a>`).join('');
+activate(0);
+</script></body></html>

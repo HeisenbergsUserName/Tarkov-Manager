@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "fixture_id": "M3-WEIGHT-SENSITIVITY-001",
+  "oracle": "hand_calculated_101_grid_exhaustive_boundary",
+  "axis": {"log_min": -5.0, "log_max": 5.0, "step": 0.1, "grid_point_count": 101, "weight_formula": "3*(7/3)^(s/5)"},
+  "structures": [
+    {"solution_id": "weight-a", "ergonomics": 60, "recoil_modifier": 0.0},
+    {"solution_id": "weight-b", "ergonomics": 57, "recoil_modifier": -0.02},
+    {"solution_id": "weight-c", "ergonomics": 52, "recoil_modifier": -0.04}
+  ],
+  "selection_rule": "maximum score; exact score tie uses lower net cost then stable solution id",
+  "tie_costs_rub": {"weight-a": 100000, "weight-b": 99000, "weight-c": 98000},
+  "expected": {
+    "weights": [
+      {"s": -5.0, "actual_weight": 1.2857142857142858, "display_weight": 1.29, "solution_id": "weight-a"},
+      {"s": 0.0, "actual_weight": 3.0, "display_weight": 3.0, "solution_id": "weight-c"},
+      {"s": 5.0, "actual_weight": 7.0, "display_weight": 7.0, "solution_id": "weight-c"}
+    ],
+    "first_five_ergo_boundary": {"s": -1.0, "actual_weight": 2.53236263953233, "from_solution_id": "weight-a", "to_solution_id": "weight-c", "cumulative_ergonomics_drop": 8, "proven": true},
+    "logical_grid_point_count": 101,
+    "evaluated_point_count": 14,
+    "search_method": "binary_search_with_exhaustive_oracle",
+    "boundaries_proven": true,
+    "continuity_anchor": null
+  },
+  "feasible_unknown_gap_case": {
+    "evaluated": [
+      {"s": -1.2, "status": "OPTIMAL", "solution_id": "weight-b"},
+      {"s": -1.1, "status": "FEASIBLE", "solution_id": "weight-b"},
+      {"s": -1.0, "status": "UNKNOWN", "solution_id": null},
+      {"s": -0.9, "status": "OPTIMAL", "solution_id": "weight-c"}
+    ],
+    "expected": {"partial": true, "boundaries_proven": false, "boundary": null, "continuity_anchor": {"s": -0.9, "is_ergonomics_boundary": false}, "reason": "unproven_gap"}
+  },
+  "monotonicity_conflict_case": {
+    "evaluated": [
+      {"s": 0.0, "status": "OPTIMAL", "ergonomics": 52},
+      {"s": 0.1, "status": "OPTIMAL", "ergonomics": 54}
+    ],
+    "expected": {"stop_search": true, "partial": true, "boundaries_proven": false, "reason": "ergonomics_monotonicity_conflict"}
+  }
+}

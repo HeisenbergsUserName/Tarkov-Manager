@@ -1,0 +1,10 @@
+{
+  "fixtureId": "T12-PRODUCTION-SOLVER-BENCHMARK-001",
+  "oracle": "deterministic_highest_score_per_required_slot",
+  "slotCount": 20,
+  "candidatesPerSlot": 24,
+  "expectedReachableCandidateCount": 480,
+  "maximumProjectionMs": 3000,
+  "maximumSolveMs": 3000,
+  "maximumExploredNodes": 2000
+}

@@ -1,0 +1,22 @@
+{
+  "id": "GOLDEN-R7-LOCALE-001",
+  "requirement": "R7-FR-002",
+  "description": "Changing locale changes labels only; computation identity and ordered item IDs remain equal.",
+  "input": {
+    "computation_context": {
+      "mode": "pve",
+      "catalog_revision": "catalog-g1",
+      "economy_generation": "economy-pve-g1",
+      "profile_revision": "profile-g1",
+      "rules_version": "rules-1",
+      "parameters": {"quantity": 1}
+    },
+    "presentations": ["zh-CN", "en-US"]
+  },
+  "expected": {
+    "same_result_id": true,
+    "same_numeric_payload_hash": true,
+    "same_ordered_item_ids": ["fixture-a", "fixture-b"],
+    "labels_may_differ": true
+  }
+}

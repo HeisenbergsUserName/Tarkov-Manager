@@ -1,0 +1,789 @@
+{
+  "soak": [
+    {
+      "stage": "ready",
+      "utc": "2026-12-14T16:31:49Z",
+      "startup_s": 15.29,
+      "parent": {
+        "rss_kib": 234716,
+        "threads": 1,
+        "fds": 4
+      }
+    },
+    {
+      "stage": "matched",
+      "utc": "2026-12-14T16:32:05Z",
+      "case": "pve",
+      "cold_ms": 3183.88,
+      "warm_ms": 388.45,
+      "primary_ms": 11814.17,
+      "first_list_ms": 353.94
+    },
+    {
+      "stage": "matched",
+      "utc": "2026-12-14T16:32:09Z",
+      "case": "pve",
+      "cold_ms": 2937.47,
+      "warm_ms": 392.74,
+      "primary_ms": 11814.17,
+      "first_list_ms": 353.94
+    },
+    {
+      "stage": "matched",
+      "utc": "2026-12-14T16:32:24Z",
+      "case": "pvp",
+      "cold_ms": 3061.37,
+      "warm_ms": 378.23,
+      "primary_ms": 12092.18,
+      "first_list_ms": 344
+    },
+    {
+      "stage": "matched",
+      "utc": "2026-12-14T16:32:28Z",
+      "case": "pvp",
+      "cold_ms": 2817.56,
+      "warm_ms": 373.1,
+      "primary_ms": 12092.18,
+      "first_list_ms": 344
+    },
+    {
+      "stage": "matched",
+      "utc": "2026-12-14T16:32:42Z",
+      "case": "pvps",
+      "cold_ms": 2611.8,
+      "warm_ms": 355.97,
+      "primary_ms": 11154.52,
+      "first_list_ms": 326.83
+    },
+    {
+      "stage": "matched",
+      "utc": "2026-12-14T16:32:45Z",
+      "case": "pvps",
+      "cold_ms": 2632.49,
+      "warm_ms": 357.97,
+      "primary_ms": 11154.52,
+      "first_list_ms": 326.83
+    },
+    {
+      "stage": "matched",
+      "utc": "2026-12-14T16:32:59Z",
+      "case": "custom",
+      "cold_ms": 2785.69,
+      "warm_ms": 366.11,
+      "primary_ms": 10275.75,
+      "first_list_ms": 338.38
+    },
+    {
+      "stage": "matched",
+      "utc": "2026-12-14T16:33:02Z",
+      "case": "custom",
+      "cold_ms": 2792.09,
+      "warm_ms": 365.74,
+      "primary_ms": 10275.75,
+      "first_list_ms": 338.38
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:33:02Z",
+      "elapsed": 0,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 1,
+      "mean": 360.94,
+      "p50": 360.94,
+      "p95": 360.94,
+      "maximum": 360.94
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:34:02Z",
+      "elapsed": 60,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 41,
+      "mean": 369.98,
+      "p50": 369.51,
+      "p95": 386.71,
+      "maximum": 389.59
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:35:02Z",
+      "elapsed": 120,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 81,
+      "mean": 379.2,
+      "p50": 369.51,
+      "p95": 385.59,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:36:02Z",
+      "elapsed": 180,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 121,
+      "mean": 376.52,
+      "p50": 369.59,
+      "p95": 386.71,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:37:02Z",
+      "elapsed": 240,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 161,
+      "mean": 375.13,
+      "p50": 369.74,
+      "p95": 386.71,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:38:02Z",
+      "elapsed": 300,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 201,
+      "mean": 373.59,
+      "p50": 369.45,
+      "p95": 385.74,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:39:02Z",
+      "elapsed": 360,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 241,
+      "mean": 373.07,
+      "p50": 369.51,
+      "p95": 385.2,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:40:02Z",
+      "elapsed": 420,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 281,
+      "mean": 373.83,
+      "p50": 369.76,
+      "p95": 385.74,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:41:02Z",
+      "elapsed": 480,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 321,
+      "mean": 373.62,
+      "p50": 369.82,
+      "p95": 386.99,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:42:02Z",
+      "elapsed": 540,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 361,
+      "mean": 372.87,
+      "p50": 369.66,
+      "p95": 386.71,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:43:02Z",
+      "elapsed": 600,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 401,
+      "mean": 372.61,
+      "p50": 369.59,
+      "p95": 386.71,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:44:02Z",
+      "elapsed": 660,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 441,
+      "mean": 373.97,
+      "p50": 369.89,
+      "p95": 389.52,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:45:02Z",
+      "elapsed": 720,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 481,
+      "mean": 373.56,
+      "p50": 369.82,
+      "p95": 388.67,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:46:02Z",
+      "elapsed": 780,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 521,
+      "mean": 373.23,
+      "p50": 369.76,
+      "p95": 388.09,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:47:02Z",
+      "elapsed": 840,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 561,
+      "mean": 373.32,
+      "p50": 369.82,
+      "p95": 388.09,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:48:02Z",
+      "elapsed": 900,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 601,
+      "mean": 373.42,
+      "p50": 370.26,
+      "p95": 388.09,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:49:02Z",
+      "elapsed": 960,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 641,
+      "mean": 373.38,
+      "p50": 370.39,
+      "p95": 388.08,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:50:02Z",
+      "elapsed": 1020,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 681,
+      "mean": 373.24,
+      "p50": 370.5,
+      "p95": 387.78,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:51:02Z",
+      "elapsed": 1080,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 721,
+      "mean": 373.08,
+      "p50": 370.48,
+      "p95": 387.73,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:52:02Z",
+      "elapsed": 1140,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 761,
+      "mean": 372.72,
+      "p50": 370.21,
+      "p95": 387.58,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:53:02Z",
+      "elapsed": 1200,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 801,
+      "mean": 372.45,
+      "p50": 369.98,
+      "p95": 387.1,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:54:02Z",
+      "elapsed": 1260,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 841,
+      "mean": 372.18,
+      "p50": 369.87,
+      "p95": 386.99,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:55:02Z",
+      "elapsed": 1320,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 881,
+      "mean": 371.9,
+      "p50": 369.76,
+      "p95": 386.9,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:56:02Z",
+      "elapsed": 1380,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 921,
+      "mean": 371.89,
+      "p50": 369.78,
+      "p95": 386.99,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:57:02Z",
+      "elapsed": 1440,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 961,
+      "mean": 371.67,
+      "p50": 369.69,
+      "p95": 386.9,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:58:02Z",
+      "elapsed": 1500,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 1001,
+      "mean": 371.45,
+      "p50": 369.62,
+      "p95": 386.71,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T16:59:02Z",
+      "elapsed": 1560,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 1041,
+      "mean": 371.29,
+      "p50": 369.51,
+      "p95": 386.57,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T17:00:02Z",
+      "elapsed": 1620,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 1081,
+      "mean": 371.19,
+      "p50": 369.46,
+      "p95": 386.56,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T17:01:02Z",
+      "elapsed": 1680,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 1121,
+      "mean": 371.03,
+      "p50": 369.37,
+      "p95": 386.53,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "progress",
+      "utc": "2026-12-14T17:02:02Z",
+      "elapsed": 1740,
+      "master": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "n": 1161,
+      "mean": 370.88,
+      "p50": 369.3,
+      "p95": 386.2,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "soak_pass",
+      "utc": "2026-12-14T17:03:02Z",
+      "elapsed": 1800.2,
+      "first": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "last": {
+        "rss_kib": 234452,
+        "threads": 1,
+        "fds": 4
+      },
+      "web_start": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "web_end": {
+        "rss_kib": 87396,
+        "threads": 1,
+        "fds": 12
+      },
+      "counts": {
+        "pve": 300,
+        "pvp": 300,
+        "custom": 300,
+        "pvps": 300
+      },
+      "peak_cgroup_mib": 636.06,
+      "first100": {
+        "n": 100,
+        "mean": 378.63,
+        "p50": 369.75,
+        "p95": 387.58,
+        "maximum": 1176.46
+      },
+      "last100": {
+        "n": 100,
+        "mean": 366.96,
+        "p50": 366.78,
+        "p95": 380.76,
+        "maximum": 397.43
+      },
+      "n": 1200,
+      "mean": 370.77,
+      "p50": 369.26,
+      "p95": 386.07,
+      "maximum": 1176.46
+    },
+    {
+      "stage": "closed",
+      "utc": "2026-12-14T17:03:02Z"
+    }
+  ],
+  "faults": [
+    {
+      "stage": "ready",
+      "utc": "2026-12-14T16:32:07Z",
+      "startup_s": 18.65,
+      "parent": {
+        "rss_kib": 234300,
+        "threads": 1,
+        "fds": 4
+      }
+    },
+    {
+      "stage": "recovered",
+      "utc": "2026-12-14T16:32:21Z",
+      "case": "worker_kill",
+      "cleanup_s": 0.007,
+      "healthy_after_s": 0.376
+    },
+    {
+      "stage": "recovered",
+      "utc": "2026-12-14T16:32:22Z",
+      "case": "disconnect",
+      "cleanup_s": 0.012,
+      "healthy_after_s": 0.387
+    },
+    {
+      "stage": "recovered",
+      "utc": "2026-12-14T16:32:38Z",
+      "case": "parent_kill",
+      "cleanup_s": 0.02,
+      "healthy_after_s": 16.015
+    },
+    {
+      "stage": "recovered",
+      "utc": "2026-12-14T16:34:33Z",
+      "case": "timeout",
+      "cleanup_s": 115.089,
+      "healthy_after_s": 115.455
+    },
+    {
+      "stage": "faults_pass",
+      "utc": "2026-12-14T16:34:34Z"
+    },
+    {
+      "stage": "closed",
+      "utc": "2026-12-14T16:34:34Z"
+    }
+  ]
+}

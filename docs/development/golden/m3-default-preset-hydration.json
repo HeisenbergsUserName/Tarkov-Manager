@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "fixture_id": "M3-PRESET-HYDRATION-001",
+  "oracle": "hand_authored_flat_multiset_to_stable_tree",
+  "input": {
+    "mode": "PVE",
+    "preset_id": "preset-official-alpha",
+    "default_preset_of": "gun-root",
+    "contains_items": ["gun-root", "rail-left", "rail-right", "optic-dup", "optic-dup", "magazine", "ammo-stack", "chamber-ammo"],
+    "relations": [
+      {"parent": "gun-root", "slot": "rail_left", "child": "rail-left"},
+      {"parent": "gun-root", "slot": "rail_right", "child": "rail-right"},
+      {"parent": "rail-left", "slot": "optic", "child": "optic-dup"},
+      {"parent": "rail-right", "slot": "optic", "child": "optic-dup"},
+      {"parent": "gun-root", "slot": "magazine", "child": "magazine"},
+      {"parent": "magazine", "slot": "cartridges", "child": "ammo-stack"},
+      {"parent": "gun-root", "slot": "chamber", "child": "chamber-ammo"}
+    ]
+  },
+  "stable_assignment_rule": "sort parent path, then slot id, then item id, then occurrence ordinal",
+  "expected": {
+    "normalized_instances": [
+      {"instance_id": "i000-root", "path": "root", "item_id": "gun-root"},
+      {"instance_id": "i001-left", "path": "root/rail_left", "item_id": "rail-left"},
+      {"instance_id": "i002-left-optic", "path": "root/rail_left/optic", "item_id": "optic-dup", "occurrence": 1},
+      {"instance_id": "i003-magazine", "path": "root/magazine", "item_id": "magazine"},
+      {"instance_id": "i004-right", "path": "root/rail_right", "item_id": "rail-right"},
+      {"instance_id": "i005-right-optic", "path": "root/rail_right/optic", "item_id": "optic-dup", "occurrence": 2}
+    ],
+    "ignored_ammunition": [
+      {"item_id": "ammo-stack", "source_path": "root/magazine/cartridges"},
+      {"item_id": "chamber-ammo", "source_path": "root/chamber"}
+    ],
+    "duplicate_item_instances_preserved": 2,
+    "preset_acquisition": {"status": "unavailable", "reason": "preset_direct_route_missing", "piecewise_cost_is_direct_route": false}
+  },
+  "invalid_reference_cases": [
+    {"case": "missing_parent", "relation": {"parent": "missing-rail", "slot": "optic", "child": "optic-dup"}, "status": "INVALID_BASELINE", "path": "missing-rail/optic", "reason": "parent_missing"},
+    {"case": "missing_slot", "relation": {"parent": "rail-left", "slot": "unknown_slot", "child": "optic-dup"}, "status": "INVALID_BASELINE", "path": "root/rail_left/unknown_slot", "reason": "slot_missing"},
+    {"case": "missing_child", "relation": {"parent": "rail-left", "slot": "optic", "child": "unknown-optic"}, "status": "INVALID_BASELINE", "path": "root/rail_left/optic", "reason": "child_missing"}
+  ]
+}

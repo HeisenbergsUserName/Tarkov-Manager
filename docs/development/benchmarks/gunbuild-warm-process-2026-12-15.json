@@ -1,0 +1,351 @@
+{
+  "date": "2026-12-15",
+  "release": "trial-sample-4",
+  "scope": "isolated comparison workers, ms excluding HTTP/signatures; RSS MiB",
+  "variants": {
+    "cold": "new interpreter",
+    "I": "fork pre-imported worker",
+    "S": "I + 3 frozen public snapshots",
+    "M": "S + exact public fixture model, otherwise S",
+    "P": "S + public item projections; request-specific model built in child"
+  },
+  "run1": {
+    "preheat": {
+      "imports_ms": 803,
+      "import_mib": 99.3,
+      "snapshot_ms": 2693,
+      "snapshot_mib": 223.2,
+      "template_ms": 2378,
+      "template_mib": 223.2,
+      "threads": 1
+    },
+    "overall": {
+      "cold": {
+        "n": 8,
+        "mean_ms": 2775.8,
+        "min_ms": 2612.5,
+        "max_ms": 2861.3
+      },
+      "I": {
+        "n": 8,
+        "mean_ms": 1929.9,
+        "min_ms": 1799,
+        "max_ms": 1986.4
+      },
+      "S": {
+        "n": 8,
+        "mean_ms": 959.2,
+        "min_ms": 848.6,
+        "max_ms": 1030.6
+      },
+      "M": {
+        "n": 8,
+        "mean_ms": 398.8,
+        "min_ms": 192.3,
+        "max_ms": 987.2
+      }
+    },
+    "standard": {
+      "cold": {
+        "n": 6,
+        "mean_ms": 2761.9,
+        "min_ms": 2612.5,
+        "max_ms": 2861.3
+      },
+      "I": {
+        "n": 6,
+        "mean_ms": 1913.6,
+        "min_ms": 1799,
+        "max_ms": 1985.5
+      },
+      "S": {
+        "n": 6,
+        "mean_ms": 949.8,
+        "min_ms": 848.6,
+        "max_ms": 1030.6
+      },
+      "M": {
+        "n": 6,
+        "mean_ms": 203.6,
+        "min_ms": 192.3,
+        "max_ms": 212.6
+      }
+    },
+    "custom": {
+      "cold": {
+        "n": 2,
+        "mean_ms": 2817.3,
+        "min_ms": 2815.1,
+        "max_ms": 2819.6
+      },
+      "I": {
+        "n": 2,
+        "mean_ms": 1978.8,
+        "min_ms": 1971.1,
+        "max_ms": 1986.4
+      },
+      "S": {
+        "n": 2,
+        "mean_ms": 987.1,
+        "min_ms": 983.9,
+        "max_ms": 990.4
+      },
+      "M": {
+        "n": 2,
+        "mean_ms": 984.5,
+        "min_ms": 981.8,
+        "max_ms": 987.2
+      }
+    },
+    "samples": [
+      {
+        "mode": "pve",
+        "cold": 2836.8,
+        "cold_prepare": 1750.5,
+        "I": 1970.3,
+        "I_prepare": 1790,
+        "master_mib": 223.2,
+        "I_peak": 231.1,
+        "S": 983.9,
+        "S_prepare": 807.3,
+        "S_peak": 201.7,
+        "M": 209.4,
+        "M_prepare": 28.8,
+        "M_peak": 201.7
+      },
+      {
+        "mode": "pve",
+        "cold": 2861.3,
+        "cold_prepare": 1754.5,
+        "I": 1961,
+        "I_prepare": 1784.4,
+        "master_mib": 223.2,
+        "I_peak": 231.1,
+        "S": 971.6,
+        "S_prepare": 795.5,
+        "S_peak": 201.7,
+        "M": 208.2,
+        "M_prepare": 29.3,
+        "M_peak": 201.7
+      },
+      {
+        "mode": "pvp",
+        "cold": 2778.8,
+        "cold_prepare": 1704.5,
+        "I": 1965.4,
+        "I_prepare": 1788.8,
+        "master_mib": 223.2,
+        "I_peak": 232.2,
+        "S": 1011.1,
+        "S_prepare": 833.7,
+        "S_peak": 201.7,
+        "M": 205.1,
+        "M_prepare": 28.3,
+        "M_peak": 201.7
+      },
+      {
+        "mode": "pvp",
+        "cold": 2803.3,
+        "cold_prepare": 1716.8,
+        "I": 1985.5,
+        "I_prepare": 1805.3,
+        "master_mib": 223.2,
+        "I_peak": 232.2,
+        "S": 1030.6,
+        "S_prepare": 849.4,
+        "S_peak": 201.7,
+        "M": 212.6,
+        "M_prepare": 28.6,
+        "M_peak": 201.7
+      },
+      {
+        "mode": "pvps",
+        "cold": 2678.7,
+        "cold_prepare": 1541.5,
+        "I": 1800.7,
+        "I_prepare": 1632.4,
+        "master_mib": 223.2,
+        "I_peak": 231.2,
+        "S": 853.1,
+        "S_prepare": 683,
+        "S_peak": 201.7,
+        "M": 192.3,
+        "M_prepare": 23.5,
+        "M_peak": 201.7
+      },
+      {
+        "mode": "pvps",
+        "cold": 2612.5,
+        "cold_prepare": 1514.3,
+        "I": 1799,
+        "I_prepare": 1630.1,
+        "master_mib": 223.2,
+        "I_peak": 231.2,
+        "S": 848.6,
+        "S_prepare": 679.7,
+        "S_peak": 201.7,
+        "M": 193.8,
+        "M_prepare": 23.3,
+        "M_peak": 201.7
+      },
+      {
+        "mode": "custom",
+        "cold": 2815.1,
+        "cold_prepare": 1729,
+        "I": 1986.4,
+        "I_prepare": 1794.7,
+        "master_mib": 223.2,
+        "I_peak": 231.1,
+        "S": 990.4,
+        "S_prepare": 811.4,
+        "S_peak": 201.7,
+        "M": 981.8,
+        "M_prepare": 804.8,
+        "M_peak": 201.7
+      },
+      {
+        "mode": "custom",
+        "cold": 2819.6,
+        "cold_prepare": 1721.7,
+        "I": 1971.1,
+        "I_prepare": 1793,
+        "master_mib": 223.2,
+        "I_peak": 231.1,
+        "S": 983.9,
+        "S_prepare": 806.7,
+        "S_peak": 201.7,
+        "M": 987.2,
+        "M_prepare": 806.2,
+        "M_peak": 201.7
+      }
+    ]
+  },
+  "run2": {
+    "preheat": {
+      "imports_ms": 772,
+      "import_mib": 99.6,
+      "snapshot_ms": 2591,
+      "snapshot_mib": 223.3,
+      "indexed": 7338,
+      "template_ms": 11538,
+      "template_mib": 223.3,
+      "threads": 1
+    },
+    "overall": {
+      "cold": {
+        "n": 8,
+        "mean_ms": 2763.4,
+        "min_ms": 2595.3,
+        "max_ms": 2836.9
+      },
+      "P": {
+        "n": 8,
+        "mean_ms": 369,
+        "min_ms": 361,
+        "max_ms": 375.2
+      }
+    },
+    "standard": {
+      "cold": {
+        "n": 6,
+        "mean_ms": 2744.3,
+        "min_ms": 2595.3,
+        "max_ms": 2836.9
+      },
+      "P": {
+        "n": 6,
+        "mean_ms": 368.3,
+        "min_ms": 361,
+        "max_ms": 375.2
+      }
+    },
+    "custom": {
+      "cold": {
+        "n": 2,
+        "mean_ms": 2820.7,
+        "min_ms": 2815,
+        "max_ms": 2826.4
+      },
+      "P": {
+        "n": 2,
+        "mean_ms": 370.9,
+        "min_ms": 367.1,
+        "max_ms": 374.6
+      }
+    },
+    "samples": [
+      {
+        "mode": "pve",
+        "cold": 2803.7,
+        "cold_prepare": 1717.8,
+        "P": 368.7,
+        "P_prepare": 190.5,
+        "master_mib": 223.3,
+        "P_peak": 201.6
+      },
+      {
+        "mode": "pve",
+        "cold": 2836.9,
+        "cold_prepare": 1736.1,
+        "P": 370,
+        "P_prepare": 193.5,
+        "master_mib": 223.3,
+        "P_peak": 201.6
+      },
+      {
+        "mode": "pvp",
+        "cold": 2819.5,
+        "cold_prepare": 1737,
+        "P": 375.2,
+        "P_prepare": 198.7,
+        "master_mib": 223.3,
+        "P_peak": 201.7
+      },
+      {
+        "mode": "pvp",
+        "cold": 2788.9,
+        "cold_prepare": 1711.9,
+        "P": 369.5,
+        "P_prepare": 195.6,
+        "master_mib": 223.3,
+        "P_peak": 201.7
+      },
+      {
+        "mode": "pvps",
+        "cold": 2595.3,
+        "cold_prepare": 1492.8,
+        "P": 361,
+        "P_prepare": 189.6,
+        "master_mib": 223.3,
+        "P_peak": 201.7
+      },
+      {
+        "mode": "pvps",
+        "cold": 2621.5,
+        "cold_prepare": 1509.8,
+        "P": 365.7,
+        "P_prepare": 187.6,
+        "master_mib": 223.3,
+        "P_peak": 201.7
+      },
+      {
+        "mode": "custom",
+        "cold": 2815,
+        "cold_prepare": 1721.8,
+        "P": 367.1,
+        "P_prepare": 191.3,
+        "master_mib": 223.3,
+        "P_peak": 201.7
+      },
+      {
+        "mode": "custom",
+        "cold": 2826.4,
+        "cold_prepare": 1735.4,
+        "P": 374.6,
+        "P_prepare": 192.9,
+        "master_mib": 223.3,
+        "P_peak": 201.7
+      }
+    ]
+  }
+}

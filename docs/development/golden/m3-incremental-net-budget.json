@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "fixture_id": "M3-INCREMENTAL-NET-001",
+  "oracle": "hand_calculated_instance_diff_purchase_recovery",
+  "input": {
+    "baseline_type": "default_preset",
+    "preset_id": "preset-owned",
+    "default_preset_initial_value_rub": 250000,
+    "baseline_edges": [
+      ["root", "stock", "stock-old"],
+      ["root", "grip", "grip-old"],
+      ["root", "scope", "scope-kept"],
+      ["root", "adapter", "adapter-missing-quote"]
+    ],
+    "final_edges": [
+      ["root", "stock", "stock-new"],
+      ["root", "scope", "scope-kept"],
+      ["root", "handguard", "handguard-kept"],
+      ["root/handguard", "laser", "laser-new"]
+    ],
+    "purchase_routes": [
+      {"item_id": "stock-new", "complete_cost_rub": 60000},
+      {"item_id": "laser-new", "complete_cost_rub": 30000}
+    ],
+    "removed_trader_quotes": [
+      {"path": "root/stock", "item_id": "stock-old", "valid_rub_quotes": [18000, 20000]},
+      {"path": "root/grip", "item_id": "grip-old", "valid_rub_quotes": [10000]},
+      {"path": "root/adapter", "item_id": "adapter-missing-quote", "valid_rub_quotes": []}
+    ]
+  },
+  "expected": {
+    "changes": {
+      "kept": [{"path": "root/scope", "item_id": "scope-kept"}],
+      "replaced": [{"path": "root/stock", "removed": "stock-old", "added": "stock-new"}],
+      "removed": [
+        {"path": "root/grip", "item_id": "grip-old"},
+        {"path": "root/adapter", "item_id": "adapter-missing-quote"}
+      ],
+      "added": [{"path": "root/handguard/laser", "item_id": "laser-new"}]
+    },
+    "incremental_purchase_rub": 90000,
+    "recovery_by_instance_rub": [20000, 10000, 0],
+    "removed_recovery_net_rub": 30000,
+    "net_upgrade_rub": 60000,
+    "warnings": [{"path": "root/adapter", "code": "missing_recovery_quote", "budget_contribution_rub": 0}],
+    "default_preset_initial_value_included": false,
+    "budget_cases": [
+      {"budget_max_rub": 60000, "status": "OPTIMAL"},
+      {"budget_max_rub": 59999, "status": "INFEASIBLE"}
+    ],
+    "lock_cases": [
+      {"locked_paths": ["root/scope"], "status": "OPTIMAL", "reason": null},
+      {"locked_paths": ["root/stock"], "status": "INFEASIBLE", "reason": "locked_path_replaced", "conflict_path": "root/stock"}
+    ],
+    "operation_order": ["remove root/grip", "remove root/adapter", "remove root/stock", "install root/stock stock-new", "install root/handguard/laser laser-new"]
+  }
+}

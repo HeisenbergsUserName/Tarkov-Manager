@@ -1,0 +1,42 @@
+{
+  "id": "GOLDEN-M2-ROUTE-SELECT-001",
+  "requirements": ["R1-FR-001", "R1-FR-002", "R1-FR-003"],
+  "description": "Choose the lowest complete acquisition route without treating missing or locked routes as zero cost.",
+  "cases": [
+    {
+      "name": "lowest_complete_route",
+      "routes": [
+        {"kind": "trader_cash", "totalCostRUB": 65000, "complete": true},
+        {"kind": "flea", "totalCostRUB": 62000, "complete": true},
+        {"kind": "barter", "totalCostRUB": 60000, "complete": true}
+      ],
+      "expected": {"selectedKind": "barter", "totalCostRUB": 60000, "alternativeKinds": ["flea", "trader_cash"]}
+    },
+    {
+      "name": "incomplete_barter_cannot_win",
+      "routes": [
+        {"kind": "trader_cash", "totalCostRUB": 65000, "complete": true},
+        {"kind": "flea", "totalCostRUB": 62000, "complete": true},
+        {"kind": "barter", "totalCostRUB": null, "complete": false, "missingReason": "ingredient_price_missing"}
+      ],
+      "expected": {"selectedKind": "flea", "totalCostRUB": 62000, "rejectedKind": "barter"}
+    },
+    {
+      "name": "missing_flea_uses_trader",
+      "routes": [
+        {"kind": "trader_cash", "totalCostRUB": 65000, "complete": true},
+        {"kind": "flea", "totalCostRUB": null, "complete": false, "missingReason": "quote_unavailable"}
+      ],
+      "expected": {"selectedKind": "trader_cash", "totalCostRUB": 65000}
+    },
+    {
+      "name": "player_locked_route_is_not_available",
+      "availabilityBasis": "player",
+      "routes": [
+        {"kind": "trader_cash", "totalCostRUB": 50000, "complete": true, "available": false, "missingReason": "trader_level_locked"},
+        {"kind": "flea", "totalCostRUB": 62000, "complete": true, "available": true}
+      ],
+      "expected": {"selectedKind": "flea", "totalCostRUB": 62000, "lockedAlternativeKind": "trader_cash"}
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-15",
+  "unit": "ms",
+  "release": "trial-sample-1",
+  "control_release": "trial-sample-4",
+  "loopback": {
+    "old": [
+      {
+        "mode": "pve",
+        "primary_ms": 11537.15,
+        "initial_ms": 2812.22,
+        "switch_ms": [
+          2809.19,
+          2790.67,
+          2787.31,
+          2774.59
+        ]
+      }
+    ],
+    "live": [
+      {
+        "mode": "pve",
+        "primary_ms": 10592.88,
+        "initial_ms": 330.9,
+        "switch_ms": [
+          385.15,
+          359.26,
+          375.95,
+          368.74
+        ]
+      },
+      {
+        "mode": "pvp",
+        "primary_ms": 10024.8,
+        "initial_ms": 340.37,
+        "switch_ms": [
+          368.57,
+          372.22,
+          379.28,
+          364.23
+        ]
+      },
+      {
+        "mode": "pvps",
+        "primary_ms": 9990.65,
+        "initial_ms": 329.82,
+        "switch_ms": [
+          359.31,
+          359.6,
+          358.4,
+          354.7
+        ]
+      }
+    ]
+  },
+  "public_browser": {
+    "cold": [
+      {
+        "preview_ms": 0.9,
+        "unlock_ms": 3106.1,
+        "requests": 1,
+        "http_ms": 3101.3,
+        "cached_restore_ms": 2.7
+      },
+      {
+        "preview_ms": 0.8,
+        "unlock_ms": 3130.3,
+        "requests": 1,
+        "http_ms": 3126.5,
+        "cached_restore_ms": 2.5
+      },
+      {
+        "preview_ms": 0.8,
+        "unlock_ms": 3145.7,
+        "requests": 1,
+        "http_ms": 3142.1,
+        "cached_restore_ms": 3.4
+      },
+      {
+        "preview_ms": 0.7,
+        "unlock_ms": 3894.6,
+        "requests": 1,
+        "http_ms": 3891.3,
+        "cached_restore_ms": 2.7
+      }
+    ],
+    "warm": [
+      {
+        "preview_ms": 0.9,
+        "unlock_ms": 724.9,
+        "requests": 1,
+        "http_ms": 719.7,
+        "cached_restore_ms": 3.2
+      },
+      {
+        "preview_ms": 0.9,
+        "unlock_ms": 726.1,
+        "requests": 1,
+        "http_ms": 722.4,
+        "cached_restore_ms": 2.5
+      },
+      {
+        "preview_ms": 1,
+        "unlock_ms": 719.9,
+        "requests": 1,
+        "http_ms": 715.7,
+        "cached_restore_ms": 2.4
+      },
+      {
+        "preview_ms": 0.8,
+        "unlock_ms": 1520.9,
+        "requests": 1,
+        "http_ms": 1517.4,
+        "cached_restore_ms": 3.4
+      }
+    ]
+  }
+}

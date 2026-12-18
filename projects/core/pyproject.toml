@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tarkov-optimizer-core"
+version = "1.0.0"
+description = "Shared clean-room domain, command contracts and WebUI services"
+requires-python = ">=3.12"
+license = { text = "Private" }
+authors = [{ name = "Tarkov Optimizer contributors" }]
+dependencies = ["ortools==9.15.6755"]
+
+[dependency-groups]
+dev = [
+  "hatchling==1.27.0",
+  "mypy>=1.18",
+  "pytest>=8.4",
+  "pytest-cov>=7.0",
+  "ruff>=0.13",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tarkov_optimizer_cli", "src/tarkov_core"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers --basetemp=.pytest-tmp --cov=tarkov_optimizer_cli --cov-report=term-missing --cov-fail-under=95"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+omit = ["src/tarkov_optimizer_cli/__main__.py"]
+
+[tool.coverage.report]
+exclude_also = [
+  "if TYPE_CHECKING:",
+  "if __name__ == .__main__.:",
+  "raise NotImplementedError",
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["tarkov_optimizer_cli", "tarkov_core"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [".audit*-pytest-tmp", ".final-audit-tmp", ".pytest-*", ".test-runs", ".uv-cache", "var"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001"]

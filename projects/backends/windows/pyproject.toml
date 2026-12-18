@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tarkov-optimizer-windows"
+version = "1.0.0"
+description = "Windows standalone command execution."
+requires-python = ">=3.12"
+dependencies = ["tarkov-optimizer-core==1.0.0"]
+
+[tool.uv.sources]
+tarkov-optimizer-core = { path = "../../core", editable = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tarkov_windows"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "I", "UP"]

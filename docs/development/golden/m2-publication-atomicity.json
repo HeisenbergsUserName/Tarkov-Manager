@@ -1,0 +1,65 @@
+{
+  "id": "GOLDEN-M2-PUBLISH-001",
+  "requirements": ["R1-FR-001", "R7-FR-003", "R7-FR-005", "D-06"],
+  "description": "Catalog and per-mode Economy publication failures never expose staging or move unrelated active identities.",
+  "initial": {
+    "catalogRevisionId": "cat-old",
+    "economyGenerationIds": {
+      "pve": "eco-pve-old",
+      "pvp": "eco-pvp-old",
+      "pvps": "eco-pvps-old"
+    }
+  },
+  "cases": [
+    {
+      "name": "catalog_validation_failure",
+      "failurePoint": "validate",
+      "candidate": "cat-new-invalid",
+      "expected": {
+        "catalogRevisionId": "cat-old",
+        "candidateVisible": false,
+        "businessRowsAdded": 0
+      }
+    },
+    {
+      "name": "catalog_transaction_failure_before_active_switch",
+      "failurePoint": "before_active_switch",
+      "candidate": "cat-new",
+      "expected": {
+        "catalogRevisionId": "cat-old",
+        "candidateVisible": false,
+        "businessRowsAdded": 0
+      }
+    },
+    {
+      "name": "pvp_economy_failure_is_isolated",
+      "failurePoint": "pvp_publish",
+      "candidate": "eco-pvp-new",
+      "expected": {
+        "catalogRevisionId": "cat-old",
+        "economyGenerationIds": {
+          "pve": "eco-pve-old",
+          "pvp": "eco-pvp-old",
+          "pvps": "eco-pvps-old"
+        },
+        "candidateVisible": false,
+        "otherModesChanged": false
+      }
+    },
+    {
+      "name": "successful_pve_publish_changes_only_pve",
+      "failurePoint": null,
+      "candidate": "eco-pve-new",
+      "expected": {
+        "catalogRevisionId": "cat-old",
+        "economyGenerationIds": {
+          "pve": "eco-pve-new",
+          "pvp": "eco-pvp-old",
+          "pvps": "eco-pvps-old"
+        },
+        "candidateVisible": true,
+        "otherModesChanged": false
+      }
+    }
+  ]
+}
